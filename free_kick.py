@@ -9,18 +9,24 @@ Mingea pleaca de la y > 0 si zboara spre y = 0 (planul portii).
 
 Pasul 3: fereastra pygame, deocamdata in mod manual (alegi tu genele si vezi ce iese).
 Pasul 4: portarul.
+Pasul 5: fitness-ul si evolutia diferentiala.
 
 Rulare: python free_kick.py          (fereastra)
         python free_kick.py --check  (verificare fara fereastra)
-Taste:  SUS/JOS alege parametrul, STANGA/DREAPTA il modifica (cu SHIFT mai repede),
-        SPATIU loveste, R lovitura aleatoare, ESC iesire
+Taste:  evolutie: SPATIU pauza, C revezi lovitura campionului, M mod manual, R alt seed, SUS/JOS viteza
+        campion: STANGA/DREAPTA alta generatie, SPATIU loveste din nou, C/E inapoi la evolutie
+        manual:  SUS/JOS alege gena, STANGA/DREAPTA o modifica, SPATIU loveste, E inapoi la evolutie
 """
 import math
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import pygame
+
+sys.path.insert(0, str(Path(__file__).parent / "common"))  # algoritmul face `from Chromosome import ...`
+from DifferentialEvolution import DifferentialEvolution  # noqa: E402
 
 # mingea si aerul (valori aproximative, de verificat in literatura)
 G = np.array([0.0, 0.0, -9.81])
@@ -247,6 +253,53 @@ def zbor(gene):
     return simuleaza(MINGE, *lovitura(gene))
 
 
+# ---------------- fitness ----------------
+# Il minimizam. Baza e distanta (in planul portii) de la centrul mingii la cel mai apropiat colt de sus,
+# masurata acolo unde ar trece mingea daca n-ar exista zidul si portarul. Peste ea punem penalizari,
+# fiecare continua (cat a lipsit), ca DE sa aiba directie si cand lovitura inca e proasta.
+PEN_ZID = 3.0          # + cat de jos a trecut fata de cat trebuia ca sa sara de zid
+PEN_PORTAR = 1.0       # + cat de adanc a intrat mingea in zona portarului
+PEN_BARA = 1.0
+PEN_RATAT = 1.0
+PEN_PAMANT = 10.0      # + cati metri mai avea pana la linia portii
+
+# evolutia diferentiala
+GENE = len(NUME_GENE)
+NP, GENERATII, F, CR, SEED = 40, 100, 0.5, 0.9, 42
+
+
+def evaluate(gene):
+    """Fitness-ul si ce s-a intamplat: (fitness, eticheta, punctul din planul zidului/portii, momentul)."""
+    return score(*zbor(gene))
+
+
+def score(timpi, poz, vit):
+    """Ca evaluate(), dar pentru o traiectorie deja simulata."""
+    eticheta, q, t = rezultat(timpi, poz, vit)
+    poarta = trecere(timpi, poz, vit, *PLAN_POARTA)
+    if poarta is None:                       # n-a ajuns la poarta (a cazut, poate dupa ce a lovit zidul)
+        return PEN_PAMANT + max(0.0, poz[-1][1]), eticheta, q, t
+    t_poarta, q_poarta = poarta
+    fitness = distanta_vinclu(q_poarta)
+    if eticheta == "zid":
+        fitness += PEN_ZID + (INALTIME_PINGUIN + SARITURA + RAZA - q[2])
+    elif eticheta == "aparat":
+        fitness += PEN_PORTAR + (raza_portar(t_poarta) - distanta_portar(q_poarta))
+    elif eticheta == "bara":
+        fitness += PEN_BARA
+    elif eticheta == "ratat":
+        fitness += PEN_RATAT
+    return fitness, eticheta, q, t
+
+
+def fitness(gene):
+    return evaluate(gene)[0]
+
+
+def new_de(seed=SEED):
+    return DifferentialEvolution(NP, fitness, GENE, LIMITE_SUS, LIMITE_JOS, GENERATII, F, CR, seed)
+
+
 def lovitura_in_vid(tinta, durata):
     """Viteza initiala care duce mingea in `tinta` dupa `durata` secunde, fara aer (pentru verificari)."""
     return (tinta - MINGE - 0.5 * G * durata ** 2) / durata
@@ -326,6 +379,19 @@ def check():
     assert la_poarta({"topspin": 8.0})[2] < drept[2] < la_poarta({"topspin": -8.0})[2]
     v0, _ = lovitura(baza)
     assert abs(np.linalg.norm(v0) - baza[0]) < 1e-9
+
+    # 9. fitness-ul: vinclu < gol (nu in vinclu) si orice lovitura reusita e sub orice penalizare
+    gol = evaluate([30.0, 14.0, -8.0, 0.0, 0.0])                                 # gol, dar nu vinclu
+    assert gol[1] == "gol" and RAZA_VINCLU < gol[0] < PEN_BARA
+
+    # 10. DE gaseste vinclul si bate cautarea aleatoare cu acelasi numar de evaluari
+    for seed in (1, 2, 3):
+        gene, cel_mai_bun, _ = new_de(seed).evolve()
+        rng = np.random.default_rng(seed)
+        aleator = min(fitness(rng.uniform(LIMITE_JOS, LIMITE_SUS)) for _ in range(NP * (GENERATII + 1)))
+        eticheta = evaluate(gene)[1]
+        print(f"seed {seed}: aleator {aleator:.3f}, DE {cel_mai_bun:.3f} ({eticheta})")
+        assert cel_mai_bun < aleator and eticheta == "vinclu"
 
     # exemplu: o lovitura cu aer si efect, din pozitia loviturii libere
     unghi = math.radians(16)
@@ -556,9 +622,10 @@ def draw_ball(ecran, cam, p):
     pygame.draw.circle(ecran, (30, 30, 30), centru, max(2, RAZA * m), 1)
 
 
-def draw_goal_front(ecran, font, x, y, w, eticheta, q, t):
-    """Poarta vazuta de la executant (mica, in panou), cu punctul pe unde a trecut mingea.
+def draw_goal_front(ecran, font, x, y, w, lovituri, principal=0):
+    """Poarta vazuta de la executant (mica, in panou), cu punctele pe unde au trecut mingile.
 
+    lovituri[principal] e desenata mare, impreuna cu cat acoperea portarul cand a ajuns ea.
     Atentie la oglindire: executantul priveste spre -y, deci dreapta lui e -x.
     """
     scala = w / 9.0                                   # 9 m pe latime
@@ -566,6 +633,9 @@ def draw_goal_front(ecran, font, x, y, w, eticheta, q, t):
 
     def px(xm, zm):
         return x + w / 2 - xm * scala, y + h - zm * scala
+
+    def vizibil(lov):
+        return lov.q is not None and lov.eticheta != "zid" and -4.5 < lov.q[0] < 4.5 and 0 < lov.q[2] < 3
 
     j = POARTA_LATIME / 2
     pygame.draw.rect(ecran, (30, 41, 59), (x, y, w, h), border_radius=s(6))
@@ -577,31 +647,145 @@ def draw_goal_front(ecran, font, x, y, w, eticheta, q, t):
     pygame.draw.lines(ecran, (250, 250, 250), False, [px(-j, 0), px(-j, POARTA_INALTIME), px(j, POARTA_INALTIME),
                                                        px(j, 0)], max(2, s(3)))
     pygame.draw.line(ecran, (100, 116, 139), px(-4.5, 0), px(4.5, 0), 1)
-    # portarul: pozitia lui si cat acoperea cand a ajuns mingea (pentru centrul mingii: + RAZA)
+    # portarul: pozitia lui si cat acoperea cand a ajuns lovitura principala (pentru centrul mingii: + RAZA)
+    lov = lovituri[principal]
     ecran.set_clip(pygame.Rect(x, y, w, h))
-    if q is not None and eticheta not in ("zid", "pamant"):
+    if lov.q is not None and lov.eticheta not in ("zid", "pamant"):
         pygame.draw.circle(ecran, CULOARE_PORTAR, px(PORTAR_X, PORTAR_CENTRU_Z),
-                           (raza_portar(t) + RAZA) * scala, max(1, s(2)))
+                           (raza_portar(lov.t_final) + RAZA) * scala, max(1, s(2)))
     pygame.draw.circle(ecran, CULOARE_PORTAR, px(PORTAR_X, PORTAR_CENTRU_Z), max(3, s(5)))
+    for i, l in enumerate(lovituri):
+        if i != principal and vizibil(l):
+            pygame.draw.circle(ecran, CULOARE_REZULTAT[l.eticheta], px(l.q[0], l.q[2]), max(2, s(2.5)))
     ecran.set_clip(None)
-    if q is not None and eticheta != "zid" and -4.5 < q[0] < 4.5 and 0 < q[2] < 3:
-        pygame.draw.circle(ecran, CULOARE_REZULTAT[eticheta], px(q[0], q[2]), max(3, RAZA * scala))
+    if vizibil(lov):
+        pygame.draw.circle(ecran, CULOARE_REZULTAT[lov.eticheta], px(lov.q[0], lov.q[2]), max(3, RAZA * scala))
+        pygame.draw.circle(ecran, (250, 250, 250), px(lov.q[0], lov.q[2]), max(3, RAZA * scala), 1)
     ecran.blit(font.render("poarta, vazuta de la executant", True, GRI), (x, y + h + s(4)))
 
 
 class Shot:
-    """O lovitura: genele, traiectoria si rezultatul ei."""
+    """O lovitura: genele, traiectoria, rezultatul si fitness-ul ei."""
 
     def __init__(self, gene):
-        self.gene = list(gene)
+        self.gene = np.array(gene, dtype=float)
         self.timpi, self.poz, self.vit = zbor(self.gene)
-        self.eticheta, self.q, self.t_final = rezultat(self.timpi, self.poz, self.vit)
+        self.fitness, self.eticheta, self.q, self.t_final = score(self.timpi, self.poz, self.vit)
         zid = trecere(self.timpi, self.poz, self.vit, *PLAN_ZID)
         self.t_zid = zid[0] if zid else None
+        self.drum = self.poz[self.timpi <= self.t_final]
 
     def pozitie(self, t):
         t = min(t, self.t_final)
         return np.array([np.interp(t, self.timpi, self.poz[:, k]) for k in range(3)])
+
+
+class Evolution:
+    """Ruleaza DE cate o generatie si tine minte ce trebuie desenat."""
+
+    def __init__(self, seed):
+        self.de = new_de(seed)
+        self.seed, self.gen = seed, 0
+        self.gene = self.read_genes()
+        self.lovituri = [Shot(g) for g in self.gene]
+        self.campioni, self.cele_mai_bune, self.medii = [], [], []
+        self.record()
+
+    def read_genes(self):
+        return np.array([c.genes for c in self.de.population])
+
+    def record(self):
+        fit = np.array([c.val_fitness_function for c in self.de.population])
+        self.best = int(fit.argmin())
+        self.campioni.append(self.lovituri[self.best])
+        self.cele_mai_bune.append(float(fit.min()))
+        self.medii.append(float(fit.mean()))
+
+    def step(self):
+        vechi = self.gene
+        self.de.selection(minimize=True)
+        self.gene = self.read_genes()
+        self.gen += 1
+        for i in np.flatnonzero((self.gene != vechi).any(axis=1)):   # resimulam doar ce s-a schimbat
+            self.lovituri[i] = Shot(self.gene[i])
+        self.record()
+
+
+def draw_shot(ecran, cam, sprites, lovit, t_zbor):
+    """Scena cu o singura lovitura: zidul sare, portarul plonjeaza, mingea zboara."""
+    t = t_zbor or 0.0
+    minge = lovit.pozitie(t)
+    sus = 0.0      # zidul sare cand ajunge mingea la el (saritura maxima chiar atunci, ca in fizica)
+    if t_zbor is not None and lovit.t_zid is not None:
+        sus = SARITURA * max(0.0, 1 - ((t - lovit.t_zid) / 0.35) ** 2)
+    draw_penguin_tilted(ecran, cam, sprites["portar"], *keeper_pose(lovit, t if t_zbor is not None else 0.0))
+    mingea_dupa_zid = cam.in_camera(minge)[0, 2] > cam.in_camera(np.r_[ZID_CENTRU, 0])[0, 2]
+    if mingea_dupa_zid:
+        draw_ball(ecran, cam, minge)
+    draw_wall(ecran, cam, sprites["zid"], sus)
+    pygame.draw.lines(ecran, (250, 204, 21), False, cam.proiecteaza(lovit.drum), max(1, s(1.5)))
+    if not mingea_dupa_zid:
+        draw_ball(ecran, cam, minge)
+    draw_penguin(ecran, cam, sprites["executant"], sprites["loc_executant"])
+
+
+def draw_wall(ecran, cam, sprite, sus=0.0):
+    for p in sorted(ZID_PINGUINI, key=lambda p: -cam.in_camera(np.r_[p, 0])[0, 2]):
+        draw_penguin(ecran, cam, sprite, np.r_[p, sus])
+
+
+def draw_population(ecran, cam, sprites, evo, strat):
+    """Scena in timpul evolutiei: traiectoriile tuturor indivizilor, campionul cu verde."""
+    draw_penguin_tilted(ecran, cam, sprites["portar"], np.array([PORTAR_X, 0.0, INALTIME_PINGUIN / 2]),
+                        np.array([0.0, 0.0, 1.0]))
+    strat.fill((0, 0, 0, 0))
+    for i, lovit in enumerate(evo.lovituri):
+        if i != evo.best:
+            pygame.draw.lines(strat, (255, 255, 255, 70), False, cam.proiecteaza(lovit.drum), 1)
+            capat = cam.proiecteaza(lovit.drum[-1])[0]
+            pygame.draw.circle(strat, (*CULOARE_REZULTAT[lovit.eticheta], 200), capat, max(2, s(3)))
+    ecran.blit(strat, (0, 0))
+    draw_wall(ecran, cam, sprites["zid"])
+    campion = evo.lovituri[evo.best]
+    pygame.draw.lines(ecran, (34, 197, 94), False, cam.proiecteaza(campion.drum), max(2, s(3)))
+    draw_ball(ecran, cam, campion.drum[-1])
+    draw_penguin(ecran, cam, sprites["executant"], sprites["loc_executant"])
+    draw_ball(ecran, cam, MINGE)
+
+
+def draw_chart(ecran, font, evo, x, y, w, h):
+    pygame.draw.rect(ecran, (30, 41, 59), (x, y, w, h), border_radius=s(6))
+    lo, hi = 0.0, max(max(evo.medii), 1.0)
+    for valori, culoare in ((evo.medii, (251, 146, 60)), (evo.cele_mai_bune, (56, 189, 248))):
+        if len(valori) > 1:
+            pygame.draw.lines(ecran, culoare, False, [
+                (x + s(8) + k / GENERATII * (w - s(16)), y + h - s(8) - (v - lo) / (hi - lo) * (h - s(16)))
+                for k, v in enumerate(valori)], max(1, s(2)))
+    linie_vinclu = y + h - s(8) - RAZA_VINCLU / (hi - lo) * (h - s(16))   # sub ea: vinclu
+    pygame.draw.line(ecran, (34, 120, 70), (x + s(8), linie_vinclu), (x + w - s(8), linie_vinclu), 1)
+    for k, (nume, culoare) in enumerate((("cel mai bun", (56, 189, 248)), ("media populatiei", (251, 146, 60)))):
+        ecran.blit(font.render(nume, True, culoare), (x + w - s(150), y + s(8) + s(18) * k))
+
+
+def draw_shot_panel(ecran, fonturi, lovit, titlu, x, selectat=None):
+    """Panoul pentru o lovitura: genele, rezultatul, detaliile si poarta vazuta din fata."""
+    mare, font, mic = fonturi
+    ecran.blit(mare.render(titlu, True, TEXT), (x, s(24)))
+    for k, (nume, unit, val) in enumerate(zip(NUME_GENE, UNITATI, lovit.gene)):
+        culoare = TEXT if k == selectat or selectat is None else GRI
+        if k == selectat:
+            pygame.draw.rect(ecran, (30, 41, 59), (x - s(8), s(60 + 28 * k), W - x - s(12), s(26)),
+                             border_radius=s(4))
+        ecran.blit(font.render(nume, True, culoare), (x, s(64 + 28 * k)))
+        ecran.blit(font.render(f"{val:6.1f} {unit}", True, culoare), (x + s(140), s(64 + 28 * k)))
+    ecran.blit(mare.render(TEXT_REZULTAT[lovit.eticheta], True, CULOARE_REZULTAT[lovit.eticheta]), (x, s(214)))
+    detalii = [f"fitness: {lovit.fitness:.3f}   zbor: {lovit.t_final:.2f} s"]
+    if lovit.q is not None and lovit.eticheta != "zid":
+        detalii.append(f"pana la cel mai apropiat colt: {distanta_vinclu(lovit.q):.2f} m")
+        detalii.append(f"portar: raza {raza_portar(lovit.t_final):.2f} m, minge la {distanta_portar(lovit.q):.2f} m")
+    for k, linie in enumerate(detalii):
+        ecran.blit(font.render(linie, True, GRI), (x, s(248 + 24 * k)))
+    draw_goal_front(ecran, mic, x, s(330), W - x - s(24), [lovit])
 
 
 def main():
@@ -610,7 +794,7 @@ def main():
     ecran = pygame.display.set_mode((W, H))
     pygame.display.set_caption("Lovitura libera: evolutie diferentiala")
     pygame.key.set_repeat(250, 40)
-    mare, font, mic = (pygame.font.Font(None, s(m)) for m in (34, 24, 20))
+    fonturi = mare, font, mic = tuple(pygame.font.Font(None, s(m)) for m in (34, 24, 20))
     ceas = pygame.time.Clock()
     cam = Camera()
     rng = np.random.default_rng()
@@ -618,14 +802,20 @@ def main():
     # terenul, poarta si plasa nu se schimba, deci le desenam o singura data
     fundal = pygame.Surface((SCENA, H))
     draw_pitch(fundal, cam)
-    sprite_zid = make_penguin((239, 68, 68), din_fata=True)
-    sprite_executant = make_penguin((34, 197, 94), din_fata=False)
-    sprite_portar = make_penguin(CULOARE_PORTAR, din_fata=True)
+    strat = pygame.Surface((SCENA, H), pygame.SRCALPHA)      # traiectoriile populatiei, transparente
     dreapta = np.array([SPRE_POARTA[1], -SPRE_POARTA[0]])
-    executant = MINGE[:2] - 0.9 * SPRE_POARTA - 0.7 * dreapta     # in spatele mingii, putin la stanga
+    sprites = {"zid": make_penguin((239, 68, 68), din_fata=True),
+               "executant": make_penguin((34, 197, 94), din_fata=False),
+               "portar": make_penguin(CULOARE_PORTAR, din_fata=True),
+               "loc_executant": np.r_[MINGE[:2] - 0.9 * SPRE_POARTA - 0.7 * dreapta, 0.0]}
 
-    lovit = Shot([24.0, 19.0, 0.0, -30.0, 0.0])
-    selectat, t_zbor = 0, None      # t_zbor = None: mingea inca sta pe loc
+    evo = Evolution(SEED)
+    mod = "evolutie"                 # "evolutie", "campion" (revezi lovitura unui campion) sau "manual"
+    durata_gen, trecut, pauza = 0.25, 0.0, False
+    gen_aleasa, lovit, t_zbor, selectat = 0, None, None, 0
+
+    def arata_campion(g):
+        return evo.campioni[g], 0.0           # lovitura si t_zbor: porneste imediat
 
     while True:
         dt = min(ceas.tick(60) / 1000, 0.05)
@@ -635,68 +825,101 @@ def main():
                 return
             if e.type != pygame.KEYDOWN:
                 continue
-            if e.key == pygame.K_SPACE:
-                t_zbor = 0.0
-            elif e.key == pygame.K_UP:
-                selectat = (selectat - 1) % len(NUME_GENE)
-            elif e.key == pygame.K_DOWN:
-                selectat = (selectat + 1) % len(NUME_GENE)
-            elif e.key in (pygame.K_LEFT, pygame.K_RIGHT):
-                pas = PAS_GENE[selectat] * (5 if e.mod & pygame.KMOD_SHIFT else 1)
-                gene = list(lovit.gene)
-                gene[selectat] += pas if e.key == pygame.K_RIGHT else -pas
-                gene[selectat] = min(max(gene[selectat], LIMITE_JOS[selectat]), LIMITE_SUS[selectat])
-                lovit, t_zbor = Shot(gene), None
-            elif e.key == pygame.K_r:
-                lovit, t_zbor = Shot(rng.uniform(LIMITE_JOS, LIMITE_SUS)), None
+            if e.key == pygame.K_m and mod != "manual":
+                mod, lovit, t_zbor, selectat = "manual", (lovit if mod == "campion" else evo.campioni[-1]), None, 0
+            elif e.key == pygame.K_e and mod != "evolutie":
+                mod = "evolutie"
+            elif mod == "evolutie":
+                if e.key == pygame.K_SPACE:
+                    pauza = not pauza
+                elif e.key == pygame.K_c:
+                    mod, gen_aleasa = "campion", evo.gen
+                    lovit, t_zbor = arata_campion(gen_aleasa)
+                elif e.key == pygame.K_r:
+                    evo, trecut = Evolution(evo.seed + 1), 0.0
+                elif e.key == pygame.K_UP:
+                    durata_gen = max(0.03, durata_gen / 2)
+                elif e.key == pygame.K_DOWN:
+                    durata_gen = min(2.0, durata_gen * 2)
+            elif mod == "campion":
+                if e.key == pygame.K_SPACE:
+                    t_zbor = 0.0
+                elif e.key == pygame.K_c:
+                    mod = "evolutie"
+                elif e.key in (pygame.K_LEFT, pygame.K_RIGHT):
+                    pas = 10 if e.mod & pygame.KMOD_SHIFT else 1
+                    gen_aleasa += pas if e.key == pygame.K_RIGHT else -pas
+                    gen_aleasa = min(max(gen_aleasa, 0), evo.gen)
+                    lovit, t_zbor = arata_campion(gen_aleasa)
+            elif mod == "manual":
+                if e.key == pygame.K_SPACE:
+                    t_zbor = 0.0
+                elif e.key == pygame.K_UP:
+                    selectat = (selectat - 1) % GENE
+                elif e.key == pygame.K_DOWN:
+                    selectat = (selectat + 1) % GENE
+                elif e.key in (pygame.K_LEFT, pygame.K_RIGHT):
+                    pas = PAS_GENE[selectat] * (5 if e.mod & pygame.KMOD_SHIFT else 1)
+                    gene = lovit.gene.copy()
+                    gene[selectat] += pas if e.key == pygame.K_RIGHT else -pas
+                    gene[selectat] = min(max(gene[selectat], LIMITE_JOS[selectat]), LIMITE_SUS[selectat])
+                    lovit, t_zbor = Shot(gene), None
+                elif e.key == pygame.K_r:
+                    lovit, t_zbor = Shot(rng.uniform(LIMITE_JOS, LIMITE_SUS)), None
 
-        if t_zbor is not None:
+        if mod == "evolutie" and not pauza:
+            trecut += dt
+            if trecut >= durata_gen and evo.gen < GENERATII:
+                evo.step()
+                trecut = 0.0
+                if evo.gen == GENERATII:              # evolutia s-a terminat: aratam lovitura campionului
+                    mod, gen_aleasa = "campion", evo.gen
+                    lovit, t_zbor = arata_campion(gen_aleasa)
+        if mod != "evolutie" and t_zbor is not None:
             t_zbor += INCETINIRE * dt
 
-        # ---- scena ----
         ecran.fill(PANOU)
         ecran.blit(fundal, (0, 0))
-        t = t_zbor or 0.0
-        minge = lovit.pozitie(t)
-        # zidul sare cand ajunge mingea la el (saritura maxima chiar atunci, ca in fizica)
-        sus = 0.0
-        if t_zbor is not None and lovit.t_zid is not None:
-            sus = SARITURA * max(0.0, 1 - ((t - lovit.t_zid) / 0.35) ** 2)
-        draw_penguin_tilted(ecran, cam, sprite_portar, *keeper_pose(lovit, t))   # cel mai departe: primul
-        mingea_dupa_zid = cam.in_camera(minge)[0, 2] > cam.in_camera(np.r_[ZID_CENTRU, 0])[0, 2]
-        if mingea_dupa_zid:
-            draw_ball(ecran, cam, minge)
-        for p in sorted(ZID_PINGUINI, key=lambda p: -cam.in_camera(np.r_[p, 0])[0, 2]):
-            draw_penguin(ecran, cam, sprite_zid, np.r_[p, sus])
-        drum = lovit.poz[lovit.timpi <= lovit.t_final]
-        pygame.draw.lines(ecran, (250, 204, 21), False, cam.proiecteaza(drum), max(1, s(1.5)))
-        if not mingea_dupa_zid:
-            draw_ball(ecran, cam, minge)
-        draw_penguin(ecran, cam, sprite_executant, np.r_[executant, 0.0])
-
-        # ---- panoul ----
         x = SCENA + s(24)
-        ecran.blit(mare.render("Lovitura libera (manual)", True, TEXT), (x, s(24)))
-        for k, (nume, unit, val) in enumerate(zip(NUME_GENE, UNITATI, lovit.gene)):
-            culoare = TEXT if k == selectat else GRI
-            if k == selectat:
-                pygame.draw.rect(ecran, (30, 41, 59), (x - s(8), s(60 + 28 * k), W - x - s(12), s(26)),
-                                 border_radius=s(4))
-            ecran.blit(font.render(nume, True, culoare), (x, s(64 + 28 * k)))
-            ecran.blit(font.render(f"{val:6.1f} {unit}", True, culoare), (x + s(140), s(64 + 28 * k)))
-        ecran.blit(mare.render(TEXT_REZULTAT[lovit.eticheta], True, CULOARE_REZULTAT[lovit.eticheta]), (x, s(220)))
-        detalii = [f"zbor: {lovit.t_final:.2f} s"]
-        if lovit.q is not None and lovit.eticheta != "zid":
-            detalii.append(f"pana la cel mai apropiat colt: {distanta_vinclu(lovit.q):.2f} m")
-            detalii.append(f"portar: raza {raza_portar(lovit.t_final):.2f} m, "
-                           f"minge la {distanta_portar(lovit.q):.2f} m")
-        for k, linie in enumerate(detalii):
-            ecran.blit(font.render(linie, True, GRI), (x, s(256 + 24 * k)))
-        draw_goal_front(ecran, mic, x, s(344), W - x - s(24), lovit.eticheta, lovit.q, lovit.t_final)
-        for k, linie in enumerate(("SUS / JOS alege parametrul", "STANGA / DREAPTA il modifica",
-                                   "  (cu SHIFT de 5 ori mai mult)", "SPATIU loveste", "R lovitura aleatoare",
-                                   "ESC iesire")):
-            ecran.blit(mic.render(linie, True, GRI), (x, s(560 + 22 * k)))
+        if mod == "evolutie":
+            draw_population(ecran, cam, sprites, evo, strat)
+            ecran.blit(mare.render(f"Generatia {evo.gen} / {GENERATII}", True, TEXT), (x, s(24)))
+            campion = evo.lovituri[evo.best]
+            for k, linie in enumerate((f"cel mai bun fitness: {evo.cele_mai_bune[-1]:.3f}",
+                                       f"media populatiei: {evo.medii[-1]:.2f}",
+                                       f"populatie {NP}, gene {GENE}, F {F}, CR {CR}, seed {evo.seed}")):
+                ecran.blit((font if k < 2 else mic).render(linie, True, GRI), (x, s(62 + 24 * k)))
+            ecran.blit(font.render("campion: " + TEXT_REZULTAT[campion.eticheta], True,
+                                   CULOARE_REZULTAT[campion.eticheta]), (x, s(140)))
+            numar = {}
+            for lov in evo.lovituri:
+                numar[lov.eticheta] = numar.get(lov.eticheta, 0) + 1
+            px = x
+            for et in ("vinclu", "gol", "aparat", "bara", "zid", "ratat", "pamant"):
+                if et in numar:
+                    text = mic.render(f"{et} {numar[et]}", True, CULOARE_REZULTAT[et])
+                    if px + text.get_width() > W - s(12):
+                        break
+                    ecran.blit(text, (px, s(170)))
+                    px += text.get_width() + s(12)
+            draw_chart(ecran, mic, evo, x, s(196), W - x - s(24), s(150))
+            ecran.blit(mic.render("fitness pe generatii (linia verde: vinclu)", True, GRI), (x, s(352)))
+            draw_goal_front(ecran, mic, x, s(380), W - x - s(24), evo.lovituri, evo.best)
+            taste = ("SPATIU pauza" + (" (activa)" if pauza else ""), "C revezi lovitura campionului",
+                     "M mod manual (porneste de la campion)", "R alt seed", "SUS / JOS viteza evolutiei",
+                     "ESC iesire")
+        else:
+            draw_shot(ecran, cam, sprites, lovit, t_zbor)
+            if mod == "campion":
+                draw_shot_panel(ecran, fonturi, lovit, f"Campionul generatiei {gen_aleasa}", x)
+                taste = ("SPATIU loveste din nou", "STANGA / DREAPTA alta generatie", "  (cu SHIFT cate 10)",
+                         "C / E inapoi la evolutie", "M modifica lovitura manual", "ESC iesire")
+            else:
+                draw_shot_panel(ecran, fonturi, lovit, "Mod manual", x, selectat)
+                taste = ("SUS / JOS alege gena, STANGA / DREAPTA", "  o modifica (cu SHIFT de 5 ori mai mult)",
+                         "SPATIU loveste", "R lovitura aleatoare", "E inapoi la evolutie", "ESC iesire")
+        for k, linie in enumerate(taste):
+            ecran.blit(mic.render(linie, True, GRI), (x, s(578 + 22 * k)))
         pygame.display.flip()
 
 if __name__ == "__main__":

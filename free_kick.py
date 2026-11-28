@@ -121,7 +121,7 @@ DIST_ZID = 9.15                               # distanta minima a zidului fata d
 PINGUINI_ZID = 4
 LATIME_PINGUIN = 0.5                          # cat ocupa un pinguin in zid (aproximativ, ca un om)
 INALTIME_PINGUIN = 1.8                        # ca un om, cum am stabilit
-SARITURA = 0.2                                # cat sare zidul la executie (presupunere)
+SARITURA = 0.3                                # cat sare zidul la executie (ales de noi)
 RAZA_VINCLU = 0.40                            # cat de departe de colt poate fi centrul mingii
 
 
@@ -152,8 +152,9 @@ COLTURI = np.array([[-POARTA_LATIME / 2, POARTA_INALTIME], [POARTA_LATIME / 2, P
 
 # portarul: sta pe linia portii si poate atinge mingea intr-un cerc (in planul portii) care creste in timp.
 # Toate valorile de mai jos sunt presupuneri de ordin de marime, nu masuratori.
+PORTAR_INALTIME = 1.9      # inaltimea portarului (m); in calcul conteaza doar zona de mai jos, el e pentru desen
 PORTAR_CENTRU_Z = 1.0      # inaltimea centrului zonei pe care o acopera (m)
-PORTAR_RAZA_0 = 1.0        # cat acopera din picioare, doar cu bratele (m)
+PORTAR_RAZA_0 = 1.5        # cat acopera din picioare, doar cu bratele (m)
 PORTAR_REACTIE = 0.3       # dupa cat timp incepe sa se arunce (s); include ca vede mingea abia dupa zid
 PORTAR_VITEZA = 3.0        # cu cat creste raza pe secunda cat se arunca (m/s)
 PORTAR_RAZA_MAX = 3.3      # cat de departe ajunge cel mult, plonjand (m)
@@ -183,6 +184,17 @@ def raza_portar(t):
 def distanta_portar(punct):
     """Distanta de la centrul zonei portarului la marginea mingii, in planul portii."""
     return math.hypot(punct[0] - PORTAR_X, punct[2] - PORTAR_CENTRU_Z) - RAZA
+
+
+def spatiu_bare(punct):
+    """Cat loc ramane (m) intre minge si cel mai apropiat stalp sau transversala; sub 0 = le atinge."""
+    return min(POARTA_LATIME / 2 - abs(punct[0]), POARTA_INALTIME - punct[2]) - RAZA
+
+
+def marja_vinclu(punct, t):
+    """Marja de eroare a unui vinclu (m): cel mai mic dintre spatiul pana la bare, cat mai e pana iese
+    din zona de vinclu si cat i-a mai lipsit portarului. Cu cat e mai mare, cu atat lovitura e mai sigura."""
+    return min(spatiu_bare(punct), RAZA_VINCLU - distanta_vinclu(punct), distanta_portar(punct) - raza_portar(t))
 
 
 def distanta_vinclu(punct):
@@ -226,8 +238,8 @@ def rezultat(timpi, pozitii, viteze):
 # e paralel cu viteza, deci w x v = 0 si nu curbeaza mingea.
 NUME_GENE = ["viteza", "elevatie", "directie", "efect", "topspin"]
 UNITATI = ["m/s", "grade", "grade", "rad/s", "rad/s"]
-LIMITE_JOS = [15.0, 0.0, -30.0, -90.0, -60.0]
-LIMITE_SUS = [35.0, 35.0, 30.0, 90.0, 60.0]
+LIMITE_JOS = [20.0, 0.0, -30.0, -90.0, -60.0]
+LIMITE_SUS = [50.0, 35.0, 30.0, 90.0, 60.0]
 SPRE_POARTA = -MINGE[:2] / np.hypot(*MINGE[:2])     # directia minge -> centrul portii (x, y)
 
 
@@ -257,6 +269,9 @@ def zbor(gene):
 # Il minimizam. Baza e distanta (in planul portii) de la centrul mingii la cel mai apropiat colt de sus,
 # masurata acolo unde ar trece mingea daca n-ar exista zidul si portarul. Peste ea punem penalizari,
 # fiecare continua (cat a lipsit), ca DE sa aiba directie si cand lovitura inca e proasta.
+# Odata ajunsa in vinclu, nu mai vrem "cat mai aproape de colt" (asta o duce in bara), ci marja de eroare
+# cat mai mare: fitness = RAZA_VINCLU - marja. E continuu la marginea zonei (marja 0 -> fitness 0.40),
+# iar cel mai bun vinclu posibil are marja ~0.10 m (fitness ~0.30).
 PEN_ZID = 3.0          # + cat de jos a trecut fata de cat trebuia ca sa sara de zid
 PEN_PORTAR = 1.0       # + cat de adanc a intrat mingea in zona portarului
 PEN_BARA = 1.0
@@ -280,6 +295,8 @@ def score(timpi, poz, vit):
     if poarta is None:                       # n-a ajuns la poarta (a cazut, poate dupa ce a lovit zidul)
         return PEN_PAMANT + max(0.0, poz[-1][1]), eticheta, q, t
     t_poarta, q_poarta = poarta
+    if eticheta == "vinclu":
+        return RAZA_VINCLU - marja_vinclu(q_poarta, t_poarta), eticheta, q, t
     fitness = distanta_vinclu(q_poarta)
     if eticheta == "zid":
         fitness += PEN_ZID + (INALTIME_PINGUIN + SARITURA + RAZA - q[2])
@@ -348,10 +365,10 @@ def check():
     jumatate = POARTA_LATIME / 2
     assert in_vid(jumatate - 0.25, POARTA_INALTIME - 0.25, 0.8)[0] == "vinclu"   # vinclul departat
     assert in_vid(-jumatate + 0.25, POARTA_INALTIME - 0.25, 1.3)[0] == "vinclu"  # vinclul apropiat, peste zid
-    assert in_vid(jumatate - 0.8, 0.5, 0.6)[0] == "gol"                           # jos, langa bara departata
+    assert in_vid(jumatate - 0.8, 0.5, 0.5)[0] == "gol"                           # jos, langa bara departata
     assert in_vid(jumatate - 0.4, POARTA_INALTIME - 0.4, 0.7)[0] == "gol"        # la 0.57 m de colt: nu e vinclu
     assert in_vid(jumatate + 0.04, 1.0)[0] == "bara"                              # in stalpul departat
-    assert in_vid(0.0, POARTA_INALTIME + 0.1)[0] == "bara"                        # in transversala
+    assert in_vid(1.0, POARTA_INALTIME + 0.1)[0] == "bara"                        # in transversala
     assert in_vid(jumatate + 1.0, 1.0)[0] == "ratat"
     assert in_vid(0.0, 3.5)[0] == "ratat"
     assert rezultat(*simuleaza(MINGE, [0, -8, 2], [0, 0, 0]))[0] == "pamant"     # prea slab
@@ -381,8 +398,14 @@ def check():
     assert abs(np.linalg.norm(v0) - baza[0]) < 1e-9
 
     # 9. fitness-ul: vinclu < gol (nu in vinclu) si orice lovitura reusita e sub orice penalizare
-    gol = evaluate([30.0, 14.0, -8.0, 0.0, 0.0])                                 # gol, dar nu vinclu
+    gol = evaluate([40.0, 10.0, -8.0, 0.0, 0.0])                                 # gol, dar nu vinclu
     assert gol[1] == "gol" and RAZA_VINCLU < gol[0] < PEN_BARA
+
+    # marja: cel mai bun vinclu posibil (fara portar) are spatiu egal pana la bare si pana la marginea zonei
+    a = (RAZA_VINCLU + RAZA) / (1 + math.sqrt(2))          # distanta optima de la colt pe fiecare axa
+    ideal = np.array([-POARTA_LATIME / 2 + a, 0.0, POARTA_INALTIME - a])
+    assert abs(spatiu_bare(ideal) - (RAZA_VINCLU - distanta_vinclu(ideal))) < 1e-9
+    assert abs(spatiu_bare(ideal) - 0.1013) < 1e-3
 
     # 10. DE gaseste vinclul si bate cautarea aleatoare cu acelasi numar de evaluari
     for seed in (1, 2, 3):
@@ -534,10 +557,10 @@ def draw_penguin(ecran, cam, sprite, picioare):
     ecran.blit(pygame.transform.smoothscale(sprite, (w, h)), (jos[0] - w / 2, jos[1] - h))
 
 
-def draw_penguin_tilted(ecran, cam, sprite, centru, sus):
+def draw_penguin_tilted(ecran, cam, sprite, centru, sus, inaltime=INALTIME_PINGUIN):
     """Pinguin cu centrul corpului in `centru` (3D), inclinat astfel incat capul sa fie in directia `sus` (3D)."""
     m = cam.scara(centru)
-    h = max(4, int(INALTIME_PINGUIN * m))
+    h = max(4, int(inaltime * m))
     w = max(2, int(h / 3))
     a, b = cam.proiecteaza([centru, centru + 0.5 * np.asarray(sus)])
     unghi = math.degrees(math.atan2(-(b[1] - a[1]), b[0] - a[0])) - 90   # cat rotim fata de "in picioare"
@@ -551,7 +574,7 @@ def keeper_pose(lovit, t):
     Dupa PORTAR_REACTIE se arunca spre punctul pe unde trece mingea, cu PORTAR_VITEZA, doar cat ii trebuie
     ca sa o atinga, si cel mult cat ii permite PORTAR_RAZA_MAX. Aceleasi numere ca in raza_portar().
     """
-    corp = np.array([PORTAR_X, 0.0, INALTIME_PINGUIN / 2])
+    corp = np.array([PORTAR_X, 0.0, PORTAR_INALTIME / 2])
     sus = np.array([0.0, 0.0, 1.0])
     if lovit.q is None or lovit.eticheta in ("zid", "pamant"):
         return corp, sus
@@ -718,7 +741,8 @@ def draw_shot(ecran, cam, sprites, lovit, t_zbor):
     sus = 0.0      # zidul sare cand ajunge mingea la el (saritura maxima chiar atunci, ca in fizica)
     if t_zbor is not None and lovit.t_zid is not None:
         sus = SARITURA * max(0.0, 1 - ((t - lovit.t_zid) / 0.35) ** 2)
-    draw_penguin_tilted(ecran, cam, sprites["portar"], *keeper_pose(lovit, t if t_zbor is not None else 0.0))
+    draw_penguin_tilted(ecran, cam, sprites["portar"], *keeper_pose(lovit, t if t_zbor is not None else 0.0),
+                        inaltime=PORTAR_INALTIME)
     mingea_dupa_zid = cam.in_camera(minge)[0, 2] > cam.in_camera(np.r_[ZID_CENTRU, 0])[0, 2]
     if mingea_dupa_zid:
         draw_ball(ecran, cam, minge)
@@ -736,8 +760,8 @@ def draw_wall(ecran, cam, sprite, sus=0.0):
 
 def draw_population(ecran, cam, sprites, evo, strat):
     """Scena in timpul evolutiei: traiectoriile tuturor indivizilor, campionul cu verde."""
-    draw_penguin_tilted(ecran, cam, sprites["portar"], np.array([PORTAR_X, 0.0, INALTIME_PINGUIN / 2]),
-                        np.array([0.0, 0.0, 1.0]))
+    draw_penguin_tilted(ecran, cam, sprites["portar"], np.array([PORTAR_X, 0.0, PORTAR_INALTIME / 2]),
+                        np.array([0.0, 0.0, 1.0]), inaltime=PORTAR_INALTIME)
     strat.fill((0, 0, 0, 0))
     for i, lovit in enumerate(evo.lovituri):
         if i != evo.best:
@@ -782,10 +806,14 @@ def draw_shot_panel(ecran, fonturi, lovit, titlu, x, selectat=None):
     detalii = [f"fitness: {lovit.fitness:.3f}   zbor: {lovit.t_final:.2f} s"]
     if lovit.q is not None and lovit.eticheta != "zid":
         detalii.append(f"pana la cel mai apropiat colt: {distanta_vinclu(lovit.q):.2f} m")
+        if lovit.eticheta in ("vinclu", "gol", "aparat"):         # doar daca a trecut printre bare
+            detalii.append(f"spatiu pana la bare: {spatiu_bare(lovit.q):.2f} m"
+                           + (f", marja: {marja_vinclu(lovit.q, lovit.t_final):.2f} m"
+                              if lovit.eticheta == "vinclu" else ""))
         detalii.append(f"portar: raza {raza_portar(lovit.t_final):.2f} m, minge la {distanta_portar(lovit.q):.2f} m")
     for k, linie in enumerate(detalii):
         ecran.blit(font.render(linie, True, GRI), (x, s(248 + 24 * k)))
-    draw_goal_front(ecran, mic, x, s(330), W - x - s(24), [lovit])
+    draw_goal_front(ecran, mic, x, s(356), W - x - s(24), [lovit])
 
 
 def main():

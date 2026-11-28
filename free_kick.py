@@ -8,6 +8,7 @@ x merge de-a lungul liniei portii, y spre teren (de la poarta spre minge), z in 
 Mingea pleaca de la y > 0 si zboara spre y = 0 (planul portii).
 
 Pasul 3: fereastra pygame, deocamdata in mod manual (alegi tu genele si vezi ce iese).
+Pasul 4: portarul.
 
 Rulare: python free_kick.py          (fereastra)
         python free_kick.py --check  (verificare fara fereastra)
@@ -143,17 +144,52 @@ PLAN_ZID = (np.r_[ZID_CENTRU, 0.0], np.r_[MINGE[:2] - ZID_CENTRU, 0.0] / DIST_ZI
 COLTURI = np.array([[-POARTA_LATIME / 2, POARTA_INALTIME], [POARTA_LATIME / 2, POARTA_INALTIME]])  # (x, z)
 
 
+# portarul: sta pe linia portii si poate atinge mingea intr-un cerc (in planul portii) care creste in timp.
+# Toate valorile de mai jos sunt presupuneri de ordin de marime, nu masuratori.
+PORTAR_CENTRU_Z = 1.0      # inaltimea centrului zonei pe care o acopera (m)
+PORTAR_RAZA_0 = 1.0        # cat acopera din picioare, doar cu bratele (m)
+PORTAR_REACTIE = 0.3       # dupa cat timp incepe sa se arunce (s); include ca vede mingea abia dupa zid
+PORTAR_VITEZA = 3.0        # cu cat creste raza pe secunda cat se arunca (m/s)
+PORTAR_RAZA_MAX = 3.3      # cat de departe ajunge cel mult, plonjand (m)
+PORTAR_DEPLASARE = 0.5     # cat se muta de pe bisectoare spre partea neacoperita de zid (m)
+
+
+def build_keeper():
+    """x-ul portarului: pe bisectoarea unghiului minge-stalpi (pozitia clasica), mutat spre partea fara zid.
+
+    Bisectoarea imparte linia portii in raportul distantelor de la minge la cei doi stalpi.
+    """
+    stalpi = np.array([-POARTA_LATIME / 2, POARTA_LATIME / 2])
+    d = np.hypot(stalpi - MINGE[0], MINGE[1])
+    x_bisectoare = stalpi[0] + POARTA_LATIME * d[0] / (d[0] + d[1])
+    parte_libera = -math.copysign(1.0, MINGE[0] or -1.0)      # zidul e pe partea mingii
+    return x_bisectoare + parte_libera * PORTAR_DEPLASARE
+
+
+PORTAR_X = build_keeper()
+
+
+def raza_portar(t):
+    """Cat de departe (de la centrul zonei lui) poate atinge portarul mingea la momentul t."""
+    return min(PORTAR_RAZA_MAX, PORTAR_RAZA_0 + PORTAR_VITEZA * max(0.0, t - PORTAR_REACTIE))
+
+
+def distanta_portar(punct):
+    """Distanta de la centrul zonei portarului la marginea mingii, in planul portii."""
+    return math.hypot(punct[0] - PORTAR_X, punct[2] - PORTAR_CENTRU_Z) - RAZA
+
+
 def distanta_vinclu(punct):
     """Distanta (in planul portii) de la centrul mingii la cel mai apropiat colt de sus."""
     return float(np.hypot(*(COLTURI - punct[[0, 2]]).T).min())
 
 
 def rezultat(timpi, pozitii, viteze):
-    """Ce s-a intamplat cu lovitura: 'zid', 'pamant', 'bara', 'ratat', 'gol' sau 'vinclu'.
+    """Ce s-a intamplat cu lovitura: 'zid', 'pamant', 'bara', 'ratat', 'aparat', 'gol' sau 'vinclu'.
 
     Intoarce (eticheta, punctul unde a trecut prin planul zidului sau al portii sau None, momentul).
     Simplificare: zidul e un dreptunghi (latimea zidului x inaltimea pinguinilor + saritura),
-    iar barele le verificam doar in planul portii.
+    iar barele si portarul le verificam doar in planul portii.
     """
     zid = trecere(timpi, pozitii, viteze, *PLAN_ZID)
     if zid is not None:
@@ -174,6 +210,8 @@ def rezultat(timpi, pozitii, viteze):
         return "bara", q, t
     if x > POARTA_LATIME / 2 or z > POARTA_INALTIME:
         return "ratat", q, t
+    if distanta_portar(q) <= raza_portar(t):
+        return "aparat", q, t
     return ("vinclu" if distanta_vinclu(q) <= RAZA_VINCLU else "gol"), q, t
 
 
@@ -255,15 +293,22 @@ def check():
         return rezultat(*simuleaza(MINGE, lovitura_in_vid(tinta, durata), [0, 0, 0], rho=0))
 
     jumatate = POARTA_LATIME / 2
-    assert in_vid(jumatate - 0.25, POARTA_INALTIME - 0.25)[0] == "vinclu"      # vinclul departat
+    assert in_vid(jumatate - 0.25, POARTA_INALTIME - 0.25, 0.8)[0] == "vinclu"   # vinclul departat
     assert in_vid(-jumatate + 0.25, POARTA_INALTIME - 0.25, 1.3)[0] == "vinclu"  # vinclul apropiat, peste zid
-    assert in_vid(jumatate - 0.8, 0.5)[0] == "gol"                                # jos, langa bara departata
-    assert in_vid(jumatate - 0.4, POARTA_INALTIME - 0.4)[0] == "gol"             # la 0.57 m de colt: nu e vinclu
+    assert in_vid(jumatate - 0.8, 0.5, 0.6)[0] == "gol"                           # jos, langa bara departata
+    assert in_vid(jumatate - 0.4, POARTA_INALTIME - 0.4, 0.7)[0] == "gol"        # la 0.57 m de colt: nu e vinclu
     assert in_vid(jumatate + 0.04, 1.0)[0] == "bara"                              # in stalpul departat
     assert in_vid(0.0, POARTA_INALTIME + 0.1)[0] == "bara"                        # in transversala
     assert in_vid(jumatate + 1.0, 1.0)[0] == "ratat"
     assert in_vid(0.0, 3.5)[0] == "ratat"
     assert rezultat(*simuleaza(MINGE, [0, -8, 2], [0, 0, 0]))[0] == "pamant"     # prea slab
+
+    # 8. portarul: sta intre stalpi, spre partea fara zid; apara ce vine incet sau aproape de el
+    assert -jumatate < PORTAR_X < jumatate and PORTAR_X * MINGE[0] < 0
+    assert raza_portar(0.0) == PORTAR_RAZA_0 and raza_portar(10.0) == PORTAR_RAZA_MAX
+    assert in_vid(PORTAR_X, 1.0, 0.5)[0] == "aparat"                              # drept in el
+    assert in_vid(jumatate - 0.25, POARTA_INALTIME - 0.25, 1.5)[0] == "aparat"   # vinclu, dar prea incet
+    assert in_vid(jumatate - 0.8, 0.5, 1.2)[0] == "aparat"                        # jos, dar prea incet
 
     # 7. sensurile genelor: directie si efect pozitive -> spre dreapta executantului; topspin -> mai jos
     dreapta = np.array([SPRE_POARTA[1], -SPRE_POARTA[0]])
@@ -308,10 +353,12 @@ APROAPE = 0.3                  # ce e mai aproape de camera de atat nu se desene
 INCETINIRE = 0.5               # zborul mingii ruleaza la jumatate din viteza reala
 CER, IARBA, IARBA_2, LINII = (186, 214, 236), (74, 140, 72), (66, 128, 64), (236, 240, 236)
 PANOU, TEXT, GRI = (15, 23, 42), (226, 232, 240), (148, 163, 184)
-CULOARE_REZULTAT = {"vinclu": (34, 197, 94), "gol": (56, 189, 248), "bara": (249, 115, 22),
-                    "zid": (239, 68, 68), "ratat": (148, 163, 184), "pamant": (148, 163, 184)}
-TEXT_REZULTAT = {"vinclu": "VINCLU!", "gol": "gol, dar nu in vinclu", "bara": "bara",
-                 "zid": "in zid", "ratat": "pe langa / peste poarta", "pamant": "a cazut inainte de poarta"}
+CULOARE_REZULTAT = {"vinclu": (34, 197, 94), "gol": (56, 189, 248), "bara": (249, 115, 22), "zid": (239, 68, 68),
+                    "aparat": (168, 85, 247), "ratat": (148, 163, 184), "pamant": (148, 163, 184)}
+TEXT_REZULTAT = {"vinclu": "VINCLU!", "gol": "gol, dar nu in vinclu", "bara": "bara", "zid": "in zid",
+                 "aparat": "aparat de portar", "ratat": "pe langa / peste poarta",
+                 "pamant": "a cazut inainte de poarta"}
+CULOARE_PORTAR = (168, 85, 247)
 PAS_GENE = [0.5, 0.5, 0.5, 5.0, 5.0]   # cat se schimba o gena la o apasare de tasta
 
 
@@ -421,6 +468,42 @@ def draw_penguin(ecran, cam, sprite, picioare):
     ecran.blit(pygame.transform.smoothscale(sprite, (w, h)), (jos[0] - w / 2, jos[1] - h))
 
 
+def draw_penguin_tilted(ecran, cam, sprite, centru, sus):
+    """Pinguin cu centrul corpului in `centru` (3D), inclinat astfel incat capul sa fie in directia `sus` (3D)."""
+    m = cam.scara(centru)
+    h = max(4, int(INALTIME_PINGUIN * m))
+    w = max(2, int(h / 3))
+    a, b = cam.proiecteaza([centru, centru + 0.5 * np.asarray(sus)])
+    unghi = math.degrees(math.atan2(-(b[1] - a[1]), b[0] - a[0])) - 90   # cat rotim fata de "in picioare"
+    rotit = pygame.transform.rotate(pygame.transform.smoothscale(sprite, (w, h)), unghi)
+    ecran.blit(rotit, rotit.get_rect(center=(round(a[0]), round(a[1]))))
+
+
+def keeper_pose(lovit, t):
+    """Unde e corpul portarului si incotro ii e capul la momentul t (pentru desen).
+
+    Dupa PORTAR_REACTIE se arunca spre punctul pe unde trece mingea, cu PORTAR_VITEZA, doar cat ii trebuie
+    ca sa o atinga, si cel mult cat ii permite PORTAR_RAZA_MAX. Aceleasi numere ca in raza_portar().
+    """
+    corp = np.array([PORTAR_X, 0.0, INALTIME_PINGUIN / 2])
+    sus = np.array([0.0, 0.0, 1.0])
+    if lovit.q is None or lovit.eticheta in ("zid", "pamant"):
+        return corp, sus
+    spre = np.array([lovit.q[0] - PORTAR_X, 0.0, lovit.q[2] - PORTAR_CENTRU_Z])
+    distanta = np.linalg.norm(spre)
+    if distanta < 1e-9:
+        return corp, sus
+    u = spre / distanta
+    maxim = PORTAR_RAZA_MAX - PORTAR_RAZA_0
+    necesar = min(max(0.0, distanta - RAZA - PORTAR_RAZA_0), maxim)
+    mers = min(necesar, PORTAR_VITEZA * max(0.0, min(t, lovit.t_final) - PORTAR_REACTIE))
+    corp = corp + mers * u
+    corp[2] = max(corp[2], 0.35)                    # nu intra in pamant cand plonjeaza jos
+    f = mers / necesar if necesar > 1e-9 else 0.0   # cat de culcat e (0 = in picioare, 1 = intins spre minge)
+    sus = (1 - f) * sus + f * u
+    return corp, sus / np.linalg.norm(sus)
+
+
 def draw_pitch(ecran, cam):
     """Cerul, iarba in dungi, liniile terenului, plasa, zonele de vinclu si poarta."""
     ecran.fill(IARBA, (0, 0, SCENA, H))
@@ -473,7 +556,7 @@ def draw_ball(ecran, cam, p):
     pygame.draw.circle(ecran, (30, 30, 30), centru, max(2, RAZA * m), 1)
 
 
-def draw_goal_front(ecran, font, x, y, w, eticheta, q):
+def draw_goal_front(ecran, font, x, y, w, eticheta, q, t):
     """Poarta vazuta de la executant (mica, in panou), cu punctul pe unde a trecut mingea.
 
     Atentie la oglindire: executantul priveste spre -y, deci dreapta lui e -x.
@@ -494,6 +577,13 @@ def draw_goal_front(ecran, font, x, y, w, eticheta, q):
     pygame.draw.lines(ecran, (250, 250, 250), False, [px(-j, 0), px(-j, POARTA_INALTIME), px(j, POARTA_INALTIME),
                                                        px(j, 0)], max(2, s(3)))
     pygame.draw.line(ecran, (100, 116, 139), px(-4.5, 0), px(4.5, 0), 1)
+    # portarul: pozitia lui si cat acoperea cand a ajuns mingea (pentru centrul mingii: + RAZA)
+    ecran.set_clip(pygame.Rect(x, y, w, h))
+    if q is not None and eticheta not in ("zid", "pamant"):
+        pygame.draw.circle(ecran, CULOARE_PORTAR, px(PORTAR_X, PORTAR_CENTRU_Z),
+                           (raza_portar(t) + RAZA) * scala, max(1, s(2)))
+    pygame.draw.circle(ecran, CULOARE_PORTAR, px(PORTAR_X, PORTAR_CENTRU_Z), max(3, s(5)))
+    ecran.set_clip(None)
     if q is not None and eticheta != "zid" and -4.5 < q[0] < 4.5 and 0 < q[2] < 3:
         pygame.draw.circle(ecran, CULOARE_REZULTAT[eticheta], px(q[0], q[2]), max(3, RAZA * scala))
     ecran.blit(font.render("poarta, vazuta de la executant", True, GRI), (x, y + h + s(4)))
@@ -530,6 +620,7 @@ def main():
     draw_pitch(fundal, cam)
     sprite_zid = make_penguin((239, 68, 68), din_fata=True)
     sprite_executant = make_penguin((34, 197, 94), din_fata=False)
+    sprite_portar = make_penguin(CULOARE_PORTAR, din_fata=True)
     dreapta = np.array([SPRE_POARTA[1], -SPRE_POARTA[0]])
     executant = MINGE[:2] - 0.9 * SPRE_POARTA - 0.7 * dreapta     # in spatele mingii, putin la stanga
 
@@ -571,6 +662,7 @@ def main():
         sus = 0.0
         if t_zbor is not None and lovit.t_zid is not None:
             sus = SARITURA * max(0.0, 1 - ((t - lovit.t_zid) / 0.35) ** 2)
+        draw_penguin_tilted(ecran, cam, sprite_portar, *keeper_pose(lovit, t))   # cel mai departe: primul
         mingea_dupa_zid = cam.in_camera(minge)[0, 2] > cam.in_camera(np.r_[ZID_CENTRU, 0])[0, 2]
         if mingea_dupa_zid:
             draw_ball(ecran, cam, minge)
@@ -596,9 +688,11 @@ def main():
         detalii = [f"zbor: {lovit.t_final:.2f} s"]
         if lovit.q is not None and lovit.eticheta != "zid":
             detalii.append(f"pana la cel mai apropiat colt: {distanta_vinclu(lovit.q):.2f} m")
+            detalii.append(f"portar: raza {raza_portar(lovit.t_final):.2f} m, "
+                           f"minge la {distanta_portar(lovit.q):.2f} m")
         for k, linie in enumerate(detalii):
             ecran.blit(font.render(linie, True, GRI), (x, s(256 + 24 * k)))
-        draw_goal_front(ecran, mic, x, s(320), W - x - s(24), lovit.eticheta, lovit.q)
+        draw_goal_front(ecran, mic, x, s(344), W - x - s(24), lovit.eticheta, lovit.q, lovit.t_final)
         for k, linie in enumerate(("SUS / JOS alege parametrul", "STANGA / DREAPTA il modifica",
                                    "  (cu SHIFT de 5 ori mai mult)", "SPATIU loveste", "R lovitura aleatoare",
                                    "ESC iesire")):

@@ -2,6 +2,7 @@ import os
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import AutoMinorLocator, FormatStrFormatter
 from sklearn.metrics import ConfusionMatrixDisplay
 
 
@@ -14,22 +15,35 @@ def save_figure(figure, results_folder, file_name):
 
 def plot_convergence(history, mean_history, results_folder="results"):
     figure, convergence_axis = plt.subplots(figsize=(8, 5))
-    generations = range(1, len(history) + 1)
-    convergence_axis.plot(generations, [value * 100 for value in history], marker="o", label="Cel mai bun")
-    convergence_axis.plot(generations, [value * 100 for value in mean_history], marker="s", label="Media populatiei")
+    generations = list(range(1, len(history) + 1))
+    convergence_axis.plot(generations, [value * 100 for value in history],
+                          marker="o", label="Cel mai bun", clip_on=False)
+    convergence_axis.plot(generations, [value * 100 for value in mean_history],
+                          marker="s", label="Media populatiei", clip_on=False)
     convergence_axis.set_xlabel("Generatia")
     convergence_axis.set_ylabel("Acuratete CV (%)")
     convergence_axis.set_title("Convergenta DE")
-    convergence_axis.set_ylim(max(0, min(mean_history) * 100 - 2), 100.5)
-    convergence_axis.legend()
-    convergence_axis.grid(True)
+    convergence_axis.set_xticks(generations)
+    convergence_axis.set_xlim(0.5, len(generations) + 1)
+    convergence_axis.set_ylim(max(0, min(mean_history) * 100 - 2), 100)
+    convergence_axis.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
+    convergence_axis.yaxis.set_minor_locator(AutoMinorLocator())
+    convergence_axis.grid(True, which="major")
+    convergence_axis.grid(True, which="minor", axis="y", alpha=0.3)
+
+    best_final = history[-1] * 100
+    mean_final = mean_history[-1] * 100
+    convergence_axis.annotate(f"{best_final:.2f}%", (generations[-1], best_final), textcoords="offset points", xytext=(0, 8), ha="center")
+    convergence_axis.annotate(f"{mean_final:.2f}%", (generations[-1], mean_final), textcoords="offset points", xytext=(0, -15), ha="center")
+    convergence_axis.legend(loc="lower right")
     figure.tight_layout()
     save_figure(figure, results_folder, "convergence.png")
+
 
 def plot_confusion_matrix(splitted, y_pred, results_folder="results"):
     figure, confusion_matrix_axis = plt.subplots(figsize=(7, 6))
     ConfusionMatrixDisplay.from_predictions(splitted["y_test"], y_pred, ax=confusion_matrix_axis)
-    confusion_matrix_axis.set_title("Matricea de confuzie ")
+    confusion_matrix_axis.set_title("Matricea de confuzie")
     figure.tight_layout()
     save_figure(figure, results_folder, "confusion_matrix.png")
 
@@ -50,10 +64,3 @@ def plot_digits(splitted, y_pred, results_folder="results"):
     figure.suptitle("Cate un exemplu din fiecare cifra pentru testare")
     figure.tight_layout()
     save_figure(figure, results_folder, "digits.png")
-
-
-def plot_all(splitted, y_pred, history, results_folder="results"):
-    plot_convergence(history, results_folder)
-    plot_confusion_matrix(splitted, y_pred, results_folder)
-    plot_digits(splitted, y_pred, results_folder)
-    plt.show()

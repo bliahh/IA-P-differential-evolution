@@ -1,25 +1,18 @@
+import json
 import os
+import time
 
 from sklearn.metrics import accuracy_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-
 from common.DifferentialEvolution import *
 from fitness import kernels
 from sklearn.svm import SVC
-
 from hiperparams.dataset import make_split
 from hiperparams.fitness import make_fitness
 from hiperparams.plot import  plot_convergence, plot_confusion_matrix, plot_digits
+import config
 
-DATASETS = [
-    "digits",
-    "wine",
-    "breast_cancer",
-    "iris",
-    "vehicle",
-    "penguin"
-]
 
 def run(population_size,no_genes,upper_genes_limit,lower_genes_limit,max_generations,f,cr,seed,dataset_name):
 
@@ -61,19 +54,31 @@ def run(population_size,no_genes,upper_genes_limit,lower_genes_limit,max_generat
 
 
 if __name__ == "__main__":
-
-    for dataset_name in DATASETS:
+    summary = {}
+    for dataset_name in config.DATASETS:
+        start = time.perf_counter()
         C, gamma, kernel, accuracy, history, best_cv, best = run(
-            population_size=15,
-            no_genes=3,
-            upper_genes_limit=[5, 0, 4],
-            lower_genes_limit=[-2, -5, 0],
-            max_generations=20,
-            f=0.8,
-            cr=0.9,
-            seed=42,
+            population_size=config.population_size,
+            no_genes=config.no_genes,
+            upper_genes_limit=config.upper_genes_limit,
+            lower_genes_limit=config.lower_genes_limit,
+            max_generations=config.max_generations,
+            f=config.f,
+            cr=config.cr,
+            seed=config.seed,
             dataset_name=dataset_name)
         print(f"CV: {best_cv:.4f}   Test: {accuracy:.4f}")
-
+        summary[dataset_name] = {
+            "cv_accuracy": float(best_cv),
+            "test_accuracy": float(accuracy),
+            "C": float(C),
+            "gamma": float(gamma),
+            "kernel": kernel,
+            "duration": time.perf_counter() - start,
+        }
+        os.makedirs("results", exist_ok=True)
+        with open(os.path.join("results", "summary.json"), "w") as file:
+            json.dump(summary, file, indent=4)
+        print("Rezultate salvate in: results/summary.json")
 
 

@@ -1,0 +1,90 @@
+{
+    "digits": {
+        "cv_accuracy": 0.9881678281068526,
+        "test_accuracy": 0.9944444444444445,
+        "C": 48.96561592719478,
+        "gamma": 0.009969865253367927,
+        "kernel": "poly",
+        "duration": 42.76070939800047
+    },
+    "wine": {
+        "cv_accuracy": 0.993103448275862,
+        "test_accuracy": 1.0,
+        "C": 0.010158150083653074,
+        "gamma": 1.6051520040274296,
+        "kernel": "linear",
+        "duration": 3.3088438779996068
+    },
+    "breast_cancer": {
+        "cv_accuracy": 0.9802197802197803,
+        "test_accuracy": 0.9824561403508771,
+        "C": 0.06605375994819976,
+        "gamma": 9.89804153237669e-05,
+        "kernel": "linear",
+        "duration": 4.731631434999144
+    },
+    "iris": {
+        "cv_accuracy": 0.9833333333333332,
+        "test_accuracy": 0.9666666666666667,
+        "C": 492.9433748132827,
+        "gamma": 0.00025972509864349874,
+        "kernel": "sigmoid",
+        "duration": 3.39332861100047
+    },
+    "vehicle": {
+        "cv_accuracy": 0.8653485838779957,
+        "test_accuracy": 0.8588235294117647,
+        "C": 7648.676070141233,
+        "gamma": 0.006166039926376073,
+        "kernel": "rbf",
+        "duration": 50.14110014099788
+    },
+    "penguin": {
+        "cv_accuracy": 0.989090909090909,
+        "test_accuracy": 1.0,
+        "C": 16110.622131990072,
+        "gamma": 0.003311311214825908,
+        "kernel": "linear",
+        "duration": 3.5857639540008677
+    },
+    "penguins_sex": {
+        "cv_accuracy": 0.9211041229909155,
+        "test_accuracy": 0.8805970149253731,
+        "C": 3202.183841021979,
+        "gamma": 100.0,
+        "kernel": "linear",
+        "duration": 24.30660705899936
+    },
+    "penguins_island": {
+        "cv_accuracy": 0.7142760942760942,
+        "test_accuracy": 0.7681159420289855,
+        "C": 203.48988564995963,
+        "gamma": 0.05183548509540997,
+        "kernel": "poly",
+        "duration": 64.88600871800008
+    },
+    "madelon": {
+        "cv_accuracy": 0.6024038461538461,
+        "test_accuracy": 0.6134615384615385,
+        "C": 379.1661661776278,
+        "gamma": 0.00027990804128885687,
+        "kernel": "poly",
+        "duration": 754.9732280920034
+    },
+    "diabetes_pima": {
+        "cv_accuracy": 0.7899373583899775,
+        "test_accuracy": 0.7142857142857143,
+        "C": 148.74103868371853,
+        "gamma": 100.0,
+        "kernel": "linear",
+        "duration": 79.43464337399928
+    },
+    "olivetti": {
+        "cv_accuracy": 0.959375,
+        "test_accuracy": 0.975,
+        "C": 100000.0,
+        "gamma": 5.0249477875780986e-05,
+        "kernel": "linear",
+        "duration": 124.88390860300206
+    }
+}

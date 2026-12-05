@@ -86,8 +86,9 @@ class DifferentialEvolution:
         return self.fitness_function(chromosome)
 
 
-    def evolve(self,minimize = True):
+    def evolve(self,minimize = True,show_neam_history = False):
         history = []
+        mean_history = []
         for generation in range(self.max_generations):
             self.selection(minimize)
 
@@ -96,5 +97,8 @@ class DifferentialEvolution:
             best_idx = np.argmin(fitness_vals) if minimize else np.argmax(fitness_vals)
 
             history.append(fitness_vals[best_idx])
-
-        return self.population[best_idx].genes, fitness_vals[best_idx], history
+            mean_history.append(np.mean(fitness_vals))
+        if show_neam_history:
+            return self.population[best_idx].genes, fitness_vals[best_idx], history, mean_history
+        else:
+            return self.population[best_idx].genes, fitness_vals[best_idx], history

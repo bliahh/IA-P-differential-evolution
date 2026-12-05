@@ -12,16 +12,19 @@ def save_figure(figure, results_folder, file_name):
     print(f"Figura salvata in: {output_path}")
 
 
-def plot_convergence(history, results_folder="results"):
+def plot_convergence(history, mean_history, results_folder="results"):
     figure, convergence_axis = plt.subplots(figsize=(8, 5))
-    convergence_axis.plot(range(1, len(history) + 1), [value * 100 for value in history], marker="o")
+    generations = range(1, len(history) + 1)
+    convergence_axis.plot(generations, [value * 100 for value in history], marker="o", label="Cel mai bun")
+    convergence_axis.plot(generations, [value * 100 for value in mean_history], marker="s", label="Media populatiei")
     convergence_axis.set_xlabel("Generatia")
     convergence_axis.set_ylabel("Acuratete CV (%)")
     convergence_axis.set_title("Convergenta DE")
+    convergence_axis.set_ylim(max(0, min(mean_history) * 100 - 2), 100.5)
+    convergence_axis.legend()
     convergence_axis.grid(True)
     figure.tight_layout()
     save_figure(figure, results_folder, "convergence.png")
-
 
 def plot_confusion_matrix(splitted, y_pred, results_folder="results"):
     figure, confusion_matrix_axis = plt.subplots(figsize=(7, 6))

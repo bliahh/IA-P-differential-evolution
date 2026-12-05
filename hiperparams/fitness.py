@@ -1,3 +1,5 @@
+import time
+
 from sklearn.model_selection import cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -18,8 +20,9 @@ def make_fitness(splitted):
 
         model = make_pipeline(StandardScaler(), SVC(C=C, gamma=gamma, kernel=kernel))
 
+        start = time.perf_counter()
         scores = cross_val_score(model,splitted['x_train'],splitted['y_train'],cv=5,scoring='accuracy')
-
-        print(f"Accuracy: {scores.mean()*100} +- {scores.std()*100}%")
+        duration = time.perf_counter() - start
+        print(f"Accuracy: {scores.mean()*100} +- {scores.std()*100}% computed in {duration} seconds")
         return scores.mean()
     return fitness

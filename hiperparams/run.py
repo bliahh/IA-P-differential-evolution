@@ -12,7 +12,14 @@ from hiperparams.dataset import make_split
 from hiperparams.fitness import make_fitness
 from hiperparams.plot import  plot_convergence, plot_confusion_matrix, plot_digits
 
-DATASETS = ["vehicle"]
+DATASETS = [
+    "digits",
+    "wine",
+    "breast_cancer",
+    "iris",
+    "vehicle",
+    "penguin"
+]
 
 def run(population_size,no_genes,upper_genes_limit,lower_genes_limit,max_generations,f,cr,seed,dataset_name):
 
@@ -30,7 +37,7 @@ def run(population_size,no_genes,upper_genes_limit,lower_genes_limit,max_generat
         fitness_function = make_fitness(splitted),
     )
 
-    best, best_cv, history = diff_evolution.evolve(minimize=False)
+    best, best_cv, history, mean_history = diff_evolution.evolve(minimize=False,show_neam_history = True)
     C, gamma, kernel = 10 ** best[0], 10 ** best[1],kernels[min(int(best[2]), len(kernels) - 1)]
 
     print(f"C: {C}, gamma: {gamma}, kernel: {kernel}")
@@ -44,7 +51,7 @@ def run(population_size,no_genes,upper_genes_limit,lower_genes_limit,max_generat
     accuracy = accuracy_score(splitted["y_test"],y_pred)
 
     results_folder = os.path.join("results", dataset_name)
-    plot_convergence(history, results_folder)
+    plot_convergence(history,mean_history, results_folder)
     plot_confusion_matrix(splitted, y_pred, results_folder)
     if dataset_name == "digits":
         plot_digits(splitted, y_pred, results_folder)

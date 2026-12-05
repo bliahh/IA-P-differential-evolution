@@ -1,5 +1,5 @@
 import numpy as np
-from Chromosome import Chromosome
+from .Chromosome import Chromosome
 
 
 
@@ -33,9 +33,9 @@ class DifferentialEvolution:
             population.append(Chromosome(genes, self.compute_fitness(genes)))
         return population
 
-    #curs 5 slide 14 (?)
-    def selection(self,minimize = True):
-
+    #curs 5 slide 14 (?) + populatie noua slide 16 17
+    def selection(self, minimize=True):
+        new_population = []
         for i in range(self.population_size):
             mutant = self.mutate(i)
             trial = self.crossover(self.population[i].genes, mutant)
@@ -44,13 +44,16 @@ class DifferentialEvolution:
             f_current = self.population[i].val_fitness_function
 
             if minimize:
-                if f_trial <= f_current:
-                    self.population[i] = Chromosome(trial, f_trial)
+                better = f_trial <= f_current
             else:
-                if f_trial >= f_current:
-                    self.population[i] = Chromosome(trial, f_trial)
+                better = f_trial >= f_current
 
+            if better:
+                new_population.append(Chromosome(trial, f_trial))
+            else:
+                new_population.append(self.population[i])
 
+        self.population = new_population
 
 
 

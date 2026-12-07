@@ -12,8 +12,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from matplotlib.figure import Figure
-from matplotlib.patches import Circle
 
 sys.path.insert(0, str(Path(__file__).parent / "common"))  # algoritmul face `from Chromosome import ...`
 from DifferentialEvolution import DifferentialEvolution  # noqa: E402
@@ -159,59 +157,78 @@ def evolve(seed, np_=30, generatii=60, f=0.6, cr=0.9, de_seed=1):
         yield g, de.population, ist_de, ist_rand
 
 
-# --- desen ---
+# --- desen (SVG direct in pagina: se schimba instant, fara imagini regenerate) ---
 CULORI = {0: "#f2c400", 1: "#d62728"}
+PX = 100  # pixeli pe metru
+DASH = 'stroke-dasharray="5 4"'
+S0, S1 = HOG - 0.6, SPATE + 0.6  # ce bucata din pista se vede
+
+
+def _p(s, x):
+    return (s - S0) * PX, (LATERAL - x) * PX
+
+
+def _stone(s, x, culoare, extra=""):
+    cx, cy = _p(s, x)
+    return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R_PIATRA * PX:.1f}" fill="{culoare}" {extra}/>'
 
 
 def draw_house(seed, gene, ghost_genes=()):
     """Casa vazuta de sus (pista culcata: lansarea vine din stanga)."""
-    fig = Figure(figsize=(9, 4.6))
-    ax = fig.add_subplot()
-    ax.set_facecolor("#eef6fb")
+    w, h = (S1 - S0) * PX, 2 * LATERAL * PX
+    cx, cy = _p(TEE, 0)
+    el = [f'<rect width="{w:.0f}" height="{h:.0f}" fill="#eef6fb"/>']
     for r, c in [(1.83, "#1f5fa8"), (1.22, "white"), (0.61, "#c0392b"), (0.15, "white")]:
-        ax.add_patch(Circle((TEE, 0), r, color=c, zorder=1))
-    ax.axvline(TEE, color="#888", lw=0.6, zorder=1)
-    ax.axhline(0, color="#888", lw=0.6, zorder=1)
-    ax.axvline(SPATE, color="#555", lw=1, zorder=1)
-    ax.axvline(HOG, color="#555", lw=2, zorder=1)
+        el.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * PX:.1f}" fill="{c}"/>')
+    el.append(f'<line x1="0" y1="{cy}" x2="{w}" y2="{cy}" stroke="#888" stroke-width="1"/>')
+    for s, lat in ((TEE, 1), (SPATE, 1.5), (HOG, 4)):
+        x = _p(s, 0)[0]
+        el.append(f'<line x1="{x:.1f}" y1="0" x2="{x:.1f}" y2="{h:.0f}" stroke="#555" stroke-width="{lat}"/>')
 
     for g in ghost_genes:  # unde ajung pietrele noastre la restul populatiei
-        for s, x, e in play(g, seed)[0]:
-            if e == 0 and in_play(s, x):
-                ax.add_patch(Circle((s, x), R_PIATRA, color=CULORI[0], alpha=0.18, zorder=2))
+        el += [_stone(s, x, CULORI[0], 'opacity="0.2"') for s, x, e in play(g, seed)[0] if e == 0 and in_play(s, x)]
 
-    start = [(s, x, 1) for s, x in opponent_stones(seed)]
+    for s, x in opponent_stones(seed):  # pozitiile adverse initiale
+        el.append(_stone(s, x, "none", f'stroke="{CULORI[1]}" stroke-dasharray="4 3" stroke-width="1.5"'))
     stones, trasee = play(gene, seed, record=True)
-    for s, x, e in start:  # pozitiile adverse initiale
-        ax.add_patch(Circle((s, x), R_PIATRA, fill=False, ls="--", ec=CULORI[1], zorder=3))
     for k, tr in enumerate(trasee):
         for t in tr:
-            t = np.array(t)
-            if np.ptp(t, axis=0).sum() > 1e-6:
-                ax.plot(t[:, 0], t[:, 1], color="black" if k == 0 else "#444", lw=1, ls="-" if k == 0 else ":", zorder=4)
+            t = [p for p in t[::3] + [t[-1]] if S0 - 1 <= p[0] <= S1 + 1]
+            if len(t) > 1 and t[0] != t[-1]:
+                pts = " ".join("%.1f,%.1f" % _p(*p) for p in t)
+                el.append(f'<polyline points="{pts}" fill="none" stroke="{"#000" if k == 0 else "#444"}" '
+                          f'stroke-width="1.5" {"" if k == 0 else DASH}/>')
     for s, x, e in stones:
-        ax.add_patch(Circle((s, x), R_PIATRA, color=CULORI[e], ec="black", lw=1, zorder=5, alpha=1 if in_play(s, x) else 0.35))
+        el.append(_stone(s, x, CULORI[e], f'stroke="black" opacity="{1 if in_play(s, x) else 0.35}"'))
 
-    ax.set_xlim(HOG - 0.6, SPATE + 0.6)
-    ax.set_ylim(-LATERAL, LATERAL)
-    ax.set_aspect("equal")
-    ax.set_xlabel("distanta de la lansare (m)   |   linie groasa = hog line, linie subtire = linia din spate")
-    ax.set_title(f"galben = noi, rosu = adversar  |  scor fitness {score(stones):.3f}  |  puncte curling {points(stones):+d}")
-    fig.tight_layout()
-    return fig
+    titlu = (f"galben = noi, rosu = adversar &#160;|&#160; fitness {score(stones):.3f} &#160;|&#160; "
+             f"puncte curling {points(stones):+d}")
+    return (f'<div style="font-family:sans-serif"><div style="text-align:center;margin:4px">{titlu}</div>'
+            f'<svg viewBox="0 0 {w:.0f} {h:.0f}" style="width:100%;border:1px solid #888">{"".join(el)}</svg>'
+            '<div style="text-align:center;font-size:12px;color:#888">linia groasa = hog line, '
+            'linia subtire din dreapta = linia din spate; linie continua = lansarea 1, punctata = lansarea 2</div></div>')
 
 
-def draw_convergence(ist_de, ist_rand):
-    fig = Figure(figsize=(9, 3.2))
-    ax = fig.add_subplot()
-    ax.plot(ist_de, label="evolutie diferentiala", lw=2)
-    ax.plot(ist_rand, label="cautare aleatoare (acelasi numar de evaluari)", lw=2, ls="--")
-    ax.set_xlabel("generatie")
-    ax.set_ylabel("cel mai bun fitness (mai mic = mai bun)")
-    ax.grid(alpha=0.3)
-    ax.legend()
-    fig.tight_layout()
-    return fig
+def draw_convergence(ist_de, ist_rand, total):
+    w, h, m = 840, 240, 40
+    sus = max(ist_rand[0], ist_de[0])
+
+    def line(ist, culoare, extra=""):
+        pts = " ".join(f"{m + i / max(total, 1) * (w - 2 * m):.1f},{h - m - v / sus * (h - 2 * m):.1f}"
+                       for i, v in enumerate(ist))
+        return f'<polyline points="{pts}" fill="none" stroke="{culoare}" stroke-width="2.5" {extra}/>'
+
+    return (f'<svg viewBox="0 0 {w} {h}" style="width:100%;font-family:sans-serif;font-size:13px">'
+            f'<line x1="{m}" y1="{h - m}" x2="{w - m}" y2="{h - m}" stroke="#888"/>'
+            f'<line x1="{m}" y1="{m}" x2="{m}" y2="{h - m}" stroke="#888"/>'
+            f'<text x="{m}" y="{h - m + 18}" fill="#888">0</text>'
+            f'<text x="{w - m}" y="{h - m + 18}" fill="#888" text-anchor="end">generatia {total}</text>'
+            f'<text x="{m - 6}" y="{m + 4}" fill="#888" text-anchor="end">{sus:.1f}</text>'
+            f'<text x="{m - 6}" y="{h - m}" fill="#888" text-anchor="end">0</text>'
+            + line(ist_rand, "#ff7f0e", 'stroke-dasharray="7 4"') + line(ist_de, "#1f77b4") +
+            f'<text x="{w - m}" y="{m}" fill="#1f77b4" text-anchor="end">evolutie diferentiala: {ist_de[-1]:.3f}</text>'
+            f'<text x="{w - m}" y="{m + 18}" fill="#ff7f0e" text-anchor="end">'
+            f'cautare aleatoare, acelasi buget: {ist_rand[-1]:.3f}</text></svg>')
 
 
 def describe(gene):
@@ -233,11 +250,15 @@ def build_tab():
         f = gr.Slider(0.1, 1.0, 0.6, step=0.05, label="F")
         cr = gr.Slider(0.0, 1.0, 0.9, step=0.05, label="CR")
     porneste = gr.Button("Porneste evolutia", variant="primary")
-    casa = gr.Plot(label="casa")
+    casa = gr.HTML()
     info = gr.Markdown()
     pas = gr.Slider(0, 60, 0, step=1, label="generatia afisata (dupa rulare)", interactive=False)
-    conv = gr.Plot(label="convergenta")
+    conv = gr.HTML()
     istoric = gr.State([])  # populatia (gene) din fiecare generatie
+
+    def frame(seed, gene, fit, g):
+        best = gene[int(np.argmin(fit))]
+        return draw_house(seed, best, gene[np.argsort(fit)[1:11]]), describe(best) + f"  \nGeneratia {g}"
 
     def run(seed, np_, gen, f, cr):
         seed, np_, gen = int(seed), int(np_), int(gen)
@@ -246,21 +267,16 @@ def build_tab():
             gene = np.array([c.genes for c in pop])
             fit = [c.val_fitness_function for c in pop]
             salvate.append((gene, fit))
-            if g % 5 and g != gen:  # desenam doar din 5 in 5 generatii, ca sa nu incetinim
-                continue
-            best = gene[int(np.argmin(fit))]
-            yield (draw_house(seed, best, gene[np.argsort(fit)[1:11]]), describe(best) + f"  \nGeneratia {g}/{gen}",
-                   gr.Slider(maximum=gen, value=g, interactive=g == gen), draw_convergence(ist_de, ist_rand), salvate)
+            yield (*frame(seed, gene, fit, f"{g}/{gen}"), gr.Slider(maximum=gen, value=g, interactive=g == gen),
+                   draw_convergence(ist_de, ist_rand, gen), salvate)
 
     def show(g, seed, salvate):
         if not salvate or g >= len(salvate):
             return gr.skip(), gr.skip()
-        gene, fit = salvate[int(g)]
-        best = gene[int(np.argmin(fit))]
-        return draw_house(int(seed), best, gene[np.argsort(fit)[1:11]]), describe(best) + f"  \nGeneratia {int(g)}"
+        return frame(int(seed), *salvate[int(g)], int(g))
 
-    porneste.click(run, [seed, np_, gen, f, cr], [casa, info, pas, conv, istoric])
-    pas.release(show, [pas, seed, istoric], [casa, info])
+    porneste.click(run, [seed, np_, gen, f, cr], [casa, info, pas, conv, istoric], show_progress="hidden")
+    pas.input(show, [pas, seed, istoric], [casa, info], show_progress="hidden", trigger_mode="always_last")
 
 
 def check():

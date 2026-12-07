@@ -159,54 +159,142 @@ def evolve(seed, np_=30, generatii=60, f=0.6, cr=0.9, de_seed=1):
 
 # --- desen (SVG direct in pagina: se schimba instant, fara imagini regenerate) ---
 CULORI = {0: "#f2c400", 1: "#d62728"}
-PX = 100  # pixeli pe metru
 DASH = 'stroke-dasharray="5 4"'
-S0, S1 = HOG - 0.6, SPATE + 0.6  # ce bucata din pista se vede
+VIT = 5  # animatia merge de 5 ori mai repede decat timpul simulat
+PAS = 3  # din traseu pastram fiecare al 3-lea pas
+# vedere = (de unde incepe pe pista, pixeli pe metru, raza desenata a pietrei)
+CASA = (HOG - 0.6, 100, R_PIATRA)
+PISTA = (-1.8, 25, 0.22)  # toata pista; piatra desenata mai mare ca sa se vada
 
 
-def _p(s, x):
-    return (s - S0) * PX, (LATERAL - x) * PX
+def _p(v, s, x):
+    return (s - v[0]) * v[1], (LATERAL - x) * v[1]
 
 
-def _stone(s, x, culoare, extra=""):
-    cx, cy = _p(s, x)
-    return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R_PIATRA * PX:.1f}" fill="{culoare}" {extra}/>'
+def _stone(v, s, x, culoare, extra="", inner=""):
+    cx, cy = _p(v, s, x)
+    return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{v[2] * v[1]:.1f}" fill="{culoare}" {extra}>{inner}</circle>'
 
 
-def draw_house(seed, gene, ghost_genes=()):
-    """Casa vazuta de sus (pista culcata: lansarea vine din stanga)."""
-    w, h = (S1 - S0) * PX, 2 * LATERAL * PX
-    cx, cy = _p(TEE, 0)
+def _ice(v, s1):
+    w, h = (s1 - v[0]) * v[1], 2 * LATERAL * v[1]
+    cx, cy = _p(v, TEE, 0)
     el = [f'<rect width="{w:.0f}" height="{h:.0f}" fill="#eef6fb"/>']
     for r, c in [(1.83, "#1f5fa8"), (1.22, "white"), (0.61, "#c0392b"), (0.15, "white")]:
-        el.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * PX:.1f}" fill="{c}"/>')
+        el.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * v[1]:.1f}" fill="{c}"/>')
     el.append(f'<line x1="0" y1="{cy}" x2="{w}" y2="{cy}" stroke="#888" stroke-width="1"/>')
-    for s, lat in ((TEE, 1), (SPATE, 1.5), (HOG, 4)):
-        x = _p(s, 0)[0]
-        el.append(f'<line x1="{x:.1f}" y1="0" x2="{x:.1f}" y2="{h:.0f}" stroke="#555" stroke-width="{lat}"/>')
+    for s, lat in ((TEE, 1), (SPATE, 1.5), (HOG, 4 * v[1] / 100 + 1)):
+        x = _p(v, s, 0)[0]
+        el.append(f'<line x1="{x:.1f}" y1="0" x2="{x:.1f}" y2="{h:.0f}" stroke="#555" stroke-width="{lat:.1f}"/>')
+    return w, h, el
 
-    for g in ghost_genes:  # unde ajung pietrele noastre la restul populatiei
-        el += [_stone(s, x, CULORI[0], 'opacity="0.2"') for s, x, e in play(g, seed)[0] if e == 0 and in_play(s, x)]
 
-    for s, x in opponent_stones(seed):  # pozitiile adverse initiale
-        el.append(_stone(s, x, "none", f'stroke="{CULORI[1]}" stroke-dasharray="4 3" stroke-width="1.5"'))
+def _timeline(trasee):
+    """Momentul (s) la care incepe fiecare lansare in animatie."""
+    t, start = 0.6, []
+    for tr in trasee:
+        start.append(t)
+        t += len(tr[0]) * DT / VIT + 0.8
+    return start
+
+
+_ANIM = [0]  # numar unic pentru numele animatiilor CSS
+
+
+def _keyframes(puncte, total, extra=lambda t: ""):
+    """puncte = [(timp, x, y)] -> animatie CSS (porneste cand apare desenul, nu la incarcarea paginii)."""
+    _ANIM[0] += 1
+    nume = f"cu{_ANIM[0]}"
+    kf = "".join(f"{t / total * 100:.2f}%{{transform:translate({x:.1f}px,{y:.1f}px);{extra(t)}}}" for t, x, y in puncte)
+    return nume, f"@keyframes {nume}{{{kf}}}", f'style="animation:{nume} {total:.2f}s linear both"'
+
+
+def _animated(v, seed, trasee):
+    """Pietrele care se misca exact ca in simulare."""
+    start = _timeline(trasee)
+    total = start[-1] + len(trasee[-1][0]) * DT / VIT + 0.1
+    poz = [(s, x, 1) for s, x in opponent_stones(seed)] + [(0.0, 0.0, 0), (0.0, 0.0, 0)]
+    drum = [[(0.0, *_p(v, s, x))] for s, x, _ in poz]
+    for k, tr in enumerate(trasee):
+        for i, t in enumerate(tr):
+            if t[0] == t[-1]:
+                continue
+            idx = list(range(0, len(t), PAS)) + [len(t) - 1]
+            drum[i].append((start[k], *_p(v, *t[0])))
+            drum[i] += [(start[k] + j * DT / VIT, *_p(v, *t[j])) for j in idx]
+    el, css = [], []
+    for i, (s, x, e) in enumerate(poz):
+        apare = (lambda t: f"opacity:{int(t >= start[1])}") if i == 3 else (lambda t: "")
+        pts = drum[i] + [(total, *drum[i][-1][1:])]
+        if i == 3:  # a doua piatra apare abia la lansarea ei
+            pts = [(0.0, *pts[0][1:]), (start[1] - 0.01, *pts[0][1:])] + pts[1:]
+        _, kf, stil = _keyframes(pts, total, apare)
+        css.append(kf)
+        el.append(f'<circle r="{v[2] * v[1]:.1f}" fill="{CULORI[e]}" stroke="black" {stil}/>')
+    return el, css, start, total
+
+
+def _penguin(v, start=(), total=1):
+    """Pinguinul vazut de sus, in spatele pietrei; la fiecare lansare aluneca putin in fata."""
+    k = v[1]
+    x0, y0 = _p(v, -0.9, 0)
+    css, stil = "", ""
+    if start:
+        pts = [(0.0, 0, 0)]
+        for t in start:
+            pts += [(t, 0, 0), (t + 0.4, 1.4 * k, 0), (t + 1.0, 1.4 * k, 0), (t + 1.6, 0, 0)]
+        _, css, stil = _keyframes(pts + [(total, 0, 0)], total)
+    return (f'<g {stil}><g transform="translate({x0:.1f} {y0:.1f}) scale({k / 25:.2f})">'
+            '<ellipse cx="-4" cy="-9" rx="5" ry="3" fill="#f39c12"/><ellipse cx="-4" cy="9" rx="5" ry="3" fill="#f39c12"/>'
+            '<ellipse cx="0" cy="-12" rx="8" ry="3" fill="#111" transform="rotate(25 0 -12)"/>'
+            '<ellipse cx="0" cy="12" rx="8" ry="3" fill="#111" transform="rotate(-25 0 12)"/>'
+            '<ellipse cx="0" cy="0" rx="13" ry="10" fill="#111"/><ellipse cx="2" cy="0" rx="9" ry="6.5" fill="white"/>'
+            '<circle cx="12" cy="0" r="6.5" fill="#111"/><circle cx="14" cy="-2.5" r="1.4" fill="white"/>'
+            '<circle cx="14" cy="2.5" r="1.4" fill="white"/><polygon points="17,-2.5 24,0 17,2.5" fill="#f39c12"/>'
+            f'</g></g>'), css
+
+
+def _svg(w, h, el):
+    return f'<svg viewBox="0 0 {w:.0f} {h:.0f}" style="width:100%;border:1px solid #888;display:block">{"".join(el)}</svg>'
+
+
+def draw_house(seed, gene, ghost_genes=(), animate=False):
+    """Sus: toata pista, cu pinguinul la lansare. Jos: casa marita. Pista e culcata: lansarea vine din stanga."""
     stones, trasee = play(gene, seed, record=True)
+
+    w, h, el = _ice(CASA, SPATE + 0.6)
+    for g in ghost_genes:  # unde ajung pietrele noastre la restul populatiei
+        el += [_stone(CASA, s, x, CULORI[0], 'opacity="0.2"') for s, x, e in play(g, seed)[0] if e == 0 and in_play(s, x)]
+    for s, x in opponent_stones(seed):  # pozitiile adverse initiale
+        el.append(_stone(CASA, s, x, "none", f'stroke="{CULORI[1]}" stroke-dasharray="4 3" stroke-width="1.5"'))
     for k, tr in enumerate(trasee):
         for t in tr:
-            t = [p for p in t[::3] + [t[-1]] if S0 - 1 <= p[0] <= S1 + 1]
+            t = [p for p in t[::PAS] + [t[-1]] if CASA[0] - 1 <= p[0] <= SPATE + 1.6]
             if len(t) > 1 and t[0] != t[-1]:
-                pts = " ".join("%.1f,%.1f" % _p(*p) for p in t)
+                pts = " ".join("%.1f,%.1f" % _p(CASA, *p) for p in t)
                 el.append(f'<polyline points="{pts}" fill="none" stroke="{"#000" if k == 0 else "#444"}" '
-                          f'stroke-width="1.5" {"" if k == 0 else DASH}/>')
-    for s, x, e in stones:
-        el.append(_stone(s, x, CULORI[e], f'stroke="black" opacity="{1 if in_play(s, x) else 0.35}"'))
+                          f'stroke-width="1.5" opacity="{0.35 if animate else 1}" {"" if k == 0 else DASH}/>')
+
+    pw, ph, pel = _ice(PISTA, SPATE + 0.5)
+    if animate:
+        e1, c1, start, total = _animated(CASA, seed, trasee)
+        e2, c2, _, _ = _animated(PISTA, seed, trasee)
+        ping, c3 = _penguin(PISTA, start, total)
+        el += e1
+        pel += e2 + [ping]
+        el.append(f"<style>{''.join(c1 + c2)}{c3}</style>")
+    else:
+        el += [_stone(CASA, s, x, CULORI[e], f'stroke="black" opacity="{1 if in_play(s, x) else 0.35}"') for s, x, e in stones]
+        pel += [_stone(PISTA, s, x, CULORI[e], 'stroke="black"') for s, x, e in stones if in_play(s, x)]
+        pel.append(_penguin(PISTA)[0])
 
     titlu = (f"galben = noi, rosu = adversar &#160;|&#160; fitness {score(stones):.3f} &#160;|&#160; "
              f"puncte curling {points(stones):+d}")
     return (f'<div style="font-family:sans-serif"><div style="text-align:center;margin:4px">{titlu}</div>'
-            f'<svg viewBox="0 0 {w:.0f} {h:.0f}" style="width:100%;border:1px solid #888">{"".join(el)}</svg>'
-            '<div style="text-align:center;font-size:12px;color:#888">linia groasa = hog line, '
-            'linia subtire din dreapta = linia din spate; linie continua = lansarea 1, punctata = lansarea 2</div></div>')
+            + _svg(pw, ph, pel) + '<div style="height:8px"></div>' + _svg(w, h, el) +
+            '<div style="text-align:center;font-size:12px;color:#888">sus: toata pista; jos: casa marita. '
+            'Linia groasa = hog line, linia subtire din dreapta = linia din spate; '
+            'linie continua = lansarea 1, punctata = lansarea 2</div></div>')
 
 
 def draw_convergence(ist_de, ist_rand, total):
@@ -256,9 +344,9 @@ def build_tab():
     conv = gr.HTML()
     istoric = gr.State([])  # populatia (gene) din fiecare generatie
 
-    def frame(seed, gene, fit, g):
+    def frame(seed, gene, fit, g, animate=True):
         best = gene[int(np.argmin(fit))]
-        return draw_house(seed, best, gene[np.argsort(fit)[1:11]]), describe(best) + f"  \nGeneratia {g}"
+        return draw_house(seed, best, gene[np.argsort(fit)[1:11]], animate), describe(best) + f"  \nGeneratia {g}"
 
     def run(seed, np_, gen, f, cr):
         seed, np_, gen = int(seed), int(np_), int(gen)
@@ -267,7 +355,7 @@ def build_tab():
             gene = np.array([c.genes for c in pop])
             fit = [c.val_fitness_function for c in pop]
             salvate.append((gene, fit))
-            yield (*frame(seed, gene, fit, f"{g}/{gen}"), gr.Slider(maximum=gen, value=g, interactive=g == gen),
+            yield (*frame(seed, gene, fit, f"{g}/{gen}", g == gen), gr.Slider(maximum=gen, value=g, interactive=g == gen),
                    draw_convergence(ist_de, ist_rand, gen), salvate)
 
     def show(g, seed, salvate):

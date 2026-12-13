@@ -13,8 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).parent / "common"))  # algoritmul face `from Chromosome import ...`
-from DifferentialEvolution import DifferentialEvolution  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # radacina repo-ului, pentru `common`
+from common.DifferentialEvolution import DifferentialEvolution  # noqa: E402
 
 # --- gheata (metri); s = de-a lungul pistei, x = lateral ---
 TEE = 30.0            # distanta de la lansare la centrul casei
@@ -151,7 +151,7 @@ def evolve(seed, np_=30, generatii=60, f=0.6, cr=0.9, de_seed=1):
     ist_rand = [random_best(np_)]  # acelasi buget de evaluari ca DE
     yield 0, de.population, ist_de, ist_rand
     for g in range(1, generatii + 1):
-        de.selection(minimize=True)
+        de.next_gen(minimize=True)
         ist_de.append(min(c.val_fitness_function for c in de.population))
         ist_rand.append(min(ist_rand[-1], random_best(np_)))
         yield g, de.population, ist_de, ist_rand

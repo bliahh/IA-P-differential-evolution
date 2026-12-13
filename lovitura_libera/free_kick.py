@@ -25,8 +25,8 @@ from pathlib import Path
 import numpy as np
 import pygame
 
-sys.path.insert(0, str(Path(__file__).parent / "common"))  # algoritmul face `from Chromosome import ...`
-from DifferentialEvolution import DifferentialEvolution  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # radacina repo-ului, pentru `common`
+from common.DifferentialEvolution import DifferentialEvolution  # noqa: E402
 
 # mingea si aerul (valori aproximative, de verificat in literatura)
 G = np.array([0.0, 0.0, -9.81])
@@ -726,7 +726,7 @@ class Evolution:
 
     def step(self):
         vechi = self.gene
-        self.de.selection(minimize=True)
+        self.de.next_gen(minimize=True)
         self.gene = self.read_genes()
         self.gen += 1
         for i in np.flatnonzero((self.gene != vechi).any(axis=1)):   # resimulam doar ce s-a schimbat

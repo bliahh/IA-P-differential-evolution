@@ -5,7 +5,7 @@ from pathlib import Path
 
 import gradio as gr
 
-import penguin_curling
+from curling import penguin_curling
 
 fereastra = None  # fereastra pygame pornita din interfata
 
@@ -15,7 +15,7 @@ def open_free_kick():
     global fereastra
     if fereastra and fereastra.poll() is None:
         return "Aplicatia e deja deschisa."
-    fereastra = subprocess.Popen([sys.executable, str(Path(__file__).parent / "free_kick.py")])
+    fereastra = subprocess.Popen([sys.executable, str(Path(__file__).parent / "lovitura_libera" / "free_kick.py")])
     try:
         fereastra.wait(timeout=2)  # daca se inchide imediat, inseamna ca nu a putut porni
     except subprocess.TimeoutExpired:

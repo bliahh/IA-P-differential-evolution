@@ -11,8 +11,8 @@ Pasul 3: fereastra pygame, deocamdata in mod manual (alegi tu genele si vezi ce 
 Pasul 4: portarul.
 Pasul 5: fitness-ul si evolutia diferentiala.
 
-Rulare: python free_kick.py          (fereastra)
-        python free_kick.py --check  (verificare fara fereastra)
+Rulare: python -m lovitura_libera.free_kick              (fereastra)
+        python -m lovitura_libera.free_kick --check  (verificare fara fereastra)
 Taste:  evolutie: SPATIU pauza, C revezi lovitura campionului, M mod manual, R alt seed, SUS/JOS viteza
         campion: STANGA/DREAPTA alta generatie, SPATIU loveste din nou, C/E inapoi la evolutie
         manual:  SUS/JOS alege gena, STANGA/DREAPTA o modifica, SPATIU loveste, E inapoi la evolutie

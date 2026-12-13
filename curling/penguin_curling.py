@@ -5,7 +5,7 @@ Un individ = 6 gene: (viteza, unghi, rotatie) pentru fiecare lansare.
 Fitness (minimizat) = cat de departe de centru raman pietrele noastre
                       + cat de aproape de centru raman pietrele adverse.
 
-Rulare: tabul din app.py. Verificare: python penguin_curling.py --check
+Rulare: tabul din app.py. Verificare: python -m curling.penguin_curling --check
 """
 import math
 import sys

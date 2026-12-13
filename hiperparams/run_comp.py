@@ -11,7 +11,8 @@ from sklearn.svm import SVC
 import config
 from common.DifferentialEvolution import DifferentialEvolution
 from fitness import kernels, make_fitness
-from plot import plot_confusion_matrix, plot_convergence
+from plot import (plot_confusion_matrix, plot_convergence, plot_convergence_comparison,
+                  plot_gridsearch_heatmap, plot_methods_comparison)
 
 
 CSV_FILES = {
@@ -107,7 +108,14 @@ def run_gridsearch(dataset_name, seed, n_points=8):
     results_folder = os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}", "gridsearch")
     accuracy = evaluate_on_test(search.best_estimator_, splitted, results_folder)
 
-    return C, gamma, kernel, accuracy, search.best_score_
+    scores = [
+        {"kernel": p["svc__kernel"], "C": float(p["svc__C"]),
+         "gamma": float(p["svc__gamma"]) if "svc__gamma" in p else None, "cv_accuracy": float(score)}
+        for p, score in zip(search.cv_results_["params"], search.cv_results_["mean_test_score"])
+    ]
+    plot_gridsearch_heatmap(scores, results_folder)
+
+    return C, gamma, kernel, accuracy, search.best_score_, {"grid_scores": scores}
 
 
 def run_default(dataset_name, seed):
@@ -123,13 +131,13 @@ def run_default(dataset_name, seed):
     results_folder = os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}", "default")
     accuracy = evaluate_on_test(model, splitted, results_folder)
 
-    return C, gamma, kernel, accuracy, cv_scores.mean()
+    return C, gamma, kernel, accuracy, cv_scores.mean(), {}
 
 
 
 
 def run_de(dataset_name, seed):
-    C, gamma, kernel, accuracy, _, best_cv, _ = run(
+    C, gamma, kernel, accuracy, history, best_cv, _ = run(
         population_size=config.population_size,
         no_genes=config.no_genes,
         upper_genes_limit=config.upper_genes_limit,
@@ -139,7 +147,7 @@ def run_de(dataset_name, seed):
         cr=config.cr,
         seed=seed,
         dataset_name=dataset_name)
-    return C, gamma, kernel, accuracy, best_cv
+    return C, gamma, kernel, accuracy, best_cv, {"history": [float(value) for value in history]}
 
 
 
@@ -153,7 +161,7 @@ if __name__ == "__main__":
         for name, method in METHODS.items():
             print(f"\n===== {name} | seed {seed} =====")
             start = time.perf_counter()
-            C, gamma, kernel, accuracy, best_cv = method(dataset_name, seed)
+            C, gamma, kernel, accuracy, best_cv, extra = method(dataset_name, seed)
             results[name].append({
                 "seed": seed,
                 "cv_accuracy": float(best_cv),
@@ -162,7 +170,11 @@ if __name__ == "__main__":
                 "gamma": gamma if isinstance(gamma, str) else float(gamma),
                 "kernel": kernel,
                 "duration": time.perf_counter() - start,
+                **extra,
             })
+        de, gridsearch, default = (results[name][-1] for name in ("de", "gridsearch", "default"))
+        plot_convergence_comparison(de["history"], gridsearch["cv_accuracy"], default["cv_accuracy"],
+                                    os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}"))
 
     summary = {}
     print(f"\n===== {dataset_name}: medie pe {len(SEEDS)} seed-uri =====")
@@ -183,3 +195,4 @@ if __name__ == "__main__":
     with open(output_path, "w") as file:
         json.dump(summary, file, indent=4)
     print(f"Rezultate salvate in: {output_path}")
+    plot_methods_comparison(summary, os.path.join(RESULTS_DIR, dataset_name))

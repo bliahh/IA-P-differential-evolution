@@ -64,3 +64,104 @@ def plot_digits(splitted, y_pred, results_folder="results"):
     figure.suptitle("Cate un exemplu din fiecare cifra pentru testare")
     figure.tight_layout()
     save_figure(figure, results_folder, "digits.png")
+
+
+def plot_gridsearch_heatmap(scores, results_folder="results"):
+    """
+    :param scores: lista de dictionare cu kernel, C, gamma (None pentru linear) si cv_accuracy
+    """
+    kernel_names = ["linear", "poly", "rbf", "sigmoid"]
+    C_values = sorted({s["C"] for s in scores})
+    gamma_values = sorted({s["gamma"] for s in scores if s["gamma"] is not None})
+    all_values = [s["cv_accuracy"] * 100 for s in scores]
+    best = max(scores, key=lambda s: s["cv_accuracy"])
+
+    figure, axes = plt.subplots(1, 4, figsize=(16, 5), layout="constrained",
+                                gridspec_kw={"width_ratios": [1.2, len(gamma_values), len(gamma_values), len(gamma_values)]})
+    for axis, kernel in zip(axes, kernel_names):
+        # linear nu foloseste gamma, deci are o singura coloana
+        columns = [None] if kernel == "linear" else gamma_values
+        matrix = np.full((len(C_values), len(columns)), np.nan)
+        for s in scores:
+            if s["kernel"] == kernel:
+                matrix[C_values.index(s["C"]), columns.index(s["gamma"])] = s["cv_accuracy"] * 100
+        image = axis.imshow(matrix, origin="lower", aspect="auto", cmap="viridis",
+                            vmin=min(all_values), vmax=max(all_values))
+        for (row, column), value in np.ndenumerate(matrix):
+            middle = (min(all_values) + max(all_values)) / 2
+            axis.text(column, row, f"{value:.0f}", ha="center", va="center", fontsize=8,
+                      color="black" if value > middle else "white")
+        if kernel == best["kernel"]:
+            axis.add_patch(plt.Rectangle((columns.index(best["gamma"]) - 0.5, C_values.index(best["C"]) - 0.5),
+                                         1, 1, fill=False, edgecolor="red", linewidth=2.5))
+        axis.set_title(kernel)
+        axis.set_yticks(range(len(C_values)), [f"{np.log10(C):.0f}" for C in C_values])
+        if kernel == "linear":
+            axis.set_xticks([])
+            axis.set_ylabel("log10(C)")
+        else:
+            axis.set_xticks(range(len(columns)), [f"{np.log10(gamma):.0f}" for gamma in columns])
+            axis.set_xlabel("log10(gamma)")
+
+    figure.colorbar(image, ax=axes, label="Acuratete CV (%)")
+    figure.suptitle(f"Grid search: cel mai bun {best['cv_accuracy'] * 100:.2f}% (chenar rosu)")
+    save_figure(figure, results_folder, "heatmap.png")
+    plt.close(figure)
+
+
+def plot_convergence_comparison(history, gridsearch_cv, default_cv, results_folder="results"):
+    """
+    doar DE evolueaza pe generatii; grid search si default au o singura valoare finala, deci apar ca linii orizontale
+    """
+    figure, axis = plt.subplots(figsize=(8, 5))
+    generations = range(1, len(history) + 1)
+    axis.plot(generations, [value * 100 for value in history], marker="o", color="tab:blue",
+              label=f"DE, cel mai bun ({history[-1] * 100:.2f}%)")
+    axis.axhline(gridsearch_cv * 100, color="tab:orange", linestyle="--",
+                 label=f"Grid search, final ({gridsearch_cv * 100:.2f}%)")
+    axis.axhline(default_cv * 100, color="tab:green", linestyle=":", linewidth=2,
+                 label=f"SVC default ({default_cv * 100:.2f}%)")
+    axis.set_xlabel("Generatia DE")
+    axis.set_ylabel("Acuratete CV (%)")
+    axis.set_title("DE vs grid search vs default")
+    axis.set_xticks(generations)
+    axis.grid(True, alpha=0.4)
+    axis.legend(loc="best")
+    figure.tight_layout()
+    save_figure(figure, results_folder, "convergence_comparison.png")
+    plt.close(figure)
+
+
+def plot_methods_comparison(summary, results_folder="results"):
+    labels = {"de": "DE", "gridsearch": "Grid search", "default": "Default"}
+    colors = {"de": "tab:blue", "gridsearch": "tab:orange", "default": "tab:green"}
+    names = [name for name in labels if name in summary]
+    x = np.arange(len(names))
+    bar_labels = [labels[name] for name in names]
+    bar_colors = [colors[name] for name in names]
+
+    figure, (accuracy_axis, duration_axis) = plt.subplots(1, 2, figsize=(11, 5))
+    means = np.array([summary[name]["test_mean"] for name in names]) * 100
+    stds = np.array([summary[name]["test_std"] for name in names]) * 100
+    # puncte, nu bare: axa nu porneste de la 0, iar barele ar exagera diferentele
+    for i in range(len(names)):
+        accuracy_axis.errorbar(x[i], means[i], yerr=stds[i], fmt="o", markersize=10, capsize=8, color=bar_colors[i])
+        accuracy_axis.annotate(f"{means[i]:.2f} ± {stds[i]:.2f}%", (x[i], means[i] + stds[i]),
+                               textcoords="offset points", xytext=(0, 8), ha="center")
+    accuracy_axis.set_xticks(x, bar_labels)
+    accuracy_axis.set_xlim(-0.6, len(names) - 0.4)
+    accuracy_axis.margins(y=0.2)
+    accuracy_axis.set_ylabel("Acuratete test (%)")
+    accuracy_axis.set_title(f"Acuratete (medie ± std, {len(summary[names[0]]['runs'])} seed-uri)")
+    accuracy_axis.grid(True, axis="y", alpha=0.4)
+
+    bars = duration_axis.bar(x, [summary[name]["duration_mean"] for name in names], color=bar_colors)
+    duration_axis.bar_label(bars, fmt="%.0f s", padding=3)
+    duration_axis.set_xticks(x, bar_labels)
+    duration_axis.set_ylabel("Durata medie (s)")
+    duration_axis.set_title("Durata pe seed")
+    duration_axis.margins(y=0.12)
+
+    figure.tight_layout()
+    save_figure(figure, results_folder, "methods_comparison.png")
+    plt.close(figure)

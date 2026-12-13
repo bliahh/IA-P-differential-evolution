@@ -1,0 +1,545 @@
+plant_pca: # classes: 5; # samples: 11303; # features: 18
+Accuracy: 63.724910354813936 +- 0.5880735692494269% computed in 1.3318626370000004 seconds
+Accuracy: 77.0515539314245 +- 0.68400125883937% computed in 1.5363488989999894 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 39.23901265550322 +- 3.175320048737032% computed in 17.954542533999984 seconds
+Accuracy: 76.19997358341038 +- 0.6486731858327552% computed in 1.7450036939999904 seconds
+Accuracy: 86.31924570852718 +- 0.6570716136407403% computed in 1.5408482470000138 seconds
+Accuracy: 78.41192268744773 +- 0.5834299721828887% computed in 0.8467346310000039 seconds
+Accuracy: 34.295508690568795 +- 1.2569628675229099% computed in 1.7218979609999963 seconds
+Accuracy: 28.06888003443941 +- 1.0622744111329738% computed in 1.3595305139999994 seconds
+Accuracy: 27.637672013580083 +- 0.1462940182340972% computed in 1.339675470000003 seconds
+Accuracy: 26.996238081959916 +- 0.018558142783971724% computed in 1.8860117360000004 seconds
+Accuracy: 86.31924570852718 +- 0.6570716136407403% computed in 1.6103804950000153 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 78.67733603369584 +- 0.485626127851096% computed in 2.0659688380000034 seconds
+Accuracy: 77.71508118209347 +- 0.6663985781207421% computed in 0.6741533549999872 seconds
+Accuracy: 63.71373833878786 +- 0.45311331445761704% computed in 0.7206939970000121 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 76.18889940660512 +- 0.35058424360341156% computed in 1.4681850279999935 seconds
+Accuracy: 34.87038137728271 +- 1.1234588152824103% computed in 1.6691735910000034 seconds
+Accuracy: 28.068831114829003 +- 1.164280957841335% computed in 1.3192942320000043 seconds
+Accuracy: 26.996238081959916 +- 0.018558142783971724% computed in 1.2471876490000113 seconds
+Accuracy: 26.996238081959916 +- 0.018558142783971724% computed in 2.2005984079999905 seconds
+Accuracy: 63.271303267340784 +- 0.9235374957832826% computed in 0.7612194030000126 seconds
+Accuracy: 71.91989902992412 +- 0.3778143160438004% computed in 1.2146324230000118 seconds
+Accuracy: 78.2460179437131 +- 0.6624295603428784% computed in 0.7009087639999905 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.31979605414423 +- 1.6752697644159598% computed in 23.136607655999995 seconds
+Accuracy: 32.194203515363206 +- 0.45759951513638314% computed in 4.084178928 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 78.3897865637398 +- 0.46353388533776646% computed in 4.399184092000013 seconds
+Accuracy: 31.995137390725827 +- 0.4460299137105661% computed in 3.729094126999996 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 40.44399438402873 +- 5.008881141313775% computed in 19.575738011 seconds
+Accuracy: 86.31924570852718 +- 0.6570716136407403% computed in 1.4655706080000073 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 78.25701262615145 +- 0.31234973260744814% computed in 5.909879341000021 seconds
+Accuracy: 32.8024393763728 +- 1.1838257857411656% computed in 2.102956758000005 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 90.05740104785806 +- 0.58956270770378% computed in 2.3220670409999684 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.600905049000005 seconds
+Accuracy: 84.40592636620241 +- 1.0134089899826773% computed in 2.1929202339999847 seconds
+Accuracy: 76.42110856729137 +- 0.9175264265992565% computed in 0.6320719990000043 seconds
+Accuracy: 77.89206621758466 +- 0.8519178119969868% computed in 0.6317031170000291 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.97223689810534 +- 1.5269122094075978% computed in 18.421570472999974 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.31979605414423 +- 1.6752697644159598% computed in 18.07053943400001 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 77.78166077185361 +- 1.1147602349571148% computed in 12.048001087999978 seconds
+Accuracy: 78.37873684673976 +- 0.6589334914199776% computed in 0.682739362999996 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.4699603160000265 seconds
+Accuracy: 87.30355718947054 +- 0.6972041432666924% computed in 1.3508568139999966 seconds
+Accuracy: 75.91237519384396 +- 0.5883034684793004% computed in 1.1969127439999738 seconds
+Accuracy: 86.31924570852718 +- 0.6570716136407403% computed in 1.423722220000002 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 37.547317493163476 +- 1.2325354974140292% computed in 17.67541533000002 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.6318520799999874 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 44.426154625104566 +- 1.9330439046333099% computed in 17.350793674000045 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.31979605414423 +- 1.6752697644159598% computed in 18.090869209000005 seconds
+Accuracy: 90.77636644701761 +- 0.7053101069343407% computed in 0.7414293409999573 seconds
+Accuracy: 77.08471531232726 +- 0.7010040485248537% computed in 0.6116975980000348 seconds
+Accuracy: 31.530529505863008 +- 1.0580324878847815% computed in 1.851603721999993 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.6525351390000083 seconds
+Accuracy: 77.88102261553588 +- 0.7544302880139984% computed in 0.6113543520000349 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 78.66630466154969 +- 0.5848349226664122% computed in 3.2313275909999675 seconds
+Accuracy: 77.49390950850467 +- 0.6972120745201346% computed in 0.6103403700000172 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.4475412159999905 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.6414013039999986 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.31979605414423 +- 1.6752697644159598% computed in 18.406198124000014 seconds
+Accuracy: 38.50928494205472 +- 0.5057202678287187% computed in 1.2785804879999887 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.6225091420000126 seconds
+Accuracy: 76.8524511170793 +- 0.8167428927014333% computed in 0.5801423750000367 seconds
+Accuracy: 62.320244891569686 +- 0.590352703911703% computed in 0.8243596710000247 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 70.18344853901584 +- 0.9480999002453793% computed in 1.3200771850000024 seconds
+Accuracy: 76.94093446239796 +- 0.7878574292465925% computed in 1.0872064790000309 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.650823469000045 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.710832057999994 seconds
+Accuracy: 87.535851959475 +- 0.47750989942012% computed in 1.314728462000005 seconds
+Accuracy: 60.2189702911206 +- 1.3939286295192792% computed in 0.7512810010000521 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.31979605414423 +- 1.6752697644159598% computed in 18.710532166999997 seconds
+Accuracy: 77.85889872173057 +- 0.7647226951955777% computed in 0.6322170149999806 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.5065274400000135 seconds
+Accuracy: 38.06677649119202 +- 0.43410835993252306% computed in 2.6321958880000125 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.4599924069999588 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 46.7701071828664 +- 2.2460487661499497% computed in 17.24866918700002 seconds
+Accuracy: 87.4363188971563 +- 0.49114606481967127% computed in 1.1998639929999513 seconds
+Accuracy: 91.51727840639478 +- 0.49549824769996004% computed in 0.9256397240000069 seconds
+Accuracy: 56.13799855197954 +- 0.3718525609493611% computed in 1.632011030000001 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.480936761999999 seconds
+Accuracy: 61.22533228645367 +- 0.8482489392562371% computed in 1.0183105339999656 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.4202945040000259 seconds
+Accuracy: 77.6819075712881 +- 0.6221690088068688% computed in 0.6122991290000073 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 68.27020257610668 +- 0.8602962852872527% computed in 1.0854519399999845 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 47.14577310106303 +- 5.905320288226569% computed in 16.91157358299995 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 86.57363379758044 +- 0.7288641414366275% computed in 1.4893375880000121 seconds
+Accuracy: 79.15286522158138 +- 0.9321472652893719% computed in 0.8747696660000202 seconds
+Accuracy: 26.996238081959916 +- 0.018558142783971724% computed in 1.1836040839999669 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.6125724909999235 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.31979605414423 +- 1.6752697644159598% computed in 17.802391947000046 seconds
+Accuracy: 77.51603340230999 +- 0.6842981079747185% computed in 0.6104061049999245 seconds
+Accuracy: 77.63767201358009 +- 0.6657868954539193% computed in 0.5910968020000382 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 77.98054956290328 +- 0.6790643846205707% computed in 5.0771430359999385 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 43.24251407661789 +- 3.787199830060068% computed in 17.868239709000022 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 78.48931962605849 +- 0.8927266911613375% computed in 9.741930486000001 seconds
+Accuracy: 78.4893746606202 +- 0.6776659127691531% computed in 0.7938014430000067 seconds
+Accuracy: 73.65625168161161 +- 0.8161182086306346% computed in 1.1055628479999768 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 45.47678886785346 +- 5.799552672033713% computed in 17.671904461000054 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 37.85641605150256 +- 1.7532948910562958% computed in 18.032496515000048 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.4577518370000462 seconds
+Accuracy: 84.49440359656975 +- 0.9737153747628399% computed in 2.0982171150000113 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.4835850700000037 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 78.77686909601452 +- 0.7317390373596083% computed in 8.406024164999963 seconds
+Accuracy: 32.89095329644795 +- 0.33237273282704966% computed in 4.134472460000097 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 73.84385227256051 +- 1.8482838604293284% computed in 14.32966971299993 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.6311313700000483 seconds
+Accuracy: 78.64420522754956 +- 0.6304290093517931% computed in 1.30054196399999 seconds
+Accuracy: 90.25658335657015 +- 0.43452543029142254% computed in 1.6918736129999843 seconds
+Accuracy: 31.77394737228313 +- 0.40129439989200916% computed in 2.967755982999961 seconds
+Accuracy: 83.20042486681636 +- 0.938269684187595% computed in 2.080866713999967 seconds
+Accuracy: 52.510438221870004 +- 0.47511358192311726% computed in 2.482942155999922 seconds
+Accuracy: 64.6315864140458 +- 1.1008761885964238% computed in 1.0347670770000832 seconds
+Accuracy: 91.15236868753577 +- 0.6659558137458997% computed in 1.0760306720000017 seconds
+Accuracy: 86.36350572604039 +- 0.6566346469416928% computed in 1.4383282039999585 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.4773640550000664 seconds
+Accuracy: 88.1220984556079 +- 0.5719689666939586% computed in 0.8440718990000278 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.46161354700007 seconds
+Accuracy: 89.74777660370712 +- 0.6833945841431566% computed in 0.8941084840000713 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.751163063737366 +- 1.7257192239626227% computed in 19.627460169000074 seconds
+Accuracy: 86.31924570852718 +- 0.6570716136407403% computed in 1.426192573000094 seconds
+Accuracy: 86.3413879471864 +- 0.6447637854843089% computed in 1.537260771000092 seconds
+Accuracy: 86.36349349613779 +- 0.6670328856163336% computed in 1.488596672999961 seconds
+Accuracy: 42.53500198124422 +- 0.7523207270010256% computed in 1.5518029209999895 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.31979605414423 +- 1.6752697644159598% computed in 18.652180725999983 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.459461909999959 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.6510961809999571 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 90.54403498730537 +- 0.839747330741589% computed in 2.7079811199999995 seconds
+Accuracy: 75.51421848476399 +- 0.6883419731213436% computed in 0.702280367999947 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 90.0242580118092 +- 0.9305484925327826% computed in 4.05987487699997 seconds
+Accuracy: 90.99743416643429 +- 0.8411512090793815% computed in 1.5420585489999894 seconds
+Accuracy: 86.73965472538978 +- 0.5390558017409065% computed in 0.7522173699999257 seconds
+Accuracy: 86.31924570852718 +- 0.6570716136407403% computed in 1.5187258259999226 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.4737764610000568 seconds
+Accuracy: 90.55509693420802 +- 0.7140551178775321% computed in 1.0250067450000415 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 36.31979605414423 +- 1.6752697644159598% computed in 18.704805469000007 seconds
+Accuracy: 91.53935338058969 +- 0.8601583623773825% computed in 0.9441277690000334 seconds
+Accuracy: 86.31924570852718 +- 0.6570716136407403% computed in 1.519899592999991 seconds
+Accuracy: 40.809485023261274 +- 0.5706574999135832% computed in 2.1625021069999093 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.4911999849999802 seconds
+Accuracy: 76.60921058424691 +- 0.6862903137411391% computed in 1.0362702589999344 seconds
+Accuracy: 57.376704236927466 +- 1.325356948421937% computed in 0.864443381000001 seconds
+Accuracy: 90.47761438627901 +- 0.8874288018927846% computed in 1.2356812860000446 seconds
+Accuracy: 80.77872070326832 +- 0.7855563966485519% computed in 1.5695229689999906 seconds
+Accuracy: 58.95812236751347 +- 1.1836662064102856% computed in 0.7716362140000683 seconds
+Accuracy: 78.38979267869111 +- 0.6519711798944924% computed in 1.317574246999925 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 90.1679349075664 +- 0.9787587222807289% computed in 2.065715814999976 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 90.33390691576531 +- 0.9903720714974227% computed in 3.204650956000023 seconds
+Accuracy: 86.30818987657582 +- 0.6476235449920876% computed in 1.5197942889999467 seconds
+Accuracy: 89.6814293820964 +- 0.4513951870336527% computed in 1.3704597009999588 seconds
+Accuracy: 91.43983254817358 +- 0.5584401280157615% computed in 0.8642799620000687 seconds
+Accuracy: 90.74305830728363 +- 0.7482595144686064% computed in 1.3777365909999162 seconds
+Accuracy: 82.57004065219625 +- 0.9803706301955184% computed in 2.2768398250000246 seconds
+Accuracy: 86.31924570852718 +- 0.6570716136407403% computed in 1.510667701999978 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 70.6813217589535 +- 1.937727753907215% computed in 3.9958779490000325 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 90.79843530626121 +- 0.7299485211989514% computed in 4.606980853999971 seconds
+Accuracy: 91.73851122949657 +- 0.5834044983253757% computed in 0.6710088790000555 seconds
+Accuracy: 88.03360288038667 +- 0.5395129563441883% computed in 0.8518135580000035 seconds
+Accuracy: 91.22971059158485 +- 0.8496862052330939% computed in 1.03369434800004 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 67.98238404829344 +- 2.669288073579037% computed in 2.2868608810000524 seconds
+Accuracy: 86.31924570852718 +- 0.6570716136407403% computed in 1.5675275249999459 seconds
+Accuracy: 87.38102750749694 +- 0.43274160472619755% computed in 1.8457597660000147 seconds
+Accuracy: 78.13538012983265 +- 0.6219767287348353% computed in 1.1353430970000318 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=200000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+Accuracy: 73.24707583028808 +- 1.5850539844242963% computed in 14.801979841000048 seconds
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 1 leaked file objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_14668_f9da49b3ff534c75a9a12beb23aa2699_0e50db9ae6f94ed9882d680572330fee/14668-134057366329664-df2bf280e07843b48606a826c45ed3ac.pkl': 6}
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 22 leaked semlock objects to clean up at shutdown: {'/loky-14668-lgvwfz9f': 1, '/loky-14668-of0p63sj': 1, '/loky-14668-7vguleue': 1, '/loky-14668-pwbztbjh': 1, '/loky-14668-kxo_6_ih': 1, '/loky-14668-wsoncne0': 1, '/loky-14668-v1or5a50': 1, '/loky-14668-5jspqfab': 1, '/loky-14668-bn4oxojq': 1, '/loky-14668-l5zgejw8': 1, '/loky-14668-ti4ltcj9': 1, '/loky-14668-eehindhn': 1, '/loky-14668-8vudmym1': 1, '/loky-14668-a86puuea': 1, '/loky-14668-jgr_6uzw': 1, '/loky-14668-vybst_h7': 1, '/loky-14668-y_tsy8p0': 1, '/loky-14668-c8dtpr5m': 1, '/loky-14668-qpht40oq': 1, '/loky-14668-g3qzciud': 1, '/loky-14668-t1yz79p1': 1, '/loky-14668-sa13y2i7': 1}
+  warnings.warn(
+/home/bliahh/Desktop/FACULATATE/IA-Proiect/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 162 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_14668_f9da49b3ff534c75a9a12beb23aa2699_80ace07124fb46f6942eb937b04c9cf3': 1, '/dev/shm/joblib_memmapping_folder_14668_ff9385ba8d3e494d9d7a47497ecb118d_d8167cbeb8ec4da3935bfd46117d9f8c': 1, '/dev/shm/joblib_memmapping_folder_14668_aec8c50943b048a189e5aecc62cfcfdd_c35c2590c3ac471aba1ed8bf8194795c': 1, '/dev/shm/joblib_memmapping_folder_14668_7d4b90bb5ed649e58e92bd4c7ac5c6d0_da1f1ecafe83406f9a0a01c885a7158a': 1, '/dev/shm/joblib_memmapping_folder_14668_be2626b4e1fe4ea69f147739e13f5d1c_baba86373ccd467983f8b0fbfa976db0': 1, '/dev/shm/joblib_memmapping_folder_14668_c157f5e4c4434ef4bdbe1cb15e2acfd1_1ec57e3862e84d9eba717f6c4d3f4ef3': 1, '/dev/shm/joblib_memmapping_folder_14668_eda23bdf10a0415dba0e744cc4aa2c4d_5948f336f9964b56979790babd4cae1b': 1, '/dev/shm/joblib_memmapping_folder_14668_026318ce45d44aa981d79db833d29a9d_26f72481d8b04788a077bf9efe3b02ac': 1, '/dev/shm/joblib_memmapping_folder_14668_4c95e328f8fc47428baf7038fc445720_1a3319d6860445b7a4c29c6a0cf5af0f': 1, '/dev/shm/joblib_memmapping_folder_14668_0e1708a79eb64ed0ac1a66b56cf4baac_91da8e48e6e0420696a919d4cbe7060a': 1, '/dev/shm/joblib_memmapping_folder_14668_6738200822f14bc79de65f961195fed9_8a76d4fe3f784db3968a350a3f033cc2': 1, '/dev/shm/joblib_memmapping_folder_14668_1240037ef4464895af01bdc2a91c7466_cdd16c87af2b4beca6fd923ffbb6fbd6': 1, '/dev/shm/joblib_memmapping_folder_14668_df1b039293244aa7a6a87ea0ea4f4da8_854cc6aa21ff4ee7b88f83be9190aee8': 1, '/dev/shm/joblib_memmapping_folder_14668_da927ca09ad7418fa157e508f22bab45_6b87259386ea4f4d919db8c664f2b46a': 1, '/dev/shm/joblib_memmapping_folder_14668_11dc4118d3244abd8bbe0b6352787228_9a3fb340ec744b30937d9326c2910fec': 1, '/dev/shm/joblib_memmapping_folder_14668_b24d7484549840cc916592884ac309ca_7347300557ce43aba3e46f4e31c34876': 1, '/dev/shm/joblib_memmapping_folder_14668_ccb439deffdb4ee78ae6142456a0ffaf_54b7a7c9621b4befbd6a3235f46b772f': 1, '/dev/shm/joblib_memmapping_folder_14668_d051a56efceb4212bbbf0a946c4b7901_05d56d807cc34cda9111dd8cf8ea8d21': 1, '/dev/shm/joblib_memmapping_folder_14668_0fc99023910a4a07acaf70078e460145_0b005f411189475ea79aa1afb1a4eab1': 1, '/dev/shm/joblib_memmapping_folder_14668_ed92100412034fe386b7093920a594b6_c02671dbbff54c42a838550f1c48e755': 1, '/dev/shm/joblib_memmapping_folder_14668_c4283187a787412bbbad84bb78427636_dad855ebb36147be9665472cf3c71a82': 1, '/dev/shm/joblib_memmapping_folder_14668_e07c89dc5bef4b6cbd273610a9b0cc1a_3d76a2dce37f4045874b40de15b0f4f1': 1, '/dev/shm/joblib_memmapping_folder_14668_11e69290602047cabe208673aa815e71_dd5c4d129e5f449b87da211ef06a6eed': 1, '/dev/shm/joblib_memmapping_folder_14668_06114a7ccbc14f38b799aeac7c4bb1f5_30bdaed87f46409aaf2a7d98b827a2d4': 1, '/dev/shm/joblib_memmapping_folder_14668_6ce72b9ee47447b5ba749f6bda43b86e_4a6103eea5a24e6c93053114fe31702f': 1, '/dev/shm/joblib_memmapping_folder_14668_18499c76c80e4d148e7b59fcac7a9afd_090d7330e5684993aa3ff3a0f476da9b': 1, '/dev/shm/joblib_memmapping_folder_14668_5c773d659bf4462c86dd3911f2d3c592_1928ce2245674cd1811fba3e12a7eddb': 1, '/dev/shm/joblib_memmapping_folder_14668_fbe38b7e29874f2dbf3011d35c96d426_c954b60cd2dc48b4b03c6f8f0e2a2f31': 1, '/dev/shm/joblib_memmapping_folder_14668_cd59a5ff76e841bb941bcbf79e7d7d8b_36fec7b727db4c9fbcdb74b789ada9ef': 1, '/dev/shm/joblib_memmapping_folder_14668_0399c883feac48afbc419a2e1e054d0a_9c47be81a298452991bf2c07f77d17b8': 1, '/dev/shm/joblib_memmapping_folder_14668_f7e989a3fc1e4040a0891e9cdd7f998c_a51ca429bda049d19f600f5ffb0bb4e0': 1, '/dev/shm/joblib_memmapping_folder_14668_8ec2fd4052e24f37aa68559bf61fbe81_c8de5ee415c84d4eb4a54bfe3408ccac': 1, '/dev/shm/joblib_memmapping_folder_14668_da2a82ca28db418482b813cd636fcc55_30d3b69e1e82407ba3f3a1c8c9bd2a68': 1, '/dev/shm/joblib_memmapping_folder_14668_2dafe7bc43b541268ac20db5df2eebab_4a3da035cc3b47b1a5db6efa4e85b5d9': 1, '/dev/shm/joblib_memmapping_folder_14668_a4158e12983d4738a7f567d7b1c2db7b_8dce176ce51c434f902ea6552ba00aa0': 1, '/dev/shm/joblib_memmapping_folder_14668_e6caa038c7494643b23569966577d171_6777b5838afc49e0a25e2ad932d8c08f': 1, '/dev/shm/joblib_memmapping_folder_14668_2c64a7e4dad14fc88aa1b4fd2ee4b340_daba9756696f4c68a9a2c251a4ba8def': 1, '/dev/shm/joblib_memmapping_folder_14668_8cde7cf9114d44a188d462859ef8dca9_2b0b29834c264a7eb158e34def33579d': 1, '/dev/shm/joblib_memmapping_folder_14668_20475e2843c34ac98f18a8d2cd34cd62_4a8c6b866579416a84c694aabe5bfa1a': 1, '/dev/shm/joblib_memmapping_folder_14668_da5dac6d3ffc4e92b62e68d20980887b_1e1119a9daa64c51bba38a227e5547b3': 1, '/dev/shm/joblib_memmapping_folder_14668_7b5bbab443b347168ad85e3062fe2e5a_8bde5ad2f0214f1284a1972ea7af468f': 1, '/dev/shm/joblib_memmapping_folder_14668_324bc637f50a48e9a6e857f250ea7a3d_13c76abcaefb446081ef3e8c06781b4a': 1, '/dev/shm/joblib_memmapping_folder_14668_70853101ccb747f4bd8ad6b6a820c8ce_b097a41d52b542a78ccb876f2d0d648f': 1, '/dev/shm/joblib_memmapping_folder_14668_558ef8775e504182b3f419e6a031648a_2baf761915aa4e4b8639dcb2f961343c': 1, '/dev/shm/joblib_memmapping_folder_14668_a0c00662bf7c49a0a241f923fb6cf39b_b4fb69fc6db544d49ea36c1b77b24446': 1, '/dev/shm/joblib_memmapping_folder_14668_851af5d27b2344f285bfc62d0caced53_31e156c766b744009f593fe93d37c08e': 1, '/dev/shm/joblib_memmapping_folder_14668_b32831db8af44f9c9ea0709e80b635ec_ddfb95b2b5224939b1170053689c62f1': 1, '/dev/shm/joblib_memmapping_folder_14668_eb8e6a41656b4a1582cc21fcd9e01bcc_35c65f0343764061bedc74ede9c420ac': 1, '/dev/shm/joblib_memmapping_folder_14668_acab38d1564d42068094d372949d7bb8_e51359e6bb8d414bba89931eb2ddff61': 1, '/dev/shm/joblib_memmapping_folder_14668_f554631a62d14be097c81e7cd8e09642_a65e9b5a44d14dcab01f5dc24530237a': 1, '/dev/shm/joblib_memmapping_folder_14668_676aa464bf454288b730d78c11d66970_ef2b7395bd444aef886cd69d2ecf3994': 1, '/dev/shm/joblib_memmapping_folder_14668_2dcc6a746b9e47bcb6274177f8c24ca7_587a215d919040ee94c20b7913dae38c': 1, '/dev/shm/joblib_memmapping_folder_14668_d7ce68f9eef14a349122b5819d48ff7c_983fb9ae99734387a08b2410fa2e6d2b': 1, '/dev/shm/joblib_memmapping_folder_14668_078d12eca123456a881f1936c3110905_690e03f3eea3418f88c404e787dded51': 1, '/dev/shm/joblib_memmapping_folder_14668_32c89244896f41dbacb614de760d6b37_6ad57cb78d24476182d7949269b663ec': 1, '/dev/shm/joblib_memmapping_folder_14668_e2a7a96534bd4819ac5af958f4be2c4b_c1590336c744492a9dcd9cbb6a302f26': 1, '/dev/shm/joblib_memmapping_folder_14668_76aec09a8e8f4c69b7e270b6cbba5968_f1593f9a65e24676b47253285981215d': 1, '/dev/shm/joblib_memmapping_folder_14668_8af06726b73343018f653a25f3525d6c_5c108d00c30f41b6bde23d48e522e8fb': 1, '/dev/shm/joblib_memmapping_folder_14668_2bfefd63a28647828aa108cdea4ad5e2_e9817a13dce64be1a90a4af35f8206a8': 1, '/dev/shm/joblib_memmapping_folder_14668_5aacb9328c9844b3975d6efc86f77e44_20f5fba3523e45ff817b643362d48312': 1, '/dev/shm/joblib_memmapping_folder_14668_bc0beb9872f245f788566c14c07a260f_e9f65522b1be4c24949bb97a55f539b0': 1, '/dev/shm/joblib_memmapping_folder_14668_76e8e2df062d426797174d588e516ae6_5f6c1e9ace844b658062a1847b971049': 1, '/dev/shm/joblib_memmapping_folder_14668_a25e88c75a4d41cda9972872cc593a39_de112cc922d644229d2ffe867927fc6b': 1, '/dev/shm/joblib_memmapping_folder_14668_0e874f8411f545a6adf36decaba4f91b_8c31aa7e04ef445da4afb93e7d7a8e6e': 1, '/dev/shm/joblib_memmapping_folder_14668_aa73b23a77b4400da0a725894edbe778_9b458747a3d6414bba60502fdc4975e4': 1, '/dev/shm/joblib_memmapping_folder_14668_38a56bd75479450281128770cc02622e_da5d288fbd87473f9addb5f275ad542a': 1, '/dev/shm/joblib_memmapping_folder_14668_ba6ae115c20c47e5acec1ef0b53113c4_cbdf6b20baf04b8a827a32c019f3fd96': 1, '/dev/shm/joblib_memmapping_folder_14668_a3caa28c2d9847b8abbe4a0c2779f28e_47dac2e04220482f955f4ed9cadfc30a': 1, '/dev/shm/joblib_memmapping_folder_14668_f61eacdf768c4646ab64f9f3bfb54b6e_f0054ca63a504714b07f07fdad822fd1': 1, '/dev/shm/joblib_memmapping_folder_14668_210163c2003442b49830ea43b801d335_be2b2488c03741689d6042eb96e0f374': 1, '/dev/shm/joblib_memmapping_folder_14668_1b042ef1bc4f4fbf9456775b43d33c56_a554a71ee0cd4c2c988f91076e4761df': 1, '/dev/shm/joblib_memmapping_folder_14668_00ae0229afca425988c2e90a130d1d71_2a9f3818c637464b8dace7850bae350f': 1, '/dev/shm/joblib_memmapping_folder_14668_a6c87eb8d8d44a45a0484810fd0c801f_207dc68b29ee4d03bc353fdc5816a7ee': 1, '/dev/shm/joblib_memmapping_folder_14668_f3c734c8120a4130a6ecd47d674919a6_ac8774d5b92140b5868cc5a3acb58f4e': 1, '/dev/shm/joblib_memmapping_folder_14668_a9e267472081437891aa3452daad92b2_d18c1835904c4054b7577f804a042c2f': 1, '/dev/shm/joblib_memmapping_folder_14668_83f42e77827d4863bcf68ca91cc4fa31_327cf1de6eb1433abeff9515339a8c88': 1, '/dev/shm/joblib_memmapping_folder_14668_e82a0d93a8e447cba4155e2ca13f64e1_898e1be1b849481098ae96b266004e27': 1, '/dev/shm/joblib_memmapping_folder_14668_b4ccd4bdddb740f3b1c6233167cd4607_b6ccad66e6ef48ffbed28a083a35760b': 1, '/dev/shm/joblib_memmapping_folder_14668_a73cb298ce6a4ad799fc937d43b4506c_3aa4d211b0ec4152be263d781870fb49': 1, '/dev/shm/joblib_memmapping_folder_14668_4fde9ae689e14e40a80f9165d0780183_3032b9776d6945639505fa2c6c2cda81': 1, '/dev/shm/joblib_memmapping_folder_14668_c876e4b995a8480e96874b80557a93ba_ebfc940a9ed44d00aa1d56592d80c60a': 1, '/dev/shm/joblib_memmapping_folder_14668_e696fe82791a4b83b2af270512f8d217_54b5562b01324e4b958f80af73d5252a': 1, '/dev/shm/joblib_memmapping_folder_14668_12ed56f3015f430d8d796252001459de_bbc07413004e471a8dcb5233ea1354fd': 1, '/dev/shm/joblib_memmapping_folder_14668_f1310aaca8724284913b27b6bf27848b_a7027ff325844a5bb6bc311ec191b633': 1, '/dev/shm/joblib_memmapping_folder_14668_8c503509f14d4a22b31bb5a99fa8c5f6_09375731304945f6a0724235bec0e3b6': 1, '/dev/shm/joblib_memmapping_folder_14668_e41dffd187cc459a82aa98466ebea8cb_164edbd9fd5f46219cf0f4089a585d06': 1, '/dev/shm/joblib_memmapping_folder_14668_b844dc0dbdc048ef94640244e9eb107c_92472f5338204318a906653cbae15fb9': 1, '/dev/shm/joblib_memmapping_folder_14668_35dd8c2cb1ea49b0bedc34654b693b7e_3f1919d74d084499a280e2c43da9d150': 1, '/dev/shm/joblib_memmapping_folder_14668_c8431579ed9249b29ac52db56d7f6c22_99075c81e28c493d99499efbce9e04c2': 1, '/dev/shm/joblib_memmapping_folder_14668_8059d37ed2834384a9d70aa7a956efaf_13618c7b603d4ca397da6eb45008e087': 1, '/dev/shm/joblib_memmapping_folder_14668_2a9f8bdea00341e4be2f7160609b2704_37e4f0e423ec4e83b0e6f82d0b99790f': 1, '/dev/shm/joblib_memmapping_folder_14668_c8536b4c55a74160ad8293c6282f4b4a_d1269e6ade1d470d845f6381f65b19f2': 1, '/dev/shm/joblib_memmapping_folder_14668_fca8bc4336be4d5ebf4756dfb5fd40cc_0522813404434265b3264de5d5084d9f': 1, '/dev/shm/joblib_memmapping_folder_14668_8c54261699c544dbaf44ba4be76a212e_e1c9b01b1c1e44e6a26c581c3d284f62': 1, '/dev/shm/joblib_memmapping_folder_14668_3de275ce6f144f6b9955cfe6e32e86fa_a6308853d47a45f293a777ee7e311b75': 1, '/dev/shm/joblib_memmapping_folder_14668_0ef7a97b7b984e96bb21cfbd12057987_ab0616d49ea74966a12f81574e8c0417': 1, '/dev/shm/joblib_memmapping_folder_14668_0d659149718f4299acdedf28009ef5f4_3c309b3eba6a4483a8dbe64906683f99': 1, '/dev/shm/joblib_memmapping_folder_14668_5b5fe48217cd48f1864b1c123f101919_c7424c77125643338bded83a7fae6430': 1, '/dev/shm/joblib_memmapping_folder_14668_97d29f281f8c49529ac1aa266ff0ccbf_72c5562b4e9b4678abd448c4f2d58202': 1, '/dev/shm/joblib_memmapping_folder_14668_ff7cea77309a4cd09f2e6963c55ab627_3b38798d6ee54c50b51dba3d72098612': 1, '/dev/shm/joblib_memmapping_folder_14668_739f40eb9be048559a23bb8a320cadad_4ea3610818954029bf9697ebb7e3e2ce': 1, '/dev/shm/joblib_memmapping_folder_14668_46caa9b86d814477be26c561c0c8e8ed_8bba3986a6734dbf8221c9436aaa1b67': 1, '/dev/shm/joblib_memmapping_folder_14668_a8a2aa2b14444fc3a4cf7d33aec66585_6146761ae12a4ff7a56074c799e9b160': 1, '/dev/shm/joblib_memmapping_folder_14668_f32df71f1a9b4d97bd6c6c070ac75209_0b828174208a4bb696019fd7fa1b9d06': 1, '/dev/shm/joblib_memmapping_folder_14668_b432693b2e4b45ff9108c0f0e3e301dc_3a2d8807c9d74e098f72ecd176038bf8': 1, '/dev/shm/joblib_memmapping_folder_14668_0ddf635f12ba4e31a78d6cde7148d5c1_bb965bed44f243b78e87d0183278449c': 1, '/dev/shm/joblib_memmapping_folder_14668_9cb340a08df54a61bd19079773cffd78_41c5687d5066461bba07225450d88355': 1, '/dev/shm/joblib_memmapping_folder_14668_1072a612638f4e9a9450b2ce24121d52_7ff30f05d6cc4da3b7063eaa4f744aff': 1, '/dev/shm/joblib_memmapping_folder_14668_a9c66cb97a1147919f8607debdf2c557_e79f248b01cb44938ddcdf7f2fc357e0': 1, '/dev/shm/joblib_memmapping_folder_14668_0f113a7b7dfc457bbcf5d32a6b54d081_8c8b7bbaf2384fcf9fc81f95b0214328': 1, '/dev/shm/joblib_memmapping_folder_14668_a2944f5b0e654f588e4d1df88a6df376_e216e981338a415ab20611001339d1df': 1, '/dev/shm/joblib_memmapping_folder_14668_a5cae9e65138424a861c0b87efb56900_d0f7e055d5fa46599b987a2a2ba47652': 1, '/dev/shm/joblib_memmapping_folder_14668_aa57a28650d749ec986e697fe747e84e_def6aa92d1ed43208c05a6f9f243aa44': 1, '/dev/shm/joblib_memmapping_folder_14668_22f4f3b7eb294682b533897b666dd47e_755ca4ce9e204d57b5a9b55d463d46bc': 1, '/dev/shm/joblib_memmapping_folder_14668_3abc33b5fb3d4a6b950ce9c0e6a2028f_3876c098907549f4b7a08cc64e9893ab': 1, '/dev/shm/joblib_memmapping_folder_14668_b0f6a91f06de47a39782375bd2cf7148_60171e6dab6c4f1aa7f6b31a23abdffc': 1, '/dev/shm/joblib_memmapping_folder_14668_650bae3a184c427f9cc061436c2edf3c_301e5ba70a61474e9c81d0b9ce746e18': 1, '/dev/shm/joblib_memmapping_folder_14668_bf10a13d7dc149f2acabcfbe897d6f9e_d9225c6b999b4a19a6caa2cf8ece3570': 1, '/dev/shm/joblib_memmapping_folder_14668_525f5e5cd3ca44d7860498f99d477c27_0fec3798ee694eefb7a4078886ffde61': 1, '/dev/shm/joblib_memmapping_folder_14668_bc75ad37e8b5430bb5134faec3692a26_df780530e3f74bc48b7661103863959b': 1, '/dev/shm/joblib_memmapping_folder_14668_56412a6414c54122b7ae11997fa0f388_25debd7c08644f41a4966965cc0f0eeb': 1, '/dev/shm/joblib_memmapping_folder_14668_61b5faa40f434b8d97a2d1a91a85c40d_2fd89b6e7f6344b2a319d1824bd4e85a': 1, '/dev/shm/joblib_memmapping_folder_14668_02c9deadb9df42b0a9438c070d34b63f_fcd609a166c743d49a53ab438c450b19': 1, '/dev/shm/joblib_memmapping_folder_14668_a568c99b13c0492daeb8fb536c9a2113_51b4c8aaf72a46f991c3c36cbc309c0e': 1, '/dev/shm/joblib_memmapping_folder_14668_c62678c63c2747608258966b45192c95_5b1ddddd1ad149ff94134a1bd1ac5815': 1, '/dev/shm/joblib_memmapping_folder_14668_aad1f8e832b04d408e3091447d68a9d0_5aaf28d11c6349c29265232b899516d1': 1, '/dev/shm/joblib_memmapping_folder_14668_aa1a29d42a794b6ca2da63fd70b5edbf_bdc5288fdb4a4fccab66f0dffcbf2b03': 1, '/dev/shm/joblib_memmapping_folder_14668_0b71f68839c14044ab280899c228f285_9a43d59081644a30a297f6cc1d582164': 1, '/dev/shm/joblib_memmapping_folder_14668_80f6043f998f4187af1a8aee72512581_832273cbb9b54ae084b03f85034adf82': 1, '/dev/shm/joblib_memmapping_folder_14668_be7a3b67c62848b98f6791fb1686fe01_c5e72d8748eb42699763aaf431a8a3ae': 1, '/dev/shm/joblib_memmapping_folder_14668_1f37d6b852a549028e5ade8bc0a589d0_0e9525de61a0486e8d3ff242766d1721': 1, '/dev/shm/joblib_memmapping_folder_14668_a9000b95fbbb4d1ea2c08533f3ba24ee_f21fd103af7d46e4a6133ed90bf19472': 1, '/dev/shm/joblib_memmapping_folder_14668_d8bf587b6c714bcf95783f33a19e2153_3a9ac93db80948efa3e89278c1057942': 1, '/dev/shm/joblib_memmapping_folder_14668_974cff24c0c8461ca633ffc917be68f0_33f52d55b4204b58bee41abe292a2001': 1, '/dev/shm/joblib_memmapping_folder_14668_98ce4b469eed4f7aad243ff7e0bff075_516eed9abb844cc9ac92862e6b9cf77a': 1, '/dev/shm/joblib_memmapping_folder_14668_5a0f2aea0e0f49259c5f13a4e4d77448_482bbd8ab12d4610b698b29262d69d5a': 1, '/dev/shm/joblib_memmapping_folder_14668_e5e2220d4ba246c2a4a27ecd932a6468_37b3a91dd8e1487b98e09a825fb02f95': 1, '/dev/shm/joblib_memmapping_folder_14668_fac858e7f9ed4ba387b69469e8c02e18_cbf0233e74794d639fbcb4c31d402f57': 1, '/dev/shm/joblib_memmapping_folder_14668_822bf003a24043ccb7ea542fbfca1607_db1c2e40cc9f495e85ca0505f2c1542b': 1, '/dev/shm/joblib_memmapping_folder_14668_71b963afb83547a8a7558339b4022343_76568c5d98bc448ba07c5a65e91dca5d': 1, '/dev/shm/joblib_memmapping_folder_14668_be16bdb66935426e86578544f740a600_75954cc93b764176b09ece6bae74fd2e': 1, '/dev/shm/joblib_memmapping_folder_14668_670ec934f27d4b8f81af1ff2e0a3b3a3_964bb1db22684d3ba180f70c98cf6aa4': 1, '/dev/shm/joblib_memmapping_folder_14668_226d900e6d0a4fc588c93538eb631ba0_9fdc73d81c5c4696aece822c1a7038f6': 1, '/dev/shm/joblib_memmapping_folder_14668_b20200a862bd4eb6bd8bf65fb19b2738_640a1543d38645c2bc9f4c9ad6a68e01': 1, '/dev/shm/joblib_memmapping_folder_14668_e3d816ad2ae24e648dcaf6b512d95044_467d0ac5347241fe9b5ee5d1f93c9d9f': 1, '/dev/shm/joblib_memmapping_folder_14668_ba5cf141af084f02bd2b57bd4dd4f58d_fcdc35b4876c4d37a493164323e69679': 1, '/dev/shm/joblib_memmapping_folder_14668_d691f73d44f9494db04ee4d88d5e4150_430926cdcde2492aa3f246d7c639bc81': 1, '/dev/shm/joblib_memmapping_folder_14668_3d0694750df84dbe8428df81fc775245_099f4cd9213e4828b4bbe15cab15e5fa': 1, '/dev/shm/joblib_memmapping_folder_14668_f6ca15b122a84960a9f8f8bd25379971_1edfb2c592524e8f987e164f4f581e0f': 1, '/dev/shm/joblib_memmapping_folder_14668_cc6f7361c80b4363884e6f6a81c96d36_5b79b670f62946a69a80d0d8c05fc201': 1, '/dev/shm/joblib_memmapping_folder_14668_ed5048888b204049a53d11c672bd9a9d_89f1753691b747e39b98c83bdfd04974': 1, '/dev/shm/joblib_memmapping_folder_14668_cc6453dbf04b494382c9f9fd6abdaf6a_36b02041bd4f4b2c89aeb16b71128bbf': 1, '/dev/shm/joblib_memmapping_folder_14668_87cca657a1224aaabd8a46e7818b36db_f35beaff661846258e50c3bb51ca2bf9': 1, '/dev/shm/joblib_memmapping_folder_14668_bac7d79928c84d59befd987c61a1edca_d46a34e73ea94514bdb53bbb0298685a': 1, '/dev/shm/joblib_memmapping_folder_14668_c6aff9a67ffe4cfc900a20ded2013118_3083bc09b3654d22b58dd92624698d42': 1, '/dev/shm/joblib_memmapping_folder_14668_d05ca798524447a1acaa82a94bb382ed_8305f74c0aed4399aff217a401711d65': 1, '/dev/shm/joblib_memmapping_folder_14668_a89969a02c2a4927841f84a0678494da_bd89c075b26447a798cebf193fdc4c97': 1, '/dev/shm/joblib_memmapping_folder_14668_96eb13c51ca74df984371d6474c3c502_9fe35db7cbf6416290f3302f297fa7e9': 1, '/dev/shm/joblib_memmapping_folder_14668_1fb863eb112e481896bb6e7039979998_44ba1d0aa38544c384d6ce22f4313364': 1, '/dev/shm/joblib_memmapping_folder_14668_6bff9cf1d1ec414389cdb6b4847096b8_5d485a6ac0cd4189a7fe1c191151c0e6': 1, '/dev/shm/joblib_memmapping_folder_14668_b52cc67357424d17b8ae86904824f96b_8fe19232aed44346bc695639aedc2b44': 1, '/dev/shm/joblib_memmapping_folder_14668_f9da49b3ff534c75a9a12beb23aa2699_0e50db9ae6f94ed9882d680572330fee': 1}
+  warnings.warn(

@@ -1,4 +1,5 @@
 """Interfata proiectului: cate un tab pentru fiecare coleg. Rulare: python app.py"""
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -7,6 +8,7 @@ import gradio as gr
 
 from curling import penguin_curling
 
+REZULTATE = Path(__file__).parent / "hiperparams" / "results"
 fereastra = None  # fereastra pygame pornita din interfata
 
 
@@ -23,10 +25,31 @@ def open_free_kick():
     return "Aplicatia nu a pornit. Vezi eroarea in terminalul in care ruleaza interfata."
 
 
+def bliah_tab():
+    """Rezultatele deja salvate de hiperparams/ (nu ruleaza nimic)."""
+    gr.Markdown("### Hiperparametrii unui SVM (C, gamma, kernel) cautati cu DE")
+    cmp = json.loads((REZULTATE / "comparison_plant_pca.json").read_text())
+    gr.Markdown("**Plante (PCA), media pe 5 seed-uri:** DE vs grid search vs parametrii impliciti")
+    gr.Dataframe([[k, f"{v['test_mean']:.3f} ± {v['test_std']:.3f}", f"{v['cv_mean']:.3f}", f"{v['duration_mean']:.0f}"]
+                  for k, v in cmp.items()],
+                 headers=["metoda", "acuratete test", "acuratete CV", "durata (s)"])
+    with gr.Row():
+        gr.Image(str(REZULTATE / "plant_pca/seed_42/de/convergence.png"), label="Plante, seed 42: convergenta DE")
+        gr.Image(str(REZULTATE / "plant_pca/seed_42/de/confusion_matrix.png"), label="Plante, seed 42: matricea de confuzie")
+    summary = json.loads((REZULTATE / "summary.json").read_text())
+    gr.Markdown("**Alte seturi de date**")
+    gr.Dataframe([[k, f"{v['test_accuracy']:.3f}", f"{v['cv_accuracy']:.3f}", v["kernel"], f"{v['C']:.3g}", f"{v['gamma']:.3g}"]
+                  for k, v in summary.items()],
+                 headers=["set de date", "acuratete test", "acuratete CV", "kernel", "C", "gamma"])
+    with gr.Row():
+        gr.Image(str(REZULTATE / "penguins_sex/convergence.png"), label="Pinguini (sex): convergenta DE")
+        gr.Image(str(REZULTATE / "penguins_sex/confusion_matrix.png"), label="Pinguini (sex): matricea de confuzie")
+
+
 with gr.Blocks(title="Evolutie diferentiala") as demo:
     gr.Markdown("# Evolutie diferentiala: aplicatii")
     with gr.Tab("Bliah"):
-        gr.Markdown("Aplicatia e in lucru.")
+        bliah_tab()
     with gr.Tab("Avornicesei"):
         penguin_curling.build_tab()
     with gr.Tab("Spiridon"):

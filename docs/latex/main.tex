@@ -1,0 +1,450 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{mathptmx}            % Times (echivalent Times New Roman)
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,float,subcaption}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{1.0}
+
+% --- cod ---
+\definecolor{cod}{HTML}{F6F8FA}
+\definecolor{comentariu}{HTML}{6A737D}
+\definecolor{cuvant}{HTML}{0B4F9C}
+\lstdefinestyle{baza}{
+  basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces=true,
+  breaklines=true, breakatwhitespace=true, showstringspaces=false,
+  commentstyle=\color{comentariu}\itshape, keywordstyle=\color{cuvant}\bfseries,
+  literate={ă}{{\u{a}}}1 {â}{{\^a}}1 {î}{{\^\i}}1 {ș}{{\textcommabelow{s}}}1 {ț}{{\textcommabelow{t}}}1
+           {Ă}{{\u{A}}}1 {Î}{{\^I}}1 {Ș}{{\textcommabelow{S}}}1 {Ț}{{\textcommabelow{T}}}1
+}
+\lstdefinestyle{python}{style=baza, language=Python}
+\lstdefinestyle{cod}{style=python, basicstyle=\ttfamily\scriptsize,
+  postbreak=\mbox{\textcolor{comentariu}{$\hookrightarrow$}\space}}
+\lstdefinestyle{pseudo}{style=baza, basicstyle=\ttfamily\scriptsize,
+  morekeywords={pentru-fiecare,din,atunci,altfel,ori,sau},
+  alsoletter={-}, literate={<-}{{$\leftarrow$}}2 {>=}{{$\geq$}}2
+     {ă}{{\u{a}}}1 {â}{{\^a}}1 {î}{{\^\i}}1 {ș}{{\textcommabelow{s}}}1 {ț}{{\textcommabelow{t}}}1 {Î}{{\^I}}1}
+\lstset{style=python}
+
+% caseta curs | cod
+\newtcolorbox{paralel}[1]{enhanced, sidebyside, sidebyside align=top seam,
+  lefthand ratio=0.39, colback=cod, colframe=black!35, boxrule=0.5pt,
+  left=3pt, right=3pt, top=2pt, bottom=2pt, fonttitle=\small\bfseries,
+  coltitle=black, colbacktitle=black!8, title={#1}, segmentation style={black!35}}
+
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\title{\textbf{Evoluția diferențială aplicată pe trei probleme de optimizare}\\[4pt]
+\large Proiect Inteligență artificială, 2024-2025}
+\author{Bliah Ștefan \quad Avornicesei Petrică \quad Spiridon Ovidiu-Ștefan\\
+\small Grupa 1410A}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+
+%=====================================================================
+\section{Descrierea problemelor considerate}
+
+Proiectul implementează algoritmul de evoluție diferențială (\emph{differential evolution}, DE) în varianta standard prezentată la curs și îl aplică pe trei probleme de optimizare cu reprezentare reală, câte una pentru fiecare membru al echipei.
+
+\textbf{Problema 1: Alegerea hiperparametrilor unei mașini cu vectori suport} (Bliah). Pentru o problemă de clasificare dată se caută hiperparametrii unei mașini cu vectori suport (\emph{Support Vector Machine}, SVM): constanta de regularizare $C$, parametrul nucleului $\gamma$ și tipul nucleului (liniar, polinomial, RBF, sigmoid). Funcția de adaptare este acuratețea medie obținută prin validare încrucișată cu 5 fold-uri pe mulțimea de antrenare, deci se maximizează. Algoritmul a fost testat la început pe 11 seturi de date publice (printre care digits, wine, iris, Palmer Penguins și Olivetti faces). În documentație prezentăm două dintre ele: Palmer Penguins, cu determinarea sexului pinguinului, și un set de clasificare a bolilor plantelor din imagini de frunze, pe care DE este comparat cu căutarea în grilă (\emph{grid search}) și cu un SVM cu setările implicite.
+
+\textbf{Problema 2: Curling: ultimele două lansări} (Avornicesei). Adversarul are două pietre pe gheață: una în casă și una de gardă în fața ei, cu pozițiile generate dintr-un \emph{seed}. Echipa noastră mai are două lansări. Pentru fiecare se aleg viteza inițială, unghiul și rotația pietrei, deci 6 gene. Rezultatul depinde de frecare, de curbarea traiectoriei și de ciocnirile dintre pietre, iar a doua lansare pornește din situația lăsată de prima. Funcția obiectiv se calculează prin simularea ambelor lansări și se minimizează.
+
+\textbf{Problema 3: Lovitura liberă la fotbal} (Spiridon). Un pinguin execută o lovitură liberă de la aproximativ 21\,m de poartă, cu un zid de 4 pinguini la 9,15\,m și un portar. Se caută viteza, elevația, direcția, efectul lateral și \emph{topspin}-ul mingii (5 gene), astfel încât mingea să ocolească zidul și portarul și să intre în vinclu. Traiectoria se obține prin integrare numerică, cu gravitație, rezistența aerului și efect Magnus. Funcția obiectiv se minimizează.
+
+%=====================================================================
+\section{Aspecte teoretice privind algoritmul}
+
+\subsection{Ideea algoritmului}
+
+Evoluția diferențială are ca scop minimizarea unei funcții $f : A \subseteq \mathbb{R}^D \to \mathbb{R}$ prin determinarea unui vector de parametri $x = (x_1, \dots, x_D)$. Are aceiași operatori ca un algoritm evolutiv clasic (mutație, încrucișare, selecție), dar aplicați în altă ordine și cu alt sens. \textbf{Mutația} combină trei indivizi aleși aleatoriu (indicii $r_1, r_2, r_3$): diferența dintre doi dintre ei se adaugă la al treilea. \textbf{Încrucișarea} amestecă acest mutant cu individul curent. \textbf{Selecția} păstrează, dintre individul curent și rezultatul încrucișării, pe cel mai bun.
+
+\subsection{Inițializarea}
+
+Pentru fiecare parametru $x_j$ se definesc o limită inferioară $x_j^L$ și una superioară $x_j^U$. Populația inițială are $NP$ indivizi, număr ales de utilizator, și este generată aleatoriu: $x_j \sim U[x_j^L, x_j^U]$.
+
+\subsection{Mutația}
+
+Pentru fiecare individ $i$ din generația $G$ se construiește un vector mutant:
+\begin{equation}
+v_{i,G+1} = x_{r_1,G} + F \cdot \left(x_{r_2,G} - x_{r_3,G}\right)
+\end{equation}
+unde $i, r_1, r_2, r_3 \in \{1, \dots, NP\}$ sunt indici toți diferiți, iar $F \in (0, 2]$ este factorul de amplificare. Mutația este auto-referențială (\emph{self-referential}): pasul de căutare vine din populație. Dacă populația devine compactă pe o dimensiune și rămâne dispersată pe alta, vectorii diferență sunt mici pe prima și mari pe a doua, ceea ce echivalează cu un pas de căutare adaptiv.
+
+\subsection{Încrucișarea binomială}
+
+Din individul curent $x_i$ și mutantul $v_i$ se generează vectorul de încercare (\emph{trial vector}) $u_i$. Cu probabilitatea $CR \in [0,1]$, rata de încrucișare (\emph{crossover rate}), un element se copiază din $v_i$, altfel din $x_i$. Ca să se preia măcar un element din mutant, se alege un index aleatoriu $k \in \{1, \dots, D\}$, iar elementul $k$ se copiază obligatoriu din $v_i$:
+\begin{equation}
+u_{j,i,G+1} =
+\begin{cases}
+v_{j,i,G+1} & \text{dacă } rand_j(0,1) < CR \text{ sau } j = k\\
+x_{j,i,G} & \text{altfel}
+\end{cases}
+\qquad j = 1, \dots, D
+\end{equation}
+Astfel se asigură $u_{i,G+1} \neq x_{i,G}$. În curs, operatorul este dat sub forma:
+
+\begin{center}
+\begin{minipage}{0.5\textwidth}
+\begin{lstlisting}[style=pseudo,mathescape]
+crossoverBin($\mathbf{x}, \mathbf{v}$)
+  $k \leftarrow irand(\{1, \dots, n\})$
+  for $j = \overline{1,n}$ do
+    if $rand(0,1) < CR$ or $j = k$ then  $u_j \leftarrow v_j$
+    else  $u_j \leftarrow x_j$
+  return $u$
+\end{lstlisting}
+\end{minipage}
+\end{center}
+
+\subsection{Selecția}
+
+Selecția se realizează la nivel de cromozom și decide dacă un cromozom va face parte din noua generație. Pentru o problemă de minimizare:
+\begin{equation}
+x_{i,G+1} =
+\begin{cases}
+u_{i,G+1} & \text{dacă } f(u_{i,G+1}) \le f(x_{i,G})\\
+x_{i,G} & \text{altfel}
+\end{cases}
+\qquad i = 1, 2, \dots, NP
+\end{equation}
+La maximizarea adaptării, condiția devine $\ge$. Noua generație se construiește separat și înlocuiește populația veche după ce au fost tratați toți indivizii.
+
+\subsection{Implementarea, comparată cu pseudocodul din curs}
+
+Algoritmul este implementat o singură dată, în clasa \texttt{DifferentialEvolution} (\texttt{common/DifferentialEvolution.py}), și folosit de toate cele trei probleme. Mai jos, fiecare pas din pseudocodul cursului (stânga) este pus lângă codul care îl realizează (dreapta).
+
+\begin{paralel}{Inițializarea populației}
+\begin{lstlisting}[style=pseudo]
+populație <- Inițializare(problemă, parametri)
+populație <- Calcul-adaptare(populație, problemă)
+\end{lstlisting}
+\tcblower
+\begin{lstlisting}[style=cod]
+def initialize_population(self):
+    population = []
+    for i in range(self.population_size):
+        genes = self.lower_genes_limit + self.random_seed.random(self.no_genes) * (self.upper_genes_limit - self.lower_genes_limit)
+        population.append(Chromosome(genes, self.compute_fitness(genes)))
+    return population
+\end{lstlisting}
+\end{paralel}
+
+\begin{paralel}{Alegerea indivizilor și mutația}
+\begin{lstlisting}[style=pseudo]
+indivizi.Adaugă(individ-existent)
+repetă de 3 ori
+  indivizi.Adaugă(un element aleatoriu din
+    populație care nu este deja conținut
+    de indivizi)
+...
+indivizi[3].Valori(genă) + parametri.F *
+  (indivizi[1].Valori(genă) -
+   indivizi[2].Valori(genă))
+\end{lstlisting}
+\tcblower
+\begin{lstlisting}[style=cod]
+def mutate(self, individ):
+    candidates = [k for k in range(self.population_size) if k != individ]
+    r1, r2, r3 = self.random_seed.choice(candidates, 3, replace=False)
+    v_i = self.population[r1].genes + self.F * (self.population[r2].genes - self.population[r3].genes)
+    v_i_clipped = np.clip(v_i, self.lower_genes_limit, self.upper_genes_limit)
+    return v_i_clipped
+\end{lstlisting}
+\end{paralel}
+
+\begin{paralel}{Încrucișarea binomială}
+\begin{lstlisting}[style=pseudo]
+punct-divizare <- Rotunjește(Număr-aleatoriu-
+    uniform(0, problemă.Număr-gene - 1))
+pentru-fiecare genă din [0 .. Număr-gene - 1]
+  dacă genă = punct-divizare sau
+     Număr-aleatoriu-uniform(0, 1) < Cr atunci
+    individ-potențial.Valori(genă) <- (mutant)
+  altfel
+    individ-potențial.Valori(genă) <-
+        indivizi[0].Valori(genă)
+\end{lstlisting}
+\tcblower
+\begin{lstlisting}[style=cod]
+def crossover(self, individ, mutant):
+    trial_vector = individ.copy()
+    k = self.random_seed.integers(0, self.no_genes)
+    for j in range(self.no_genes):
+        if self.random_seed.random() < self.CR or j == k:
+            trial_vector[j] = mutant[j]
+    return trial_vector
+\end{lstlisting}
+\end{paralel}
+
+\begin{paralel}{Selecția și noua generație}
+\begin{lstlisting}[style=pseudo]
+populație-nouă <- [ ]
+pentru-fiecare individ-existent din populație
+  ...
+  individ-potențial.Adaptare <- problemă.
+    Funcție-de-adaptare(individ-potențial)
+  dacă individ-potențial.Adaptare >=
+       individ-existent.Adaptare atunci
+    populație-nouă.Adaugă(individ-potențial)
+  altfel
+    populație-nouă.Adaugă(individ-existent)
+populație <- populație-nouă
+\end{lstlisting}
+\tcblower
+\begin{lstlisting}[style=cod]
+def selection(self, current, trial, minimize=True):
+    f_trial = self.compute_fitness(trial)
+    f_current = self.population[current].val_fitness_function
+    if minimize:
+        better = f_trial <= f_current
+    else:
+        better = f_trial >= f_current
+    return better, f_trial
+
+def next_gen(self, minimize=True):
+    new_population = []
+    for i in range(self.population_size):
+        mutant = self.mutate(i)
+        trial = self.crossover(self.population[i].genes, mutant)
+        better, f_trial = self.selection(current=i, trial=trial, minimize=minimize)
+        if better:
+            new_population.append(Chromosome(trial, f_trial))
+        else:
+            new_population.append(self.population[i])
+    self.population = new_population
+\end{lstlisting}
+\end{paralel}
+
+Bucla pe generații (\texttt{evolve}) apelează \texttt{next\_gen} de \texttt{max\_generations} ori și întoarce cel mai bun cromozom, ca \textsc{Cel-mai-adaptat} din curs. Indicii corespund astfel: \texttt{indivizi[0]} este individul curent $x_i$, iar \texttt{indivizi[3]}, \texttt{indivizi[1]}, \texttt{indivizi[2]} sunt $x_{r_1}, x_{r_2}, x_{r_3}$.
+
+
+\subsection{Utilizarea în cele trei probleme}
+
+Fiecare problemă își definește doar funcția de adaptare și limitele genelor, apoi creează un obiect \texttt{DifferentialEvolution}:
+
+\begin{lstlisting}
+de = DifferentialEvolution(population_size=NP, fitness_function=fitness,
+                           no_genes=D, upper_genes_limit=sus, lower_genes_limit=jos,
+                           max_generations=G, f=F, cr=CR, seed=seed)
+\end{lstlisting}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lccccccl@{}}
+\toprule
+Problemă & $D$ & $NP$ & Generații & $F$ & $CR$ & Sens & Adaptarea se obține din \\
+\midrule
+SVM & 3 & 15 & 20 & 0,8 & 0,9 & max & validare încrucișată, 5 fold-uri\\
+Curling & 6 & 30 & 60 & 0,6 & 0,9 & min & simularea celor două lansări\\
+Lovitura liberă & 5 & 40 & 100 & 0,5 & 0,9 & min & simularea zborului mingii\\
+\bottomrule
+\end{tabular}
+\caption{Parametrii DE folosiți în cele trei probleme.}
+\end{table}
+
+
+%=====================================================================
+\section{Modalitatea de rezolvare}
+
+\subsection{Problema 1: hiperparametrii SVM}
+
+Un cromozom are 3 gene. $C$ și $\gamma$ sunt căutați pe scară logaritmică: genele sunt exponenții lor în baza 10. A treia genă este un număr real rotunjit în jos la indexul nucleului.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Genă & Interval & Semnificație\\
+\midrule
+$x_1$ & $[-2,\ 5]$ & $C = 10^{x_1}$\\
+$x_2$ & $[-5,\ 2]$ & $\gamma = 10^{x_2}$\\
+$x_3$ & $[0,\ 4]$ & nucleu $=$ [liniar, polinomial, RBF, sigmoid]$\,[\lfloor x_3 \rfloor]$\\
+\bottomrule
+\end{tabular}
+\caption{Genele problemei SVM.}
+\end{table}
+
+Setul de date conține 11\,303 imagini de frunze de roșii din 5 clase (sănătoasă, mucegai, pătare (\emph{blight}), răsucirea galbenă a frunzei, făinare), fiecare descrisă prin 18 componente principale (PCA). Imaginile provin din setul public Tomato de pe Kaggle [6], iar trăsăturile din care s-au calculat componentele sunt cele extrase în lucrarea [7]. Datele se împart stratificat: 80\% antrenare și 20\% test. Modelul evaluat este un SVM (\texttt{SVC} din scikit-learn). Pentru seturile de date cu atribute brute, SVM-ul este precedat de o normalizare Z-score (\texttt{StandardScaler}). Componentele PCA nu au nevoie de ea, deci aici lipsește. Funcția de adaptare este acuratețea medie la validarea încrucișată cu 5 fold-uri, calculată doar pe mulțimea de antrenare:
+
+\begin{lstlisting}
+def fitness(chromosome):
+    C, gamma = 10 ** chromosome[0], 10 ** chromosome[1]
+    kernel = kernels[min(int(chromosome[2]), len(kernels) - 1)]
+    model = SVC(C=C, gamma=gamma, kernel=kernel, max_iter=200000)
+    return cross_val_score(model, x_train, y_train, cv=5, scoring='accuracy').mean()
+\end{lstlisting}
+
+După ce DE a găsit cel mai bun individ, modelul cu hiperparametrii lui este antrenat pe toată mulțimea de antrenare și evaluat o singură dată pe mulțimea de test. Pentru comparație, aceeași împărțire este folosită de o căutare în grilă (8x8 valori pentru $C$ și $\gamma$ pe aceleași intervale, toate cele 4 nuclee, \texttt{GridSearchCV}) și de un \texttt{SVC} cu setările implicite. Fiecare metodă a fost rulată pe 5 împărțiri diferite ale datelor. Prezentăm împărțirea cu seed-ul 42, la care evoluția DE se vede cel mai clar.
+
+\subsection{Problema 2: curling}
+
+\textbf{Modelul fizic.} Pista este reprezentată pe axa $s$ (de-a lungul pistei) și axa $x$ (lateral). Centrul casei (\emph{tee}) este la 30\,m de punctul de lansare, casa are raza de 1,83\,m, iar o piatră are raza $R = 0{,}145$\,m. O piatră oprită înainte de \emph{hog line} sau trecută de \emph{back line} iese din joc.
+
+Frecarea produce o decelerație constantă, opusă vitezei:
+\begin{equation}
+\vec a_{\text{frec}} = -a_f\,\frac{\vec v}{|\vec v|}, \qquad a_f = 0{,}16 \text{ m/s}^2
+\end{equation}
+ceea ce corespunde unui coeficient de frecare $\mu = a_f / g$, adică aproximativ 0,016. Fără ciocniri, o piatră lansată cu viteza $v_0$ se oprește după distanța
+\begin{equation}
+d = \frac{v_0^2}{2 a_f},
+\end{equation}
+deci centrul casei se atinge cu $v_0 = \sqrt{2 \cdot 0{,}16 \cdot 30} \approx 3{,}1$\,m/s. De aici vin limitele genei de viteză, $[2{,}6;\ 3{,}8]$\,m/s: cu 2,6\,m/s piatra se oprește la 21\,m, înainte de \emph{hog line}, iar cu 3,8\,m/s ar parcurge 45\,m, adică o lansare care scoate din joc o piatră adversă (\emph{takeout}).
+
+Rotația pietrei produce o accelerație perpendiculară pe viteză (\emph{curl}), care crește pe măsură ce piatra încetinește. Este un model empiric, nu o simulare a contactului cu gheața:
+\begin{equation}
+\vec a_{\text{curl}} = \frac{c\,\omega}{|\vec v| + 0{,}4}\,\hat n_\perp, \qquad c = 0{,}035,\ \ \omega \in [-1, 1]
+\end{equation}
+
+Mișcarea se integrează cu metoda Euler semi-implicită, cu pasul $\Delta t = 0{,}04$\,s, până când toate pietrele se opresc ($|\vec v| \le a_f\,\Delta t$):
+\begin{equation}
+\vec v \leftarrow \vec v + (\vec a_{\text{frec}} + \vec a_{\text{curl}})\,\Delta t, \qquad \vec p \leftarrow \vec p + \vec v\,\Delta t
+\end{equation}
+
+Ciocnirea a două pietre de mase egale, când distanța dintre centre scade sub $2R$, folosește coeficientul de restituție $e = 0{,}85$:
+\begin{equation}
+\hat n = \frac{\vec p_2 - \vec p_1}{|\vec p_2 - \vec p_1|}, \quad
+v_n = (\vec v_1 - \vec v_2)\cdot \hat n, \quad
+J = \frac{1+e}{2}\,v_n, \quad
+\vec v_1 \leftarrow \vec v_1 - J\hat n, \quad \vec v_2 \leftarrow \vec v_2 + J\hat n
+\end{equation}
+Componenta tangențială a vitezelor nu se schimbă. Pentru $e = 1$ se obține schimbul complet al vitezelor normale, ca la biliard.
+
+\textbf{Reprezentarea.} Fiecare lansare $k \in \{1, 2\}$ are trei gene: viteza $v_k \in [2{,}6;\ 3{,}8]$\,m/s, unghiul $\theta_k \in [-3{,}5^\circ;\ 3{,}5^\circ]$ și rotația $\omega_k \in [-1;\ 1]$, al cărei semn dă sensul curbării. Viteza inițială este $\vec v_0 = v_k(\cos\theta_k, \sin\theta_k)$.
+
+\textbf{Funcția obiectiv} (minimizată) se calculează pe pozițiile finale ale tuturor pietrelor, cu $d$ distanța până la centrul casei ($d = 99$ pentru o piatră ieșită din joc):
+\begin{equation}
+f = \sum_{\text{pietre proprii}} \min(d,\ 2{,}5) \;+\; \sum_{\text{pietre adverse}} 1{,}5 \cdot \max(0,\ 2 - d)
+\end{equation}
+Primul termen aduce pietrele noastre spre centru, iar al doilea penalizează pietrele adverse rămase la mai puțin de 2\,m de centru. Plafoanele păstrează funcția mărginită, astfel că și lansările slabe sunt comparabile între ele. Separat se calculează punctajul de curling: câte pietre proprii sunt mai aproape de centru decât cea mai bună piatră adversă.
+
+Pentru control, la fiecare generație se face și o căutare aleatoare cu același număr de evaluări ($NP$). Dacă DE nu o depășește, câștigul nu vine din algoritm.
+
+\subsection{Problema 3: lovitura liberă}
+
+\textbf{Modelul fizic.} Mingea (0,43\,kg, raza $r = 0{,}11$\,m) este supusă gravitației, rezistenței aerului și forței Magnus:
+\begin{equation}
+\vec a = \vec g - k\,C_D\,|\vec v|\,\vec v + k\,C_L\,\frac{|\vec v|}{|\vec\omega|}\,(\vec\omega \times \vec v), \qquad
+k = \frac{\rho A}{2m}, \quad C_L = \min\!\left(\frac{r|\vec\omega|}{|\vec v|},\ 0{,}3\right)
+\end{equation}
+cu $C_D = 0{,}25$ și $\rho = 1{,}2$\,kg/m$^3$. Ecuațiile se integrează cu metoda Runge-Kutta de ordinul 4, cu pasul de 0,01\,s. Poarta are 7,32 x 2,44\,m. Zidul este la 9,15\,m de minge și acoperă bara apropiată. Pinguinii din zid au 1,8\,m și sar 0,3\,m la execuție, iar portarul acoperă o zonă care crește în timp.
+
+\textbf{Reprezentarea.} 5 gene: viteza $\in [20,\ 50]$\,m/s, elevația $\in [0^\circ,\ 35^\circ]$, direcția $\in [-30^\circ,\ 30^\circ]$, efectul lateral $\in [-90,\ 90]$\,rad/s și \emph{topspin}-ul $\in [-60,\ 60]$\,rad/s.
+
+\textbf{Funcția obiectiv} (minimizată) pornește de la distanța, în planul porții, dintre minge și cel mai apropiat colț de sus. La ea se adaugă penalizări proporționale cu cât a lipsit: zid, portar, bară, ratare, minge căzută înainte de poartă. Când mingea intră în vinclu, se maximizează marja de eroare: $f = 0{,}40 - \text{marjă}$.
+
+%=====================================================================
+\section{Rezultate obținute}
+
+\subsection{Hiperparametrii SVM}
+
+\textbf{Palmer Penguins (sexul pinguinului).} Pentru 333 de pinguini cu măsurătorile complete (lungimea și grosimea ciocului, lungimea aripii, masa), DE a ales un nucleu liniar cu $C$ de aproximativ 3200. Acuratețea a fost 0,921 la validarea încrucișată și 0,881 pe test. Pentru nucleul liniar, $\gamma$ nu este folosit, deci valoarea lui nu contează.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/svm_penguins_sex_convergence.png}\caption{Convergența}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/svm_penguins_sex_confusion_matrix.png}\caption{Matricea de confuzie pe test}\end{subfigure}
+\caption{DE pe Palmer Penguins, sexul pinguinului ($NP = 15$, 20 de generații, $F = 0{,}8$, $CR = 0{,}9$).}
+\end{figure}
+
+\textbf{Bolile plantelor (seed 42).} Cel mai bun individ pornește de la aproximativ 88,5\% în populația inițială. Urcă în două salturi mari, la generațiile 2 și 5, apoi crește foarte puțin până la 94,26\% (generația 15). Media populației urcă de la aproximativ 67\% la 93,7\%, deci la final aproape toată populația este în zona bună. Soluția găsită este un nucleu RBF cu $C$ de aproximativ 18,4 și $\gamma$ de aproximativ 0,053.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/plant_de_convergence.png}\caption{Convergența (cel mai bun individ și media)}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/plant_de_confusion_matrix.png}\caption{Matricea de confuzie pe test}\end{subfigure}
+\caption{DE pe setul cu boli ale plantelor, seed 42 ($NP = 15$, 20 de generații, $F = 0{,}8$, $CR = 0{,}9$).}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{img/plant_boxplot.png}
+\caption{Bolile plantelor: acuratețea la validarea încrucișată și pe test pentru cele 5 împărțiri ale datelor (seed-urile 42, 0, 1, 2, 3); punctele sunt rulările individuale. Fiecare panou are propria scară.}
+\end{figure}
+
+Pe cele 5 împărțiri, DE a obținut în medie 94,6\% pe test, față de 93,9\% pentru căutarea în grilă și 90,1\% pentru SVC cu setările implicite. Chiar și cea mai slabă rulare DE (94,34\%) o depășește pe cea mai bună a grilei (94,25\%). Câștigul este însă mic și costă timp: la seed 42, DE a rulat 32 de minute, iar grila 10.
+
+\subsection{Curling}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{img/curling_seeduri.png}
+\caption{Cel mai bun individ pe generație: DE (linie plină) față de căutarea aleatoare cu același număr de evaluări (punctat), pentru trei poziții ale pietrelor adverse ($NP = 30$, $F = 0{,}6$, $CR = 0{,}9$).}
+\end{figure}
+
+DE termină sub căutarea aleatoare pe toate cele trei poziții (0,36, 0,54 și 0,72, față de 1,62, 1,10 și 1,29) și obține de fiecare dată 2 puncte de curling.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{img/curling_parametri.png}
+\caption{Influența lui $F$, $CR$ și $NP$ (seed 7): media pe 5 rulări, cu banda min-max.}
+\end{figure}
+
+Pe 5 rulări, $F = 0{,}3$ a dat cel mai bun rezultat (media 0,45, cu rulări foarte apropiate între ele), iar $F = 0{,}9$ cel mai slab (1,07): pașii mari ajung repede într-o zonă bună, dar nu o mai rafinează. Cu $NP = 10$, una dintre rulări s-a blocat la 2,99, deoarece populația mică a convers prematur și vectorii diferență au devenit aproape nuli. Cu $NP = 60$, rulările sunt cele mai stabile (0,50-0,63). Pentru $CR$ nu reiese o ordine clară: diferențele dintre valori sunt mai mici decât variația de la o rulare la alta.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.55\textwidth]{img/curling_final.png}
+\caption{Poziția finală pentru seed 7 (funcția obiectiv 0,54, 2 puncte).}
+\end{figure}
+
+Prima lansare are viteza de 3,10\,m/s, aproape exact viteza calculată pentru oprirea în centru (3,1\,m/s). A doua este mai rapidă (3,40\,m/s) și se oprește lângă prima.
+
+\subsection{Lovitura liberă}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{img/fk_convergenta.png}
+\caption{Lovitura liberă: cel mai bun individ și media populației pe generație, pentru trei seed-uri ($NP = 40$, $F = 0{,}5$, $CR = 0{,}9$). Sub linia de 0,40 mingea intră în vinclu.}
+\end{figure}
+
+Pe toate cele trei seed-uri, mingea ajunge în vinclu, cu funcția obiectiv finală 0,30-0,31, adică o marjă de eroare de aproximativ 10\,cm. O rulare durează 4,5-6,6\,s. Soluțiile găsite sunt însă diferite. Pentru seed 42 mingea este lovită încet și sus (20,6\,m/s, elevația $31^\circ$), cu efect puternic, peste zid. Pentru seed-urile 1 și 7 este lovită tare și jos (40-42\,m/s, elevația 10-$13^\circ$). Funcția obiectiv are deci mai multe optime apropiate ca valoare.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{img/fk_traiectorie.png}
+\caption{Seed 42: traiectoria celei mai bune lovituri, văzută de sus și din lateral.}
+\end{figure}
+
+%=====================================================================
+\section{Concluzii}
+
+La SVM, pe setul cu boli ale plantelor (seed 42), DE a obținut 0,945 pe test, față de 0,940 pentru căutarea în grilă și 0,897 pentru SVC cu setările implicite, dar a durat de 3 ori mai mult decât grila. La curling, DE a obținut o funcție obiectiv de 2-4 ori mai mică decât căutarea aleatoare cu același buget și 2 puncte pe toate pozițiile testate. Rezultatul depinde însă de parametri: $F = 0{,}9$ și $NP = 10$ au dat rulări slabe, iar pentru $CR$ diferențele s-au pierdut în variația dintre rulări. La lovitura liberă, toate rulările au ajuns în vinclu, dar cu lovituri diferite, deci DE găsește un optim bun, nu neapărat același de fiecare dată.
+
+%=====================================================================
+\section*{Bibliografie}
+\begin{enumerate}[label={[\arabic*]},leftmargin=*]
+\item F. Leon, \emph{Inteligență artificială, Metode de optimizare (II)}, curs 5, 2024-2025.
+\item R. Storn, On the Usage of Differential Evolution for Function Optimization, \emph{Proc. NAFIPS 1996}, Berkeley, IEEE, pp.~519-523.
+\item R. Storn, K. Price, Differential Evolution: A Simple and Efficient Heuristic for Global Optimization over Continuous Spaces, \emph{Journal of Global Optimization}, 11, 1997, pp.~341-359.
+\item F. Pedregosa et al., Scikit-learn: Machine Learning in Python, \emph{Journal of Machine Learning Research}, 12, 2011, pp.~2825-2830.
+\item A. M. Horst, A. P. Hill, K. B. Gorman, \emph{palmerpenguins: Palmer Archipelago (Antarctica) penguin data}, 2020, doi:10.5281/zenodo.3960218.
+\item A. Motwani, \emph{Tomato}, set de date Kaggle, \url{https://www.kaggle.com/datasets/ashishmotwani/tomato}.
+\item Ș. M. Bliah, O. Zvorișteanu, Ș. D. Achirei, S. Caraiman, A Feature-Driven Machine Learning Framework for Tomato Leaf Disease Classification, \emph{IEEE International Conference on Intelligent Computer Communication and Processing (ICCP 2026)}, Cluj-Napoca, 22-24 octombrie 2026 (în curs de publicare).
+\item K. Bray, D. G. Kerwin, Modelling the flight of a soccer ball in a direct free kick, \emph{Journal of Sports Sciences}, 21(2), 2003, pp.~75-85.
+\item World Curling Federation, \emph{The Rules of Curling and Rules of Competition}.
+\item I. I. Petrila, Neural Information Organizing and Processing - Neural Machines, arXiv:2404.03676, 2024, \url{https://arxiv.org/abs/2404.03676}.
+\end{enumerate}
+
+\section*{Contribuția membrilor echipei}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Membru (GitHub) & Contribuție\\
+\midrule
+Bliah Ștefan (\texttt{bliahh}) & Algoritmul DE comun (\texttt{common/}: clasa \texttt{Chromosome}, mutația, încrucișarea, selecția, bucla pe generații); problema 1 (seturile de date, funcția de adaptare SVM, rularea pe 11 seturi, comparația cu căutarea în grilă pe setul cu boli ale plantelor, graficele)\\
+Avornicesei Petrică (\texttt{El-Petriko-Academico}) & Interfața Gradio comună; problema 2, curling (modelul fizic, funcția obiectiv, comparația cu căutarea aleatoare, vizualizarea pe generații); experimentele cu $F$, $CR$, $NP$\\
+Spiridon Ovidiu-Ștefan (\texttt{ovidiu-144}) & Problema 3, lovitura liberă (modelul fizic cu efect Magnus și RK4, zidul, portarul, funcția obiectiv cu penalizări, fereastra pygame)\\
+\bottomrule
+\end{tabularx}
+
+\end{document}

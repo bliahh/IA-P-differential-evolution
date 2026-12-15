@@ -53,7 +53,16 @@ with gr.Blocks(title="Evolutie diferentiala") as demo:
     with gr.Tab("Avornicesei"):
         penguin_curling.build_tab()
     with gr.Tab("Spiridon"):
-        gr.Markdown("### Lovitura libera\n")
+        gr.Markdown(
+            "### Lovitura libera\n"
+            "Un pinguin bate o lovitura libera de la aproximativ 21 m, cu un zid de 4 pinguini in fata si portar in poarta. "
+            "Evolutia diferentiala cauta lovitura care trimite mingea in vinclu.\n\n"
+            "Un individ are 5 gene: viteza, elevatia, directia, efectul si topspinul. Pentru fiecare se simuleaza zborul "
+            "mingii (gravitatie, rezistenta aerului, efect Magnus). Fitness-ul se minimizeaza: e distanta pana la cel mai "
+            "apropiat vinclu, plus penalizari daca mingea loveste zidul sau bara, e aparata, trece pe langa poarta sau cade "
+            "prea devreme. Dupa ce ajunge in vinclu, conteaza cat de departe trece de bare si de portar.\n\n"
+            "In fereastra se vad toate loviturile din generatia curenta, cu cea mai buna desenata cu verde. La final se "
+            "reia lovitura campionului. Cu **M** poti modifica genele manual, iar restul tastelor sunt afisate in panou.")
         button = gr.Button("Deschide lovitura libera (pygame)", variant="primary")
         button.click(open_free_kick, outputs=gr.Markdown())
 

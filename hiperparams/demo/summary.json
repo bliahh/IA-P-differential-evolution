@@ -1,0 +1,22 @@
+{
+    "digits": {
+        "cv_accuracy": 0.9881678281068526,
+        "test_accuracy": 0.9944444444444445,
+        "C": 48.96561592719478,
+        "gamma": 0.009969865253367927,
+        "kernel": "poly",
+        "duration": 40.58043284298037,
+        "default_cv_accuracy": 0.9832970383275261,
+        "default_test_accuracy": 0.975
+    },
+    "wine": {
+        "cv_accuracy": 0.993103448275862,
+        "test_accuracy": 1.0,
+        "C": 0.010158150083653074,
+        "gamma": 1.6051520040274296,
+        "kernel": "linear",
+        "duration": 3.3007257230055984,
+        "default_cv_accuracy": 0.9862068965517242,
+        "default_test_accuracy": 0.9722222222222222
+    }
+}

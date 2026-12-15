@@ -1,6 +1,6 @@
 import os
 
-results_name = "smoke_test"
+results_name = "demo"
 results_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), results_name)
 
 population_size=15

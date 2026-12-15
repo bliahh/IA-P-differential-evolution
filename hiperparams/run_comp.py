@@ -21,8 +21,8 @@ from plot import (plot_confusion_matrix, plot_convergence, plot_convergence_comp
 
 
 CSV_FILES = {
-    "plant_pca": os.path.join("data", "train_features_pca.csv"),
-    "plant_raw": os.path.join("data", "train_features_raw.csv"),
+    "plant_pca": os.path.join("data", "features_pca.csv"),
+    "plant_raw": os.path.join("data", "features_raw.csv"),
 }
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS_DIR = config.results_folder

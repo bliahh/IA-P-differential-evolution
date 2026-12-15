@@ -1,4 +1,7 @@
+import os
 
+results_name = "smoke_test"
+results_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), results_name)
 
 population_size=15
 no_genes=3
@@ -13,13 +16,13 @@ seed=42
 DATASETS = [
     "digits",
     "wine",
-    "breast_cancer",
-    "iris",
-    "vehicle",
-    "penguin",
-    "penguins_sex",
-    "penguins_island",
-    "madelon",
-    "diabetes_pima",
-    "olivetti",
+    # "breast_cancer",
+    # "iris",
+    # "vehicle",
+    # "penguin",
+    # "penguins_sex",
+    # "penguins_island",
+    # "madelon",
+    # "diabetes_pima",
+    # "olivetti",
 ]

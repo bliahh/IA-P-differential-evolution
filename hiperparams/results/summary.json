@@ -5,7 +5,9 @@
         "C": 48.96561592719478,
         "gamma": 0.009969865253367927,
         "kernel": "poly",
-        "duration": 42.76070939800047
+        "duration": 152.56630962199415,
+        "default_cv_accuracy": 0.9832970383275261,
+        "default_test_accuracy": 0.975
     },
     "wine": {
         "cv_accuracy": 0.993103448275862,
@@ -13,7 +15,9 @@
         "C": 0.010158150083653074,
         "gamma": 1.6051520040274296,
         "kernel": "linear",
-        "duration": 3.3088438779996068
+        "duration": 3.164143905014498,
+        "default_cv_accuracy": 0.9862068965517242,
+        "default_test_accuracy": 0.9722222222222222
     },
     "breast_cancer": {
         "cv_accuracy": 0.9802197802197803,
@@ -21,7 +25,9 @@
         "C": 0.06605375994819976,
         "gamma": 9.89804153237669e-05,
         "kernel": "linear",
-        "duration": 4.731631434999144
+        "duration": 4.562516092002625,
+        "default_cv_accuracy": 0.9714285714285715,
+        "default_test_accuracy": 0.9824561403508771
     },
     "iris": {
         "cv_accuracy": 0.9833333333333332,
@@ -29,7 +35,9 @@
         "C": 492.9433748132827,
         "gamma": 0.00025972509864349874,
         "kernel": "sigmoid",
-        "duration": 3.39332861100047
+        "duration": 3.1832006520126015,
+        "default_cv_accuracy": 0.9666666666666668,
+        "default_test_accuracy": 0.9666666666666667
     },
     "vehicle": {
         "cv_accuracy": 0.8653485838779957,
@@ -37,7 +45,9 @@
         "C": 7648.676070141233,
         "gamma": 0.006166039926376073,
         "kernel": "rbf",
-        "duration": 50.14110014099788
+        "duration": 48.687256667006295,
+        "default_cv_accuracy": 0.7545315904139434,
+        "default_test_accuracy": 0.7647058823529411
     },
     "penguin": {
         "cv_accuracy": 0.989090909090909,
@@ -45,7 +55,9 @@
         "C": 16110.622131990072,
         "gamma": 0.003311311214825908,
         "kernel": "linear",
-        "duration": 3.5857639540008677
+        "duration": 3.415493692999007,
+        "default_cv_accuracy": 0.977979797979798,
+        "default_test_accuracy": 1.0
     },
     "penguins_sex": {
         "cv_accuracy": 0.9211041229909155,
@@ -53,7 +65,9 @@
         "C": 3202.183841021979,
         "gamma": 100.0,
         "kernel": "linear",
-        "duration": 24.30660705899936
+        "duration": 23.195712941000238,
+        "default_cv_accuracy": 0.9060796645702307,
+        "default_test_accuracy": 0.8805970149253731
     },
     "penguins_island": {
         "cv_accuracy": 0.7142760942760942,
@@ -61,7 +75,9 @@
         "C": 203.48988564995963,
         "gamma": 0.05183548509540997,
         "kernel": "poly",
-        "duration": 64.88600871800008
+        "duration": 63.55816786800278,
+        "default_cv_accuracy": 0.7032323232323231,
+        "default_test_accuracy": 0.7681159420289855
     },
     "madelon": {
         "cv_accuracy": 0.6024038461538461,
@@ -69,7 +85,9 @@
         "C": 379.1661661776278,
         "gamma": 0.00027990804128885687,
         "kernel": "poly",
-        "duration": 754.9732280920034
+        "duration": 780.3199600549997,
+        "default_cv_accuracy": 0.58125,
+        "default_test_accuracy": 0.5980769230769231
     },
     "diabetes_pima": {
         "cv_accuracy": 0.7899373583899775,
@@ -77,7 +95,9 @@
         "C": 148.74103868371853,
         "gamma": 100.0,
         "kernel": "linear",
-        "duration": 79.43464337399928
+        "duration": 73.92385905701667,
+        "default_cv_accuracy": 0.7524456883913102,
+        "default_test_accuracy": 0.7532467532467533
     },
     "olivetti": {
         "cv_accuracy": 0.959375,
@@ -85,14 +105,8 @@
         "C": 100000.0,
         "gamma": 5.0249477875780986e-05,
         "kernel": "linear",
-        "duration": 124.88390860300206
-    },
-    "plant_pca": {
-        "cv_accuracy": 0.9213658232925834,
-        "test_accuracy": 0.9274657231313578,
-        "C": 34.38318011772088,
-        "gamma": 0.06754581557599794,
-        "kernel": "rbf",
-        "duration": 842.4145435540013
+        "duration": 109.73130280399346,
+        "default_cv_accuracy": 0.9375,
+        "default_test_accuracy": 0.95
     }
 }

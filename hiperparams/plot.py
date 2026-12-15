@@ -1,8 +1,10 @@
 import os
 
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.ticker import AutoMinorLocator, FormatStrFormatter
+from matplotlib.ticker import AutoMinorLocator, FormatStrFormatter, MultipleLocator
 from sklearn.metrics import ConfusionMatrixDisplay
 
 
@@ -67,9 +69,7 @@ def plot_digits(splitted, y_pred, results_folder="results"):
 
 
 def plot_gridsearch_heatmap(scores, results_folder="results"):
-    """
-    :param scores: lista de dictionare cu kernel, C, gamma (None pentru linear) si cv_accuracy
-    """
+
     kernel_names = ["linear", "poly", "rbf", "sigmoid"]
     C_values = sorted({s["C"] for s in scores})
     gamma_values = sorted({s["gamma"] for s in scores if s["gamma"] is not None})
@@ -109,21 +109,19 @@ def plot_gridsearch_heatmap(scores, results_folder="results"):
     plt.close(figure)
 
 
-def plot_convergence_comparison(history, gridsearch_cv, default_cv, results_folder="results"):
-    """
-    doar DE evolueaza pe generatii; grid search si default au o singura valoare finala, deci apar ca linii orizontale
-    """
+def plot_convergence_comparison(history, randomsearch_cv, default_cv, results_folder="results"):
+
     figure, axis = plt.subplots(figsize=(8, 5))
     generations = range(1, len(history) + 1)
     axis.plot(generations, [value * 100 for value in history], marker="o", color="tab:blue",
               label=f"DE, cel mai bun ({history[-1] * 100:.2f}%)")
-    axis.axhline(gridsearch_cv * 100, color="tab:orange", linestyle="--",
-                 label=f"Grid search, final ({gridsearch_cv * 100:.2f}%)")
+    axis.axhline(randomsearch_cv * 100, color="tab:orange", linestyle="--",
+                 label=f"Random search, final ({randomsearch_cv * 100:.2f}%)")
     axis.axhline(default_cv * 100, color="tab:green", linestyle=":", linewidth=2,
                  label=f"SVC default ({default_cv * 100:.2f}%)")
     axis.set_xlabel("Generatia DE")
     axis.set_ylabel("Acuratete CV (%)")
-    axis.set_title("DE vs grid search vs default")
+    axis.set_title("DE vs random search vs default")
     axis.set_xticks(generations)
     axis.grid(True, alpha=0.4)
     axis.legend(loc="best")
@@ -133,8 +131,8 @@ def plot_convergence_comparison(history, gridsearch_cv, default_cv, results_fold
 
 
 def plot_methods_comparison(summary, results_folder="results"):
-    labels = {"de": "DE", "gridsearch": "Grid search", "default": "Default"}
-    colors = {"de": "tab:blue", "gridsearch": "tab:orange", "default": "tab:green"}
+    labels = {"de": "DE", "randomsearch": "Random search", "default": "Default"}
+    colors = {"de": "tab:blue", "randomsearch": "tab:orange", "default": "tab:green"}
     names = [name for name in labels if name in summary]
     x = np.arange(len(names))
     bar_labels = [labels[name] for name in names]
@@ -153,6 +151,7 @@ def plot_methods_comparison(summary, results_folder="results"):
     accuracy_axis.margins(y=0.2)
     accuracy_axis.set_ylabel("Acuratete test (%)")
     accuracy_axis.set_title(f"Acuratete (medie ± std, {len(summary[names[0]]['runs'])} seed-uri)")
+    accuracy_axis.yaxis.set_major_locator(MultipleLocator(0.5))
     accuracy_axis.grid(True, axis="y", alpha=0.4)
 
     bars = duration_axis.bar(x, [summary[name]["duration_mean"] for name in names], color=bar_colors)
@@ -164,4 +163,37 @@ def plot_methods_comparison(summary, results_folder="results"):
 
     figure.tight_layout()
     save_figure(figure, results_folder, "methods_comparison.png")
+    plt.close(figure)
+
+
+def plot_methods_boxplot(summary, results_folder="results"):
+
+    labels = {"de": "DE", "randomsearch": "Random search", "default": "Default"}
+    colors = {"de": "tab:blue", "randomsearch": "tab:orange", "default": "tab:green"}
+    names = [name for name in labels if name in summary]
+    positions = np.arange(1, len(names) + 1)
+    n_runs = len(summary[names[0]]["runs"])
+
+    figure, axes = plt.subplots(1, 2, figsize=(11, 5), sharey=True)
+    for axis, metric, title in zip(axes, ("test_accuracy", "cv_accuracy"), ("Acuratete test", "Acuratete CV")):
+        values = [[r[metric] * 100 for r in summary[name]["runs"]] for name in names]
+
+        boxes = axis.boxplot(values, positions=positions, widths=0.5, whis=(0, 100), patch_artist=True,
+                             medianprops={"color": "black", "linewidth": 1.5})
+        for position, name, box, runs in zip(positions, names, boxes["boxes"], values):
+            box.set(facecolor=colors[name], alpha=0.4)
+            offsets = np.linspace(-0.12, 0.12, len(runs)) if len(runs) > 1 else [0]
+            axis.scatter(position + np.array(offsets), runs, color=colors[name], edgecolor="black",
+                         linewidth=0.6, s=35, zorder=3)
+            axis.annotate(f"mediana {np.median(runs):.2f}%", (position, max(runs)),
+                          textcoords="offset points", xytext=(0, 8), ha="center", fontsize=9)
+        axis.set_xticks(positions, [labels[name] for name in names])
+        axis.set_title(title)
+        axis.margins(y=0.1)
+        axis.yaxis.set_major_locator(MultipleLocator(0.5))
+        axis.grid(True, axis="y", alpha=0.4)
+    axes[0].set_ylabel("Acuratete (%)")
+    figure.suptitle(f"Distributia rezultatelor pe {n_runs} seed-uri")
+    figure.tight_layout()
+    save_figure(figure, results_folder, "methods_boxplot.png")
     plt.close(figure)

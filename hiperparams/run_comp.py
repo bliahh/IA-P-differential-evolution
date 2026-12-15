@@ -2,25 +2,30 @@ import json
 import os
 import sys
 import time
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import numpy as np
 import pandas as pd
+from sklearn.decomposition import PCA
 from sklearn.metrics import accuracy_score
-from sklearn.model_selection import GridSearchCV, cross_val_score, train_test_split
+from scipy.stats import loguniform
+from sklearn.model_selection import RandomizedSearchCV, cross_val_score, train_test_split
 from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 import config
 from common.DifferentialEvolution import DifferentialEvolution
 from fitness import kernels, make_fitness
-from plot import (plot_confusion_matrix, plot_convergence, plot_convergence_comparison,
-                  plot_gridsearch_heatmap, plot_methods_comparison)
+from plot import (plot_confusion_matrix, plot_convergence, plot_convergence_comparison, plot_methods_boxplot, plot_methods_comparison)
 
 
 CSV_FILES = {
-    "plant_pca": "train_features_pca.csv",
-    "plant_raw": "train_features_raw.csv",
+    "plant_pca": os.path.join("data", "train_features_pca.csv"),
+    "plant_raw": os.path.join("data", "train_features_raw.csv"),
 }
 HERE = os.path.dirname(os.path.abspath(__file__))
-RESULTS_DIR = os.path.join(HERE, "results")
+RESULTS_DIR = config.results_folder
 
 
 
@@ -59,23 +64,34 @@ def run(population_size, no_genes, upper_genes_limit, lower_genes_limit, max_gen
         f=f,
         cr=cr,
         seed=seed,
-        fitness_function=make_fitness(splitted, n_jobs=-1, use_scaler=False),
+        fitness_function=make_fitness(splitted, n_jobs=5, use_PCA=dataset_name == "plant_raw", use_scaler=False),
     )
 
     best, best_cv, history, mean_history = diff_evolution.evolve(minimize=False, show_neam_history=True)
     C, gamma, kernel = 10 ** best[0], 10 ** best[1], kernels[min(int(best[2]), len(kernels) - 1)]
     print(f"C: {C}, gamma: {gamma}, kernel: {kernel}")
 
-    model = SVC(kernel=kernel, C=C, gamma=gamma, max_iter=200000)
+    svc = SVC(kernel=kernel, C=C, gamma=gamma, max_iter=200000)
+    if dataset_name == "plant_raw":
+        model = make_pipeline(StandardScaler(), PCA(n_components=0.95), svc)
+    else:
+        model = svc
     model.fit(splitted["x_train"], splitted["y_train"])
     y_pred = model.predict(splitted["x_test"])
     accuracy = accuracy_score(splitted["y_test"], y_pred)
+
+    pca_info = {}
+    if dataset_name == "plant_raw":
+        pca = model.named_steps["pca"]
+        pca_info = {"n_components": int(pca.n_components_),
+                    "explained_variance": float(pca.explained_variance_ratio_.sum())}
+        print(f"PCA: {pca_info['n_components']} componente, varianta pastrata {pca_info['explained_variance']:.4f}")
 
     results_folder = os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}", "de")
     plot_convergence(history, mean_history, results_folder)
     plot_confusion_matrix(splitted, y_pred, results_folder)
 
-    return C, gamma, kernel, accuracy, history, best_cv, best
+    return C, gamma, kernel, accuracy, history, best_cv, best, pca_info
 
 
 
@@ -87,42 +103,54 @@ def evaluate_on_test(model, splitted, results_folder):
     return accuracy
 
 
-def run_gridsearch(dataset_name, seed, n_points=8):
+def run_randomsearch(dataset_name, seed):
     splitted = make_split_csv(dataset_name, seed=seed)
 
-    C_values = np.logspace(config.lower_genes_limit[0], config.upper_genes_limit[0], n_points)
-    gamma_values = np.logspace(config.lower_genes_limit[1], config.upper_genes_limit[1], n_points)
-    param_grid = [
-        {"svc__kernel": ["linear"], "svc__C": C_values},
-        {"svc__kernel": ["poly", "rbf", "sigmoid"], "svc__C": C_values, "svc__gamma": gamma_values},
-    ]
+    param_distributions = {
+        "svc__C": loguniform(10.0 ** config.lower_genes_limit[0], 10.0 ** config.upper_genes_limit[0]),
+        "svc__gamma": loguniform(10.0 ** config.lower_genes_limit[1], 10.0 ** config.upper_genes_limit[1]),
+        "svc__kernel": kernels,
+    }
+    n_iter = config.population_size * (config.max_generations + 1)
 
-    pipeline = make_pipeline(SVC(max_iter=200000))
-    search = GridSearchCV(pipeline, param_grid, cv=5, scoring="accuracy", n_jobs=-1, verbose=1)
+    if dataset_name == "plant_raw":
+        pipeline = make_pipeline(StandardScaler(), PCA(n_components=0.95), SVC(max_iter=200000))
+    else:
+        pipeline = make_pipeline(SVC(max_iter=200000))
+    search = RandomizedSearchCV(pipeline, param_distributions, n_iter=n_iter, cv=5, scoring="accuracy",
+                                n_jobs=5, random_state=seed, verbose=1)
     search.fit(splitted["x_train"], splitted["y_train"])
 
     params = search.best_params_
-    C, gamma, kernel = params["svc__C"], params.get("svc__gamma", "scale"), params["svc__kernel"]
+    C, gamma, kernel = params["svc__C"], params["svc__gamma"], params["svc__kernel"]
     print(f"C: {C}, gamma: {gamma}, kernel: {kernel}")
 
-    results_folder = os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}", "gridsearch")
+    results_folder = os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}", "randomsearch")
     accuracy = evaluate_on_test(search.best_estimator_, splitted, results_folder)
 
     scores = [
-        {"kernel": p["svc__kernel"], "C": float(p["svc__C"]),
-         "gamma": float(p["svc__gamma"]) if "svc__gamma" in p else None, "cv_accuracy": float(score)}
+        {"kernel": p["svc__kernel"], "C": float(p["svc__C"]), "gamma": float(p["svc__gamma"]),
+         "cv_accuracy": float(score)}
         for p, score in zip(search.cv_results_["params"], search.cv_results_["mean_test_score"])
     ]
-    plot_gridsearch_heatmap(scores, results_folder)
 
-    return C, gamma, kernel, accuracy, search.best_score_, {"grid_scores": scores}
+    pca_info = {}
+    if dataset_name == "plant_raw":
+        pca = search.best_estimator_.named_steps["pca"]
+        pca_info = {"n_components": int(pca.n_components_),
+                    "explained_variance": float(pca.explained_variance_ratio_.sum())}
+
+    return C, gamma, kernel, accuracy, search.best_score_, {**pca_info, "search_scores": scores}
 
 
 def run_default(dataset_name, seed):
     splitted = make_split_csv(dataset_name, seed=seed)
 
-    model = make_pipeline(SVC())
-    cv_scores = cross_val_score(model, splitted["x_train"], splitted["y_train"], cv=5, scoring="accuracy", n_jobs=-1)
+    if dataset_name == "plant_raw":
+        model = make_pipeline(StandardScaler(), PCA(n_components=0.95), SVC())
+    else:
+        model = make_pipeline(SVC())
+    cv_scores = cross_val_score(model, splitted["x_train"], splitted["y_train"], cv=5, scoring="accuracy", n_jobs=5)
 
     svc = model.named_steps["svc"]
     C, gamma, kernel = svc.C, svc.gamma, svc.kernel
@@ -131,13 +159,19 @@ def run_default(dataset_name, seed):
     results_folder = os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}", "default")
     accuracy = evaluate_on_test(model, splitted, results_folder)
 
-    return C, gamma, kernel, accuracy, cv_scores.mean(), {}
+    pca_info = {}
+    if dataset_name == "plant_raw":
+        pca = model.named_steps["pca"]
+        pca_info = {"n_components": int(pca.n_components_),
+                    "explained_variance": float(pca.explained_variance_ratio_.sum())}
+
+    return C, gamma, kernel, accuracy, cv_scores.mean(), pca_info
 
 
 
 
 def run_de(dataset_name, seed):
-    C, gamma, kernel, accuracy, history, best_cv, _ = run(
+    C, gamma, kernel, accuracy, history, best_cv, _, pca_info = run(
         population_size=config.population_size,
         no_genes=config.no_genes,
         upper_genes_limit=config.upper_genes_limit,
@@ -147,17 +181,29 @@ def run_de(dataset_name, seed):
         cr=config.cr,
         seed=seed,
         dataset_name=dataset_name)
-    return C, gamma, kernel, accuracy, best_cv, {"history": [float(value) for value in history]}
+    return C, gamma, kernel, accuracy, best_cv, {**pca_info, "history": [float(value) for value in history]}
 
 
 
-METHODS = {"de": run_de, "gridsearch": run_gridsearch, "default": run_default}
+METHODS = {"de": run_de, "randomsearch": run_randomsearch, "default": run_default}
 SEEDS = [42, 0, 1, 2, 3]
 if __name__ == "__main__":
     dataset_name = f"plant_{sys.argv[1] if len(sys.argv) > 1 else 'pca'}"
 
     results = {name: [] for name in METHODS}
     for seed in SEEDS:
+        if dataset_name == "plant_raw":
+            splitted = make_split_csv(dataset_name, seed=seed)
+            columns = pd.read_csv(os.path.join(HERE, CSV_FILES[dataset_name]), nrows=0).columns.drop(["file", "class"])
+            scaler = StandardScaler().fit(splitted["x_train"])
+            scaled_folder = os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}", "scaled_data")
+            os.makedirs(scaled_folder, exist_ok=True)
+            for part in ("train", "test"):
+                scaled = pd.DataFrame(scaler.transform(splitted[f"x_{part}"]), columns=columns)
+                scaled.insert(0, "class", splitted[f"y_{part}"])
+                scaled.to_csv(os.path.join(scaled_folder, f"scaled_{part}.csv"), index=False)
+            print(f"Date scalate salvate in: {scaled_folder}")
+
         for name, method in METHODS.items():
             print(f"\n===== {name} | seed {seed} =====")
             start = time.perf_counter()
@@ -172,9 +218,13 @@ if __name__ == "__main__":
                 "duration": time.perf_counter() - start,
                 **extra,
             })
-        de, gridsearch, default = (results[name][-1] for name in ("de", "gridsearch", "default"))
-        plot_convergence_comparison(de["history"], gridsearch["cv_accuracy"], default["cv_accuracy"],
+        de, randomsearch, default = (results[name][-1] for name in ("de", "randomsearch", "default"))
+        plot_convergence_comparison(de["history"], randomsearch["cv_accuracy"], default["cv_accuracy"],
                                     os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}"))
+        seed_path = os.path.join(RESULTS_DIR, dataset_name, f"seed_{seed}", "results.json")
+        with open(seed_path, "w") as file:
+            json.dump({name: results[name][-1] for name in METHODS}, file, indent=4)
+        print(f"Rezultate seed {seed} salvate in: {seed_path}")
 
     summary = {}
     print(f"\n===== {dataset_name}: medie pe {len(SEEDS)} seed-uri =====")
@@ -196,3 +246,4 @@ if __name__ == "__main__":
         json.dump(summary, file, indent=4)
     print(f"Rezultate salvate in: {output_path}")
     plot_methods_comparison(summary, os.path.join(RESULTS_DIR, dataset_name))
+    plot_methods_boxplot(summary, os.path.join(RESULTS_DIR, dataset_name))

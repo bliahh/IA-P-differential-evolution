@@ -61,7 +61,7 @@
 
 Proiectul implementează algoritmul de evoluție diferențială (\emph{differential evolution}, DE) în varianta standard prezentată la curs și îl aplică pe trei probleme de optimizare cu reprezentare reală, câte una pentru fiecare membru al echipei.
 
-\textbf{Problema 1: Alegerea hiperparametrilor unei mașini cu vectori suport} (Bliah). Pentru o problemă de clasificare dată se caută hiperparametrii unei mașini cu vectori suport (\emph{Support Vector Machine}, SVM): constanta de regularizare $C$, parametrul nucleului $\gamma$ și tipul nucleului (liniar, polinomial, RBF, sigmoid). Funcția de adaptare este acuratețea medie obținută prin validare încrucișată cu 5 fold-uri pe mulțimea de antrenare, deci se maximizează. Algoritmul a fost testat la început pe 11 seturi de date publice (printre care digits, wine, iris, Palmer Penguins și Olivetti faces). În documentație prezentăm două dintre ele: Palmer Penguins, cu determinarea sexului pinguinului, și un set de clasificare a bolilor plantelor din imagini de frunze, pe care DE este comparat cu căutarea în grilă (\emph{grid search}) și cu un SVM cu setările implicite.
+\textbf{Problema 1: Alegerea hiperparametrilor unei mașini cu vectori suport} (Bliah). Pentru o problemă de clasificare dată se caută hiperparametrii unei mașini cu vectori suport (\emph{Support Vector Machine}, SVM): constanta de regularizare $C$, parametrul nucleului $\gamma$ și tipul nucleului (liniar, polinomial, RBF, sigmoid). Funcția de adaptare este acuratețea medie obținută prin validare încrucișată cu 5 fold-uri pe mulțimea de antrenare, deci se maximizează. Algoritmul a fost testat la început pe 11 seturi de date publice (printre care digits, wine, iris, Palmer Penguins și Olivetti faces). În documentație prezentăm două dintre ele: Palmer Penguins, cu determinarea sexului pinguinului, și un set de clasificare a bolilor plantelor din imagini de frunze, pe care DE este comparat cu căutarea aleatoare (\emph{random search}) și cu un SVM cu setările implicite.
 
 \textbf{Problema 2: Curling: ultimele două lansări} (Avornicesei). Adversarul are două pietre pe gheață: una în casă și una de gardă în fața ei, cu pozițiile generate dintr-un \emph{seed}. Echipa noastră mai are două lansări. Pentru fiecare se aleg viteza inițială, unghiul și rotația pietrei, deci 6 gene. Rezultatul depinde de frecare, de curbarea traiectoriei și de ciocnirile dintre pietre, iar a doua lansare pornește din situația lăsată de prima. Funcția obiectiv se calculează prin simularea ambelor lansări și se minimizează.
 
@@ -280,17 +280,18 @@ $x_3$ & $[0,\ 4]$ & nucleu $=$ [liniar, polinomial, RBF, sigmoid]$\,[\lfloor x_3
 \caption{Genele problemei SVM.}
 \end{table}
 
-Setul de date conține 11\,303 imagini de frunze de roșii din 5 clase (sănătoasă, mucegai, pătare (\emph{blight}), răsucirea galbenă a frunzei, făinare), fiecare descrisă prin 18 componente principale (PCA). Imaginile provin din setul public Tomato de pe Kaggle [6], iar trăsăturile din care s-au calculat componentele sunt cele extrase în lucrarea [7]. Datele se împart stratificat: 80\% antrenare și 20\% test. Modelul evaluat este un SVM (\texttt{SVC} din scikit-learn). Pentru seturile de date cu atribute brute, SVM-ul este precedat de o normalizare Z-score (\texttt{StandardScaler}). Componentele PCA nu au nevoie de ea, deci aici lipsește. Funcția de adaptare este acuratețea medie la validarea încrucișată cu 5 fold-uri, calculată doar pe mulțimea de antrenare:
+Setul de date conține 11\,303 imagini de frunze de roșii din 5 clase (\emph{healthy}, \emph{mold}, \emph{blight}, \emph{yellow leaf curl}, \emph{powdery mildew}), fiecare descrisă prin 58 de trăsături de culoare, textură și formă. Imaginile provin din setul public Tomato de pe Kaggle [6], iar trăsăturile sunt cele extrase în lucrarea [7]. Datele se împart stratificat: 80\% antrenare și 20\% test. Modelul evaluat este un SVM (\texttt{SVC} din scikit-learn). Pentru celelalte seturi de date, SVM-ul este precedat de o normalizare Z-score (\texttt{StandardScaler}). Pe setul cu plante, după normalizare urmează o analiză în componente principale (PCA) care păstrează 95\% din varianță, adică 18 componente. Normalizarea și PCA fac parte din același \emph{pipeline} cu SVM-ul, deci la fiecare fold sunt calculate doar pe datele de antrenare ale fold-ului și apoi aplicate pe datele de validare. Funcția de adaptare este acuratețea medie la validarea încrucișată cu 5 fold-uri, calculată doar pe mulțimea de antrenare:
 
 \begin{lstlisting}
 def fitness(chromosome):
     C, gamma = 10 ** chromosome[0], 10 ** chromosome[1]
     kernel = kernels[min(int(chromosome[2]), len(kernels) - 1)]
-    model = SVC(C=C, gamma=gamma, kernel=kernel, max_iter=200000)
+    svc = SVC(C=C, gamma=gamma, kernel=kernel, max_iter=200000)
+    model = make_pipeline(StandardScaler(), PCA(n_components=0.95), svc)
     return cross_val_score(model, x_train, y_train, cv=5, scoring='accuracy').mean()
 \end{lstlisting}
 
-După ce DE a găsit cel mai bun individ, modelul cu hiperparametrii lui este antrenat pe toată mulțimea de antrenare și evaluat o singură dată pe mulțimea de test. Pentru comparație, aceeași împărțire este folosită de o căutare în grilă (8x8 valori pentru $C$ și $\gamma$ pe aceleași intervale, toate cele 4 nuclee, \texttt{GridSearchCV}) și de un \texttt{SVC} cu setările implicite. Fiecare metodă a fost rulată pe 5 împărțiri diferite ale datelor. Prezentăm împărțirea cu seed-ul 42, la care evoluția DE se vede cel mai clar.
+După ce DE a găsit cel mai bun individ, modelul cu hiperparametrii lui este antrenat pe toată mulțimea de antrenare și evaluat o singură dată pe mulțimea de test. Pentru comparație, aceeași împărțire este folosită de o căutare aleatoare (\emph{random search}, \texttt{RandomizedSearchCV}) și de un \texttt{SVC} cu setările implicite. Căutarea aleatoare primește același buget ca DE: $15 \cdot (20 + 1) = 315$ evaluări ale funcției de adaptare, cu $C$ și $\gamma$ extrași log-uniform pe aceleași intervale și nucleul ales uniform dintre cele 4. Toate metodele folosesc același \emph{pipeline} și aceeași paralelizare (5 procese), deci duratele lor se pot compara. Fiecare metodă a fost rulată pe 5 împărțiri diferite ale datelor. Prezentăm împărțirea cu seed-ul 42, la care evoluția DE se vede cel mai clar.
 
 \subsection{Problema 2: curling}
 
@@ -362,7 +363,7 @@ cu $C_D = 0{,}25$ și $\rho = 1{,}2$\,kg/m$^3$. Ecuațiile se integrează cu met
 \caption{DE pe Palmer Penguins, sexul pinguinului ($NP = 15$, 20 de generații, $F = 0{,}8$, $CR = 0{,}9$).}
 \end{figure}
 
-\textbf{Bolile plantelor (seed 42).} Cel mai bun individ pornește de la aproximativ 88,5\% în populația inițială. Urcă în două salturi mari, la generațiile 2 și 5, apoi crește foarte puțin până la 94,26\% (generația 15). Media populației urcă de la aproximativ 67\% la 93,7\%, deci la final aproape toată populația este în zona bună. Soluția găsită este un nucleu RBF cu $C$ de aproximativ 18,4 și $\gamma$ de aproximativ 0,053.
+\textbf{Bolile plantelor (seed 42).} Cel mai bun individ pornește de la aproximativ 88,8\% în populația inițială. Urcă în două salturi mari, la generațiile 2 și 5, apoi rămâne practic constant până la 93,92\% (generația 20). Media populației urcă de la aproximativ 67\% la 92,5\%, deci la final aproape toată populația este în zona bună. Soluția găsită este un nucleu RBF cu $C$ de aproximativ 130 și $\gamma$ de aproximativ 0,072, cu acuratețea 94,56\% pe test.
 
 \begin{figure}[H]
 \centering
@@ -373,10 +374,15 @@ cu $C_D = 0{,}25$ și $\rho = 1{,}2$\,kg/m$^3$. Ecuațiile se integrează cu met
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{img/plant_boxplot.png}
-\caption{Bolile plantelor: acuratețea la validarea încrucișată și pe test pentru cele 5 împărțiri ale datelor (seed-urile 42, 0, 1, 2, 3); punctele sunt rulările individuale. Fiecare panou are propria scară.}
+\caption{Bolile plantelor: acuratețea la validarea încrucișată și pe test pentru cele 5 împărțiri ale datelor (seed-urile 42, 0, 1, 2, 3); punctele sunt rulările individuale. Ambele panouri au aceeași scară.}
 \end{figure}
 
-Pe cele 5 împărțiri, DE a obținut în medie 94,6\% pe test, față de 93,9\% pentru căutarea în grilă și 90,1\% pentru SVC cu setările implicite. Chiar și cea mai slabă rulare DE (94,34\%) o depășește pe cea mai bună a grilei (94,25\%). Câștigul este însă mic și costă timp: la seed 42, DE a rulat 32 de minute, iar grila 10.
+\begin{figure}[H]
+\centering\includegraphics[width=0.5\textwidth]{img/plant_durations.png}
+\caption{Bolile plantelor: durata medie a unei rulări pe cele 5 împărțiri (același buget de 315 evaluări pentru DE și căutarea aleatoare, 5 procese în paralel).}
+\end{figure}
+
+DE și căutarea aleatoare ajung la aceeași acuratețe la validarea încrucișată (94,0\%), iar pe test diferența dintre ele (94,67\% față de 94,47\%) este mai mică decât variația dintre împărțiri. Ambele aleg nucleul RBF și depășesc setările implicite (90,24\%) cu aproximativ 4 puncte procentuale. Cu același buget de evaluări, DE a fost însă mai rapid: 14 minute, față de 20.
 
 \subsection{Curling}
 
@@ -419,7 +425,7 @@ Pe toate cele trei seed-uri, mingea ajunge în vinclu, cu funcția obiectiv fina
 %=====================================================================
 \section{Concluzii}
 
-La SVM, pe setul cu boli ale plantelor (seed 42), DE a obținut 0,945 pe test, față de 0,940 pentru căutarea în grilă și 0,897 pentru SVC cu setările implicite, dar a durat de 3 ori mai mult decât grila. La curling, DE a obținut o funcție obiectiv de 2-4 ori mai mică decât căutarea aleatoare cu același buget și 2 puncte pe toate pozițiile testate. Rezultatul depinde însă de parametri: $F = 0{,}9$ și $NP = 10$ au dat rulări slabe, iar pentru $CR$ diferențele s-au pierdut în variația dintre rulări. La lovitura liberă, toate rulările au ajuns în vinclu, dar cu lovituri diferite, deci DE găsește un optim bun, nu neapărat același de fiecare dată.
+La SVM, pe setul cu boli ale plantelor (media pe 5 împărțiri), DE a obținut 0,947 pe test, față de 0,945 pentru căutarea aleatoare cu același buget și 0,902 pentru SVC cu setările implicite. Diferența față de căutarea aleatoare este mai mică decât variația dintre împărțiri, dar DE a ajuns la ea în aproximativ 70\% din timp. La curling, DE a obținut o funcție obiectiv de 2-4 ori mai mică decât căutarea aleatoare cu același buget și 2 puncte pe toate pozițiile testate. Rezultatul depinde însă de parametri: $F = 0{,}9$ și $NP = 10$ au dat rulări slabe, iar pentru $CR$ diferențele s-au pierdut în variația dintre rulări. La lovitura liberă, toate rulările au ajuns în vinclu, dar cu lovituri diferite, deci DE găsește un optim bun, nu neapărat același de fiecare dată.
 
 %=====================================================================
 \section*{Bibliografie}
@@ -441,7 +447,7 @@ La SVM, pe setul cu boli ale plantelor (seed 42), DE a obținut 0,945 pe test, f
 \toprule
 Membru (GitHub) & Contribuție\\
 \midrule
-Bliah Ștefan (\texttt{bliahh}) & Algoritmul DE comun (\texttt{common/}: clasa \texttt{Chromosome}, mutația, încrucișarea, selecția, bucla pe generații); problema 1 (seturile de date, funcția de adaptare SVM, rularea pe 11 seturi, comparația cu căutarea în grilă pe setul cu boli ale plantelor, graficele)\\
+Bliah Ștefan (\texttt{bliahh}) & Algoritmul DE comun (\texttt{common/}: clasa \texttt{Chromosome}, mutația, încrucișarea, selecția, bucla pe generații); problema 1 (seturile de date, funcția de adaptare SVM, rularea pe 11 seturi, comparația cu căutarea aleatoare pe setul cu boli ale plantelor, graficele)\\
 Avornicesei Petrică (\texttt{El-Petriko-Academico}) & Interfața Gradio comună; problema 2, curling (modelul fizic, funcția obiectiv, comparația cu căutarea aleatoare, vizualizarea pe generații); experimentele cu $F$, $CR$, $NP$\\
 Spiridon Ovidiu-Ștefan (\texttt{ovidiu-144}) & Problema 3, lovitura liberă (modelul fizic cu efect Magnus și RK4, zidul, portarul, funcția obiectiv cu penalizări, fereastra pygame)\\
 \bottomrule

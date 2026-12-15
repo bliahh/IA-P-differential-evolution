@@ -17,6 +17,21 @@ from hiperparams.plot import  plot_convergence, plot_confusion_matrix, plot_digi
 import config
 
 
+
+def run_default(splitted):
+    default_model = make_pipeline(StandardScaler(), SVC())
+
+    default_cv = cross_val_score(default_model, splitted["x_train"], splitted["y_train"], cv=5, scoring="accuracy").mean()
+
+    default_model.fit(splitted["x_train"], splitted["y_train"])
+
+    default_accuracy = accuracy_score(splitted["y_test"], default_model.predict(splitted["x_test"]))
+
+    print(f"Default -> CV: {default_cv:.4f}   Test: {default_accuracy:.4f}")
+
+
+    return default_cv,default_accuracy
+
 def run(population_size,no_genes,upper_genes_limit,lower_genes_limit,max_generations,f,cr,seed,dataset_name):
 
     splitted = make_split(dataset_name= dataset_name, seed = seed)
@@ -46,11 +61,9 @@ def run(population_size,no_genes,upper_genes_limit,lower_genes_limit,max_generat
 
     accuracy = accuracy_score(splitted["y_test"],y_pred)
 
-    default_model = make_pipeline(StandardScaler(), SVC())
-    default_cv = cross_val_score(default_model, splitted["x_train"], splitted["y_train"], cv=5, scoring="accuracy").mean()
-    default_model.fit(splitted["x_train"], splitted["y_train"])
-    default_accuracy = accuracy_score(splitted["y_test"], default_model.predict(splitted["x_test"]))
-    print(f"Default -> CV: {default_cv:.4f}   Test: {default_accuracy:.4f}")
+
+    default_cv,default_accuracy = run_default(splitted=splitted)
+
 
     results_folder = os.path.join(config.results_folder, dataset_name)
     plot_convergence(history,mean_history, results_folder)

@@ -48,7 +48,7 @@
 
 \title{\textbf{Evoluția diferențială aplicată pe trei probleme de optimizare}\\[4pt]
 \large Proiect Inteligență artificială, 2026-2027}
-\author{Bliah Ștefan \quad Avornicesei Petrică \quad Spiridon Ovidiu-Ștefan\\
+\author{Bliah Ștefan Matei \quad Avornicesei Petrică \quad Spiridon Ovidiu-Ștefan\\
 \small Grupa 1410A}
 \date{}
 
@@ -73,6 +73,11 @@ Proiectul implementează algoritmul de evoluție diferențială (\emph{different
 \subsection{Ideea algoritmului}
 
 Evoluția diferențială are ca scop minimizarea unei funcții $f : A \subseteq \mathbb{R}^D \to \mathbb{R}$ prin determinarea unui vector de parametri $x = (x_1, \dots, x_D)$. Are aceiași operatori ca un algoritm evolutiv clasic (mutație, încrucișare, selecție), dar aplicați în altă ordine și cu alt sens. \textbf{Mutația} combină trei indivizi aleși aleatoriu (indicii $r_1, r_2, r_3$): diferența dintre doi dintre ei se adaugă la al treilea. \textbf{Încrucișarea} amestecă acest mutant cu individul curent. \textbf{Selecția} păstrează, dintre individul curent și rezultatul încrucișării, pe cel mai bun.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\textwidth]{img/de_schema.png}
+\caption{Schema generală a evoluției diferențiale, preluată din [1]. Inițializarea se face o singură dată, apoi mutația, încrucișarea și selecția se repetă la fiecare generație.}
+\end{figure}
 
 \subsection{Inițializarea}
 
@@ -280,7 +285,13 @@ $x_3$ & $[0,\ 4]$ & nucleu $=$ [liniar, polinomial, RBF, sigmoid]$\,[\lfloor x_3
 \caption{Genele problemei SVM.}
 \end{table}
 
-Setul de date conține 11\,303 imagini de frunze de roșii din 5 clase (\emph{healthy}, \emph{mold}, \emph{blight}, \emph{yellow leaf curl}, \emph{powdery mildew}), fiecare descrisă prin 58 de trăsături de culoare, textură și formă. Imaginile provin din setul public Tomato de pe Kaggle [6], iar trăsăturile sunt cele extrase în lucrarea [7]. Datele se împart stratificat: 80\% antrenare și 20\% test. Modelul evaluat este un SVM (\texttt{SVC} din scikit-learn). Pentru celelalte seturi de date, SVM-ul este precedat de o normalizare Z-score (\texttt{StandardScaler}). Pe setul cu plante, după normalizare urmează o analiză în componente principale (PCA) care păstrează 95\% din varianță, adică 18 componente. Normalizarea și PCA fac parte din același \emph{pipeline} cu SVM-ul, deci la fiecare fold sunt calculate doar pe datele de antrenare ale fold-ului și apoi aplicate pe datele de validare. Funcția de adaptare este acuratețea medie la validarea încrucișată cu 5 fold-uri, calculată doar pe mulțimea de antrenare:
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{img/plant_architecture.jpg}
+\caption{Arhitectura sistemului de clasificare a bolilor frunzelor de roșii, preluată din [7]. Hiperparametrii blocului SVM ($C$, $\gamma$, nucleul) sunt cei căutați cu DE.}
+\label{fig:plant_architecture}
+\end{figure}
+
+Setul de date conține 11\,303 imagini de frunze de roșii din 5 clase (\emph{healthy}, \emph{mold}, \emph{blight}, \emph{yellow leaf curl}, \emph{powdery mildew}), fiecare descrisă prin 58 de trăsături de culoare, textură și formă. Imaginile provin din setul public Tomato de pe Kaggle [6], iar trăsăturile sunt cele extrase în lucrarea [7], cu pipeline-ul din Figura~\ref{fig:plant_architecture}: preprocesare, segmentare, extragerea trăsăturilor (DWT, GLCM, formă, culoare), normalizare, PCA și clasificare cu SVM. În acest proiect pornim de la vectorul de 58 de trăsături și optimizăm cu DE doar hiperparametrii blocului SVM. Datele se împart stratificat: 80\% antrenare și 20\% test. Modelul evaluat este un SVM (\texttt{SVC} din scikit-learn). Pentru celelalte seturi de date, SVM-ul este precedat de o normalizare Z-score (\texttt{StandardScaler}). Pe setul cu plante, după normalizare urmează o analiză în componente principale (PCA) care păstrează 95\% din varianță, adică 18 componente. Normalizarea și PCA fac parte din același \emph{pipeline} cu SVM-ul, deci la fiecare fold sunt calculate doar pe datele de antrenare ale fold-ului și apoi aplicate pe datele de validare. Funcția de adaptare este acuratețea medie la validarea încrucișată cu 5 fold-uri, calculată doar pe mulțimea de antrenare:
 
 \begin{lstlisting}
 def fitness(chromosome):

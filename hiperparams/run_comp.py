@@ -117,8 +117,7 @@ def run_randomsearch(dataset_name, seed):
         pipeline = make_pipeline(StandardScaler(), PCA(n_components=0.95), SVC(max_iter=200000))
     else:
         pipeline = make_pipeline(SVC(max_iter=200000))
-    search = RandomizedSearchCV(pipeline, param_distributions, n_iter=n_iter, cv=5, scoring="accuracy",
-                                n_jobs=5, random_state=seed, verbose=1)
+    search = RandomizedSearchCV(pipeline, param_distributions, n_iter=n_iter, cv=5, scoring="accuracy", n_jobs=5, random_state=seed, verbose=1)
     search.fit(splitted["x_train"], splitted["y_train"])
 
     params = search.best_params_

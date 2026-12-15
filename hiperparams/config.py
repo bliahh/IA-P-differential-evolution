@@ -14,10 +14,10 @@ seed=42
 
 
 DATASETS = [
-    "digits",
-    "wine",
+    # "digits",
+    # "wine",
     # "breast_cancer",
-    # "iris",
+    "iris",
     # "vehicle",
     # "penguin",
     # "penguins_sex",
